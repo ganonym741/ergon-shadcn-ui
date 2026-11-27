@@ -2,6 +2,7 @@ import { components } from '@/catalog'
 import { expansionControls } from './expansion-schema'
 import { productControls } from './product-schema'
 import { headerItems } from './header-data'
+import { cardStackData } from './card-stack-data'
 import { chartIds, chartData, chartSeries, customChartOption, radarIndicators } from './chart-data'
 import {
   advancedChartIds,
@@ -67,6 +68,20 @@ const title = text('title', 'Title', 'A thoughtful workspace'),
   loading = bool('loading', 'Loading'),
   searchable = bool('searchable', 'Searchable', true)
 const controls: Record<string, Control[]> = {
+  'card-stack': [
+    json('data', 'Cards', cardStackData),
+    num('height', 'Card height', 280, 160, 600),
+    num('visibleCount', 'Visible cards', 3, 1, 10),
+    num('offset', 'Stack offset', 14, 0, 40),
+    num('scaleStep', 'Scale per layer', 0.045, 0, 0.15),
+    num('rotation', 'Rotation per layer', -2, -10, 10),
+    select('direction', 'Cycle direction', 'right', ['right', 'left', 'up', 'down']),
+    num('duration', 'Animation duration (ms)', 480, 0, 3000),
+    select('motion', 'Motion preference', 'full', ['full', 'system', 'none']),
+    bool('controlled', 'Controlled order'),
+    bool('innerAction', 'Show an inner button'),
+    disabled,
+  ],
   'floating-chatbot': [
     text('title', 'Assistant name', 'Milo'),
     text('description', 'Description', 'Your friendly workspace assistant'),
@@ -1099,6 +1114,20 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'card-stack'
+            ? [
+                { name: 'Fanned deck', values: { ...defaults, rotation: 5, offset: 20 } },
+                { name: 'Cycle left', values: { ...defaults, direction: 'left' } },
+                { name: 'Controlled order', values: { ...defaults, controlled: true } },
+                { name: 'Inner actions', values: { ...defaults, innerAction: true } },
+                {
+                  name: 'Single card',
+                  values: { ...defaults, data: JSON.stringify(cardStackData.slice(0, 1)) },
+                },
+                { name: 'Empty', values: { ...defaults, data: '[]' } },
+                { name: 'No motion', values: { ...defaults, motion: 'none' } },
+              ]
+            : []),
           ...(component.id === 'floating-chatbot'
             ? [
                 { name: 'SVG mascot', values: { ...defaults, launcherContent: 'SVG mascot' } },

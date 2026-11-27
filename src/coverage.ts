@@ -4,6 +4,19 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  'card-stack': {
+    implemented: [
+      'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',
+      'Composable item and next-button parts, stable IDs, controlled/uncontrolled order and dynamic card collections',
+      'Configurable direction, timing, layers, offset, scale and rotation; disabled and reduced-motion modes',
+      'Only the front card is interactive; nested controls keep their actions, keyboard focus moves to the next front card',
+    ],
+    notes: [
+      'Place CardStackItem parts directly inside CardStack (mapped items and fragments are supported). Order values must match unique card values.',
+      'Uses the browser Web Animations API; unsupported browsers and disabled motion still reorder cards. Cancelled animations never overwrite newer externally supplied order.',
+      'Keep space around the deck for the exit movement. The playground bounds the animation inside its canvas.',
+    ],
+  },
   'floating-chatbot': {
     implemented: [
       'Fixed or container-positioned chatbot with React-node launchers and optional yes/no/loading/waiting/warning visuals',

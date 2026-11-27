@@ -27,6 +27,13 @@ export const components: ComponentInfo[] = [
     keywords: 'workflow graph nodes ports edges editor connections history',
   },
   {
+    id: 'card-stack',
+    name: 'Card Stack',
+    category: 'Data display',
+    description: 'Give every card a moment at the front.',
+    keywords: 'card stack deck layered click cycle animation shuffle',
+  },
+  {
     id: 'pdf-viewer',
     name: 'PDF Viewer',
     category: 'Data display',

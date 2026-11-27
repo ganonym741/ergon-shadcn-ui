@@ -27,6 +27,7 @@ const ExpansionPreview = React.lazy(() => import('./expansion-preview'))
 const RichTextPreview = React.lazy(() => import('./rich-text-preview'))
 const ChartPreview = React.lazy(() => import('./chart-preview'))
 const HeaderPreview = React.lazy(() => import('./header-preview'))
+const CardStackPreview = React.lazy(() => import('./card-stack-preview'))
 const FloatingChatbotPreview = React.lazy(() => import('./floating-chatbot-preview'))
 export interface PlaygroundEvent {
   type: string
@@ -156,6 +157,14 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
       </React.Suspense>
     )
   switch (id) {
+    case 'card-stack':
+      return (
+        <React.Suspense
+          fallback={<p className="text-sm text-muted-foreground">Loading card stack…</p>}
+        >
+          <CardStackPreview id={id} config={v} onEvent={onEvent} />
+        </React.Suspense>
+      )
     case 'floating-chatbot':
       return (
         <React.Suspense

@@ -2,6 +2,30 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
+
+const cards = [
+  { id: "idea", title: "Make space for a good idea." },
+  { id: "craft", title: "Details make the difference." },
+  { id: "next", title: "There is more to discover." },
+]
+export function Ideas() {
+  return <div className="px-10 pb-20 pt-8">
+    <CardStack className="mx-auto max-w-sm" height={260} direction="right"
+      onOrderChange={order => console.log("Front to back:", order)}>
+      {cards.map(card => <CardStackItem key={card.id} value={card.id} label={card.title}>
+        <h3 className="text-2xl font-semibold">{card.title}</h3>
+        <p className="mt-4 text-sm text-muted-foreground">Click this front card to move it to the back.</p>
+      </CardStackItem>)}
+      <CardStackNext className="absolute -bottom-14 right-0" />
+    </CardStack>
+  </div>
+}
+// Supply order + onOrderChange for application-owned order; defaultOrder sets the initial order.
+// Adjust visibleCount, offset, scaleStep, rotation, duration, direction and height.
+// motion="system" follows reduced motion, "full" enables animation, "none" reorders immediately.
+// Buttons/links/inputs inside the front card do not cycle it. data-card-stack-no-cycle opts out a region.
+// useCardStack exposes next(), order, frontId, isAnimating and canAdvance.`,
   'floating-chatbot': `import { FloatingChatbot, FloatingChatbotImage } from "@/components/ui/floating-chatbot"
 
 // Download the licensed clips and posters from the playground and place them

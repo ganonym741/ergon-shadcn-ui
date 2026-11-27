@@ -93,6 +93,23 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'card-stack':
+      content = (
+        <div className="relative h-36 w-48">
+          <div className="absolute inset-x-3 top-5 h-28 rotate-6 rounded-xl border bg-primary/10" />
+          <div className="absolute inset-x-2 top-3 h-28 -rotate-3 rounded-xl border bg-muted" />
+          <div className="absolute inset-x-0 top-0 flex h-28 flex-col justify-between rounded-xl border bg-background p-4 shadow-sm">
+            <Layers size={13} className="text-primary" />
+            <span className="text-[11px] font-semibold">
+              A good idea
+              <br />
+              comes to the front.
+            </span>
+            <span className="text-[7px] text-muted-foreground">Click to explore →</span>
+          </div>
+        </div>
+      )
+      break
     case 'floating-chatbot':
       content = (
         <div className="relative h-40 w-56">
