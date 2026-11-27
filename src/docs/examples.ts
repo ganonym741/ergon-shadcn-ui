@@ -2,6 +2,35 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  header: `import { Header, HeaderLocaleSelect, type HeaderNavItem } from "@/components/ui/header"
+import { Button } from "@/components/ui/button"
+
+const items: HeaderNavItem[] = [
+  { id: "products", label: "Products", groups: [
+    { id: "create", label: "Create", links: [
+      { id: "builder", label: "Page builder", href: "/builder", description: "Make a starting point your own." },
+      { id: "portfolio", label: "Portfolio", href: "/portfolio", description: "A home for your best work." },
+    ] },
+  ] },
+  { id: "pricing", label: "Pricing", href: "/pricing" },
+]
+
+export function SiteHeader() {
+  return <Header brand="Your brand" brandHref="/" items={items} sticky
+    variant="solid" collapseAt={960} maxContentWidth="80rem"
+    actions={<>
+      <HeaderLocaleSelect defaultValue="en" options={[{ value: "en", label: "English" }, { value: "id", label: "Indonesia" }]}
+        onValueChange={locale => console.log("Application locale:", locale)} />
+      <Button asChild size="sm"><a href="/get-started">Get started</a></Button>
+    </>} />
+}
+// Named parts: HeaderBrand, HeaderNavigation, HeaderActions, HeaderMenu,
+// HeaderMenuTrigger, HeaderMenuContent, HeaderMenuGroup, HeaderMenuLink, HeaderLink,
+// HeaderMobileTrigger, HeaderMobileContent and HeaderLocaleSelect.
+// Use menuValue/onMenuValueChange and mobileOpen/onMobileOpenChange for controlled state.
+// For your router: renderLink={(item, children) => <Link to={item.href}>{children}</Link>}
+// The router's link must forward its ref, className and click handlers to the anchor.`,
+
   ...productExamples,
   kanban: `import { Kanban, type KanbanColumnData } from "@/components/ui/kanban"
 import { useState } from "react"

@@ -28,6 +28,7 @@ React components built on shadcn/ui component source and community work, includi
 - Filter Builder: /r/filter-builder.json — Turn complex questions into clear, reusable conditions.
 - File Browser: /r/file-browser.json — A familiar home for files, folders, and shared work.
 - Image Cropper: /r/image-cropper.json — Frame the right detail before sharing an image.
+- Header: /r/header.json — Give every destination a clear place to begin.
 - Command Palette: /r/command-palette.json — Bring useful actions closer with a few keystrokes.
 - Tags Input: /r/tags-input.json — Collect ideas, labels, and keywords in one flexible field.
 - Phone Input: /r/phone-input.json — Make international phone numbers feel local.

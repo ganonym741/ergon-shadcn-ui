@@ -4,6 +4,18 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  header: {
+    implemented: [
+      'Responsive site navigation with grouped mega menus, descriptions, icons, badges and featured content',
+      'Named brand, navigation, menu, action, link, Dropdown-based language picker and mobile-sheet parts',
+      'Hover or click activation, controlled menus, keyboard navigation, Escape dismissal and mobile focus management',
+      'Container-width breakpoints, solid/glass/floating surfaces, sticky positioning, sizing, theme tokens and router link rendering',
+    ],
+    notes: [
+      'Applications supply destinations, authentication actions and translated content; locale selection does not translate the application automatically.',
+      'Desktop panels remain in the header DOM. Keep ancestor overflow visible when panels need to extend outside it; adjust collapseAt for the width of your navigation.',
+    ],
+  },
   ...productCoverage,
   kanban: {
     implemented: [

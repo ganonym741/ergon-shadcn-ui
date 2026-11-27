@@ -92,6 +92,35 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'header':
+      content = (
+        <div className="w-full px-4">
+          <div className="flex items-center justify-between rounded-t-lg border bg-background px-3 py-2">
+            <span className="flex items-center gap-1.5 text-[9px] font-semibold">
+              <Layers className="size-3 text-primary" />
+              Forma
+            </span>
+            <span className="flex items-center gap-2 text-[7px] text-muted-foreground">
+              Products <ChevronDown size={8} /> Resources
+            </span>
+            <span className="rounded bg-primary px-1.5 py-1 text-[7px] text-primary-foreground">
+              Start
+            </span>
+          </div>
+          <div className="relative rounded-b-lg border border-t-0 bg-primary/5 px-3 pb-3 pt-2">
+            <div className="grid grid-cols-2 gap-2 rounded-lg border bg-background p-2 shadow-sm">
+              {['Create', 'Explore'].map((label) => (
+                <div key={label}>
+                  <p className="mb-2 text-[7px] font-medium text-primary">{label}</p>
+                  <div className="mb-1 h-1 w-4/5 rounded bg-border" />
+                  <div className="h-1 w-3/5 rounded bg-border/60" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+      break
     case 'kanban':
     case 'calendar-plus':
     case 'gantt-chart':

@@ -1,6 +1,7 @@
 import { components } from '@/catalog'
 import { expansionControls } from './expansion-schema'
 import { productControls } from './product-schema'
+import { headerItems } from './header-data'
 import { chartIds, chartData, chartSeries, customChartOption, radarIndicators } from './chart-data'
 import {
   advancedChartIds,
@@ -66,6 +67,30 @@ const title = text('title', 'Title', 'A thoughtful workspace'),
   loading = bool('loading', 'Loading'),
   searchable = bool('searchable', 'Searchable', true)
 const controls: Record<string, Control[]> = {
+  header: [
+    json('items', 'Navigation items', headerItems),
+    text('brand', 'Brand name', 'Forma'),
+    select('variant', 'Surface', 'solid', ['solid', 'glass', 'floating']),
+    select('size', 'Header size', 'default', ['sm', 'default', 'lg']),
+    num('contentWidth', 'Maximum content width', 1200, 320, 1800),
+    num('collapseAt', 'Mobile breakpoint (available width)', 760, 320, 2400),
+    select('activation', 'Menu activation', 'hover', ['hover', 'click']),
+    num('delay', 'Hover delay (ms)', 160, 0, 1000),
+    select('menu', 'Initially open menu', 'closed', ['closed', 'products', 'resources']),
+    bool('sticky', 'Sticky header', true),
+    bool('mobileOpen', 'Initially open mobile navigation'),
+    bool('icons', 'Menu icons', true),
+    bool('descriptions', 'Link descriptions', true),
+    bool('badges', 'Link badges', true),
+    bool('featured', 'Featured menu panel', true),
+    bool('language', 'Language selector', true),
+    select('locale', 'Initial language', 'en', ['en', 'id', 'ja']),
+    select('actions', 'Action area', 'buttons', ['buttons', 'account', 'none']),
+    bool('login', 'Show sign-in action'),
+    text('loginLabel', 'Sign-in label', 'Log in'),
+    text('actionLabel', 'Primary action label', 'Get started'),
+    text('active', 'Initial active destination ID', 'pricing'),
+  ],
   'rich-text-editor': [
     text('label', 'Accessible label', 'Article editor'),
     text('placeholder', 'Placeholder', 'Tell your story…'),
@@ -1024,6 +1049,18 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'header'
+            ? [
+                { name: 'Mega menu', values: { ...defaults, menu: 'products', collapseAt: 640 } },
+                {
+                  name: 'Mobile navigation',
+                  values: { ...defaults, collapseAt: 2400, mobileOpen: true },
+                },
+                { name: 'Floating', values: { ...defaults, variant: 'floating', _radius: 16 } },
+                { name: 'Glass', values: { ...defaults, variant: 'glass' } },
+                { name: 'Signed in', values: { ...defaults, actions: 'account' } },
+              ]
+            : []),
           ...(component.category === 'Chart'
             ? [
                 { name: 'Loading', values: { ...defaults, loading: true } },

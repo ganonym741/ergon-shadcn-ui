@@ -209,6 +209,13 @@ export const components: ComponentInfo[] = [
     keywords: 'crop image zoom rotate aspect circle upload blob',
   },
   {
+    id: 'header',
+    name: 'Header',
+    category: 'Navigation',
+    description: 'Give every destination a clear place to begin.',
+    keywords: 'header navbar navigation mega menu mobile brand logo language sticky site',
+  },
+  {
     id: 'command-palette',
     name: 'Command Palette',
     category: 'Navigation',
