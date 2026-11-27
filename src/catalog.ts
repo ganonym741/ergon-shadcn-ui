@@ -62,6 +62,14 @@ export const components: ComponentInfo[] = [
     keywords: 'upload queue chunks resumable retry concurrency abort transport',
   },
   {
+    id: 'floating-chatbot',
+    name: 'Floating Chatbot',
+    category: 'AI',
+    description: 'A helpful conversation, always within reach.',
+    keywords:
+      'chatbot floating assistant ai support widget mascot animation chat launcher streaming',
+  },
+  {
     id: 'conversation',
     name: 'Conversation',
     category: 'AI',

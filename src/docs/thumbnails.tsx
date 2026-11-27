@@ -10,6 +10,7 @@ import {
   Check,
   Plus,
   Search,
+  Sparkles,
   Star,
   CalendarDays,
   Clock,
@@ -92,6 +93,31 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'floating-chatbot':
+      content = (
+        <div className="relative h-40 w-56">
+          <div className="absolute right-2 top-1 w-44 rounded-xl border bg-background shadow-sm">
+            <div className="flex items-center gap-2 border-b p-2">
+              <Sparkles size={12} className="text-primary" />
+              <span className="text-[8px] font-semibold">Your assistant</span>
+              <X size={9} className="ml-auto" />
+            </div>
+            <div className="space-y-2 p-3">
+              <div className="w-4/5 rounded-lg bg-muted p-2 text-[7px]">How can I help you?</div>
+              <div className="ml-auto w-3/5 rounded-lg bg-primary/10 p-2 text-[7px] text-primary">
+                Let's get started.
+              </div>
+              <div className="rounded border px-2 py-1.5 text-[7px] text-muted-foreground">
+                Write a message…
+              </div>
+            </div>
+          </div>
+          <span className="absolute bottom-0 right-2 grid size-7 place-content-center rounded-full bg-primary text-primary-foreground shadow-sm">
+            <Sparkles size={13} />
+          </span>
+        </div>
+      )
+      break
     case 'header':
       content = (
         <div className="w-full px-4">

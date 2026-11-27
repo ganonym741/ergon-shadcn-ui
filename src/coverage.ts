@@ -4,6 +4,23 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  'floating-chatbot': {
+    implemented: [
+      'Fixed or container-positioned chatbot with React-node launchers and optional yes/no/loading/waiting/warning visuals',
+      'Optional Unicode-safe typewriter greetings with typing speed, repeat pause, stable bubble sizing and reduced-motion support',
+      'Automatic loading/composing states, caller-selected launcherState, and fallback to launcher for missing state content',
+      'Explicit system/full/none motion preference and optional FloatingChatbotImage helper with still-image fallback',
+      'Composable panel, header, transcript and composer; controlled open/messages, suggestions, drafts and unread badges',
+      'Injected text or async-iterable responses, abort signals, stop, stale-response protection, retry and clear conversation',
+      'Theme tokens, RTL, responsive bounds, keyboard interaction, Escape dismissal and focus return',
+    ],
+    notes: [
+      'Applications supply onSendMessage and own AI credentials, provider stream parsing, persistence and moderation. Playground replies are simulated.',
+      'Minimizing preserves messages and ongoing replies while mounted; unmounting or clearing aborts the request. Streaming callbacks should honor the AbortSignal and yield text deltas.',
+      'Use position="absolute" inside a positioned container for an embedded widget. Keep ancestor overflow visible if its panel needs to extend outside that container.',
+      'Automatic priority is loading during a response, waiting for a nonempty draft in an open chat, otherwise idle. An explicit launcherState overrides it. Yes/no/warning are application decisions and do not automatically reset.',
+    ],
+  },
   header: {
     implemented: [
       'Responsive site navigation with grouped mega menus, descriptions, icons, badges and featured content',

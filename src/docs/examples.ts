@@ -2,6 +2,55 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  'floating-chatbot': `import { FloatingChatbot, FloatingChatbotImage } from "@/components/ui/floating-chatbot"
+
+// Download the licensed clips and posters from the playground and place them
+// in public/assistant. You can replace Mascot with any custom visual component.
+function Mascot({ state }: { state: "idle" | "yes" | "no" | "loading" | "waiting" | "warning" }) {
+  return <FloatingChatbotImage src={\`/assistant/ai-robo-\${state}.gif\`}
+    staticSrc={\`/assistant/ai-robo-\${state}.png\`} />
+}
+
+export function Assistant() {
+  return <FloatingChatbot title="Your assistant" launcherSize={80}
+    launcher={<Mascot state="idle" />}
+    yesState={<Mascot state="yes" />} noState={<Mascot state="no" />}
+    loadingState={<Mascot state="loading" />} waitingState={<Mascot state="waiting" />}
+    warningState={<Mascot state="warning" />}
+    greeting="Need a hand?" greetingAnimation="typewriter"
+    greetingCharactersPerSecond={40} greetingLoopInterval={5000}
+    motion="full"
+    suggestions={["What can you help with?"]}
+    onSendMessage={async (text, { messages, signal }) => {
+      // Your server owns API keys and the AI provider integration.
+      const response = await fetch("/api/chat", {
+        method: "POST", signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, messages }),
+      })
+      if (!response.ok) throw new Error("Unable to send. Please try again.")
+      const data: { reply: string } = await response.json()
+      return data.reply
+    }} />
+}
+// Streaming: return an AsyncIterable<string> of text deltas from your server adapter.
+// Use open/onOpenChange and messages/onMessagesChange for application-owned state.
+// launcher and all state props accept React nodes: images, animations or custom components.
+// Loading is automatic during a response; waiting is automatic for an open chat's
+// nonempty draft. Missing state content always falls back to launcher.
+// Set launcherState="yes", "no", "warning", "idle", "loading" or "waiting"
+// to override automatic selection. Omit it or use "auto" to restore automatic behavior.
+// Manual states do not infer anything from the reply and do not reset themselves.
+// FloatingChatbotImage optionally accepts staticSrc when motion is disabled.
+// Custom animation components can read motionAllowed/launcherState from useFloatingChatbot.
+// The cropped demo clips are separately licensed; installed source contains no artwork.
+// Greeting animation defaults to "none". greetingLoopInterval is the pause AFTER
+// typing, in milliseconds; use 0 to play once. Animation pauses while chat is open
+// or the page is hidden. motion="system" (the default) respects reduced motion;
+// motion="full" explicitly enables playback; motion="none" disables it.
+// Named parts: FloatingChatbotLauncher, FloatingChatbotImage, FloatingChatbotGreeting, FloatingChatbotPanel, FloatingChatbotHeader,
+// FloatingChatbotMessages, FloatingChatbotComposer and useFloatingChatbot.
+// ThemeProvider controls appearance; ConfigProvider can scope accent colors and RTL.`,
   header: `import { Header, HeaderLocaleSelect, type HeaderNavItem } from "@/components/ui/header"
 import { Button } from "@/components/ui/button"
 

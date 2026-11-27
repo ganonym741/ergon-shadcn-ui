@@ -174,6 +174,22 @@ export function DocumentPage({ page }: { page: string }) {
           </>
         ) : page === 'credits' ? (
           <>
+            <h2>AI robo animation</h2>
+            <p>
+              The Floating Chatbot playground uses{' '}
+              <a
+                href="https://lottiefiles.com/free-animation/ai-robo-ldhczFXzZC"
+                target="_blank"
+                rel="noreferrer"
+              >
+                AI robo by Maxence Chanel on LottieFiles
+              </a>
+              . Its cropped state clips and still images are adapted documentation assets under the{' '}
+              <a href="/LICENSES/lottie-simple.txt" target="_blank" rel="noreferrer">
+                Lottie Simple License
+              </a>
+              , separately from the component source.
+            </p>
             <h2>Apache ECharts</h2>
             <p>
               The Chart collection uses{' '}

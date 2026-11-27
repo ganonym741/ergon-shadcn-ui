@@ -27,6 +27,7 @@ const ExpansionPreview = React.lazy(() => import('./expansion-preview'))
 const RichTextPreview = React.lazy(() => import('./rich-text-preview'))
 const ChartPreview = React.lazy(() => import('./chart-preview'))
 const HeaderPreview = React.lazy(() => import('./header-preview'))
+const FloatingChatbotPreview = React.lazy(() => import('./floating-chatbot-preview'))
 export interface PlaygroundEvent {
   type: string
   value: unknown
@@ -155,6 +156,14 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
       </React.Suspense>
     )
   switch (id) {
+    case 'floating-chatbot':
+      return (
+        <React.Suspense
+          fallback={<p className="text-sm text-muted-foreground">Loading chatbot…</p>}
+        >
+          <FloatingChatbotPreview id={id} config={v} onEvent={onEvent} />
+        </React.Suspense>
+      )
     case 'header':
       return (
         <React.Suspense fallback={<p className="text-sm text-muted-foreground">Loading header…</p>}>

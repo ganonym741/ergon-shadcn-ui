@@ -67,6 +67,56 @@ const title = text('title', 'Title', 'A thoughtful workspace'),
   loading = bool('loading', 'Loading'),
   searchable = bool('searchable', 'Searchable', true)
 const controls: Record<string, Control[]> = {
+  'floating-chatbot': [
+    text('title', 'Assistant name', 'Milo'),
+    text('description', 'Description', 'Your friendly workspace assistant'),
+    select('launcherContent', 'Launcher content', 'GIF mascot', [
+      'GIF mascot',
+      'Button',
+      'SVG mascot',
+      'Image URL',
+      'Custom component',
+    ]),
+    num('launcherSize', 'Launcher size', 80, 32, 160),
+    select('launcherState', 'Launcher state', 'auto', [
+      'auto',
+      'idle',
+      'yes',
+      'no',
+      'loading',
+      'waiting',
+      'warning',
+    ]),
+    bool('yesState', 'Provide yes state', true),
+    bool('noState', 'Provide no state', true),
+    bool('loadingState', 'Provide loading state', true),
+    bool('waitingState', 'Provide waiting state', true),
+    bool('warningState', 'Provide warning state', true),
+    select('motion', 'Motion preference', 'full', ['full', 'system', 'none']),
+    text('imageSrc', 'Custom launcher image URL'),
+    text('staticImageSrc', 'Custom launcher still-image URL'),
+    bool('greeting', 'Show launcher greeting', true),
+    text('greetingText', 'Launcher greeting', 'Need a hand?'),
+    select('greetingAnimation', 'Greeting animation', 'typewriter', ['none', 'typewriter']),
+    num('greetingSpeed', 'Greeting characters per second', 20, 1, 200),
+    num('greetingInterval', 'Greeting repeat pause (seconds, 0 = once)', 3, 0, 120),
+    bool('open', 'Initially open'),
+    select('side', 'Corner', 'right', ['right', 'left']),
+    num('width', 'Panel width', 392, 280, 720),
+    num('height', 'Panel height', 500, 300, 900),
+    num('offset', 'Corner offset', 16, 8, 120),
+    bool('connected', 'Simulated AI callback', true),
+    bool('streaming', 'Stream simulated replies', true),
+    bool('failure', 'Fail first reply'),
+    num('delay', 'Reply delay (ms)', 1500, 0, 5000),
+    num('unread', 'Unread badge override', 0, 0, 99),
+    text('placeholder', 'Input placeholder', 'Ask Milo anything…'),
+    num('maxLength', 'Maximum message length', 4000, 1, 32000),
+    json('suggestions', 'Suggested prompts', ['What can you help with?', 'How do I get started?']),
+    bool('footer', 'Show demo footer', true),
+    bool('outside', 'Dismiss on outside interaction'),
+    disabled,
+  ],
   header: [
     json('items', 'Navigation items', headerItems),
     text('brand', 'Brand name', 'Forma'),
@@ -1049,6 +1099,43 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'floating-chatbot'
+            ? [
+                { name: 'SVG mascot', values: { ...defaults, launcherContent: 'SVG mascot' } },
+                {
+                  name: 'Typewriter greeting',
+                  values: {
+                    ...defaults,
+                    greetingAnimation: 'typewriter',
+                  },
+                },
+                {
+                  name: 'GIF state animations',
+                  values: { ...defaults, launcherContent: 'GIF mascot' },
+                },
+                { name: 'Open conversation', values: { ...defaults, open: true } },
+                {
+                  name: 'Custom launcher',
+                  values: { ...defaults, launcherContent: 'Custom component' },
+                },
+                {
+                  name: 'Plain button',
+                  values: { ...defaults, launcherContent: 'Button', launcherSize: 56 },
+                },
+                { name: 'Manual yes state', values: { ...defaults, launcherState: 'yes' } },
+                { name: 'Manual no state', values: { ...defaults, launcherState: 'no' } },
+                { name: 'Manual warning state', values: { ...defaults, launcherState: 'warning' } },
+                {
+                  name: 'State fallback',
+                  values: { ...defaults, launcherState: 'warning', warningState: false },
+                },
+                { name: 'Retry an error', values: { ...defaults, open: true, failure: true } },
+                {
+                  name: 'Connect your service',
+                  values: { ...defaults, open: true, connected: false },
+                },
+              ]
+            : []),
           ...(component.id === 'header'
             ? [
                 { name: 'Mega menu', values: { ...defaults, menu: 'products', collapseAt: 640 } },
