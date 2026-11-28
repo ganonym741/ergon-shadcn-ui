@@ -3,6 +3,7 @@ import { expansionControls } from './expansion-schema'
 import { productControls } from './product-schema'
 import { headerItems } from './header-data'
 import { cardStackData } from './card-stack-data'
+import { compositionControls, compositionPresets } from './composition-schema'
 import { chartIds, chartData, chartSeries, customChartOption, radarIndicators } from './chart-data'
 import {
   advancedChartIds,
@@ -1102,6 +1103,7 @@ export interface PlaygroundSpec {
 }
 Object.assign(controls, expansionControls)
 Object.assign(controls, productControls)
+Object.assign(controls, compositionControls)
 export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
   components.map((component) => {
     const fields = controls[component.id]
@@ -1114,6 +1116,10 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(compositionPresets[component.id] ?? []).map((preset) => ({
+            name: preset.name,
+            values: { ...defaults, ...preset.values },
+          })),
           ...(component.id === 'card-stack'
             ? [
                 { name: 'Fanned deck', values: { ...defaults, rotation: 5, offset: 20 } },

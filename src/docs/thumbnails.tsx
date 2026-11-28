@@ -93,6 +93,17 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'button-group':
+      content = (
+        <div className="flex items-stretch overflow-hidden rounded-lg border bg-background text-[10px] shadow-sm">
+          <span className="px-4 py-3">Archive</span>
+          <span className="border-s px-4 py-3">Duplicate</span>
+          <span className="border-s bg-primary/10 px-3 py-3 text-primary">
+            <ChevronDown size={12} />
+          </span>
+        </div>
+      )
+      break
     case 'card-stack':
       content = (
         <div className="relative h-36 w-48">

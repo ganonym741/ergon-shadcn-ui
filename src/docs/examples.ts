@@ -2,6 +2,22 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  'button-group': `import { Button } from "@/components/ui/button"
+import { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { useState } from "react"
+
+export function Quantity() {
+  const [quantity, setQuantity] = useState(1)
+  return <ButtonGroup aria-label="Item quantity">
+    <Button type="button" variant="outline" aria-label="Decrease quantity" disabled={quantity === 0} onClick={() => setQuantity(quantity - 1)}>\u2212</Button>
+    <ButtonGroupText aria-live="polite">{quantity}</ButtonGroupText>
+    <Button type="button" variant="outline" aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)}>+</Button>
+  </ButtonGroup>
+}
+// orientation="vertical" stacks actions; variant="separated" adds a gap.
+// Compose Input, nested groups or a DropdownMenuTrigger asChild around a Button.
+// ButtonGroupSeparator defaults to a vertical divider; use orientation="horizontal" in a vertical group.
+// Each control owns its size, appearance, disabled state and native Tab stop.`,
   'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
 
 const cards = [

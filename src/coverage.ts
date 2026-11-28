@@ -4,6 +4,17 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  'button-group': {
+    implemented: [
+      'Composable horizontal/vertical attached or separated action groups',
+      'Text/addon and separator parts; input, quantity and split-dropdown compositions',
+      'Native button focus, disabled states, theme tokens and logical RTL borders',
+    ],
+    notes: [
+      'Button Group arranges actions; use Toggle Group for selectable state. Tab retains each control in the natural focus order.',
+      'Pass sizes and variants to individual controls. Wide groups can be placed in an overflow container.',
+    ],
+  },
   'card-stack': {
     implemented: [
       'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',

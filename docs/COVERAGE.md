@@ -2,6 +2,16 @@
 
 Each component provides editable source, typed APIs, and an interactive playground. This document is generated from src/coverage.ts.
 
+## General
+
+| Component | Capabilities | Verification / integration notes |
+| --- | --- | --- |
+| Button Group | Composable horizontal/vertical attached or separated action groups; Text/addon and separator parts; input, quantity and split-dropdown compositions; Native button focus, disabled states, theme tokens and logical RTL borders | Button Group arranges actions; use Toggle Group for selectable state. Tab retains each control in the natural focus order.; Pass sizes and variants to individual controls. Wide groups can be placed in an overflow container. |
+| Button | Variants, sizes, icons, loading, disabled, links via asChild; Soft, success, warning, dashed and destructive treatments | Playground and source available. |
+| Float Button | Floating actions; Back-to-top; Custom placement and grouping by composition; Automatic scroll visibility threshold; Expandable action groups | Playground and source available. |
+| Icon | Lucide icon surface; Size, stroke, color, and accessible labels; Custom icon sprite registry | Playground and source available. |
+| Typography | Heading, paragraph, code, and quote hierarchy; Copyable and editable text; Multi-line ellipsis; Expandable ellipsis and tooltips; Advanced edit triggers | Playground and source available. |
+
 ## Data entry
 
 | Component | Capabilities | Verification / integration notes |
@@ -151,15 +161,6 @@ Each component provides editable source, typed APIs, and an interactive playgrou
 | Pagination | Composable page links, previous/next, ellipsis; Active state and accessible navigation; Quick-jump/page-size convenience wrapper | Playground and source available. |
 | Steps | Controlled step navigation; Horizontal/vertical; Responsive layout based on available component width; Descriptions and disabled steps; Error/wait/status variants; Custom step icons | Playground and source available. |
 | Tabs | Controlled/uncontrolled tabs; Keyboard navigation; Independent parts and orientations; Overflow tab navigation; Closable/reorderable tabs | Playground and source available. |
-
-## General
-
-| Component | Capabilities | Verification / integration notes |
-| --- | --- | --- |
-| Button | Variants, sizes, icons, loading, disabled, links via asChild; Soft, success, warning, dashed and destructive treatments | Playground and source available. |
-| Float Button | Floating actions; Back-to-top; Custom placement and grouping by composition; Automatic scroll visibility threshold; Expandable action groups | Playground and source available. |
-| Icon | Lucide icon surface; Size, stroke, color, and accessible labels; Custom icon sprite registry | Playground and source available. |
-| Typography | Heading, paragraph, code, and quote hierarchy; Copyable and editable text; Multi-line ellipsis; Expandable ellipsis and tooltips; Advanced edit triggers | Playground and source available. |
 
 ## Layout
 

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "Button Group",
+  "description": "Related actions, thoughtfully connected.",
+  "dependencies": [
+    "clsx@2.1.1",
+    "radix-ui@1.8.1",
+    "tailwind-merge@3.7.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button-group.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { Slot } from 'radix-ui'\nimport { cn } from '@/lib/utils'\n\nexport interface ButtonGroupProps extends React.ComponentProps<'div'> {\n  orientation?: 'horizontal' | 'vertical'\n  variant?: 'attached' | 'separated'\n}\n/** Groups actions without introducing selection state or changing their Tab order. */\nexport function ButtonGroup({\n  orientation = 'horizontal',\n  variant = 'attached',\n  className,\n  ...props\n}: ButtonGroupProps) {\n  return (\n    <div\n      {...props}\n      role={props.role ?? 'group'}\n      data-slot=\"button-group\"\n      data-orientation={orientation}\n      data-variant={variant}\n      className={cn(\n        'inline-flex max-w-full items-stretch [&>*]:min-w-0 [&>*]:shrink-0 [&>*:focus-within]:relative [&>*:focus-within]:z-10',\n        orientation === 'vertical' ? 'flex-col' : 'flex-row',\n        variant === 'separated'\n          ? 'gap-2'\n          : orientation === 'vertical'\n            ? '[&>:not(:first-child)]:-mt-px [&>:not(:first-child)]:rounded-t-none [&>:not(:last-child)]:rounded-b-none'\n            : '[&>:not(:first-child)]:-ms-px [&>:not(:first-child)]:rounded-s-none [&>:not(:last-child)]:rounded-e-none',\n        className,\n      )}\n    />\n  )\n}\nexport function ButtonGroupText({\n  asChild = false,\n  className,\n  ...props\n}: React.ComponentProps<'span'> & { asChild?: boolean }) {\n  const Component = asChild ? Slot.Root : 'span'\n  return (\n    <Component\n      {...props}\n      data-slot=\"button-group-text\"\n      className={cn(\n        'inline-flex items-center justify-center gap-2 rounded-md border bg-muted/50 px-3 text-sm text-muted-foreground [&_svg]:size-4',\n        className,\n      )}\n    />\n  )\n}\nexport function ButtonGroupSeparator({\n  orientation = 'vertical',\n  className,\n  ...props\n}: React.ComponentProps<'span'> & { orientation?: 'horizontal' | 'vertical' }) {\n  return (\n    <span\n      {...props}\n      role=\"separator\"\n      aria-orientation={orientation}\n      data-slot=\"button-group-separator\"\n      className={cn(\n        'relative z-1 shrink-0 self-stretch bg-border',\n        orientation === 'vertical' ? 'w-px' : 'h-px',\n        className,\n      )}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    },
+    {
+      "path": "LICENSES/shadcn-ui.txt",
+      "type": "registry:file",
+      "target": "~/LICENSES/shadcn-ui.txt",
+      "content": "MIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "path": "LICENSES/ergonui.txt",
+      "type": "registry:file",
+      "target": "~/LICENSES/ergonui.txt",
+      "content": "MIT License\n\nCopyright (c) 2026 ErgonUI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ]
+}

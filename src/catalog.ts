@@ -20,6 +20,13 @@ export interface ComponentInfo {
 }
 export const components: ComponentInfo[] = [
   {
+    id: 'button-group',
+    name: 'Button Group',
+    category: 'General',
+    description: 'Related actions, thoughtfully connected.',
+    keywords: 'buttons group attached split action input quantity vertical',
+  },
+  {
     id: 'workflow-editor',
     name: 'Workflow Editor',
     category: 'Data entry',
