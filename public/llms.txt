@@ -3,6 +3,7 @@ React components built on shadcn/ui component source and community work, includi
 
 - Button Group: /r/button-group.json — Related actions, thoughtfully connected.
 - Message Layout: /r/message-layout.json — Give every conversation its own shape.
+- Context Menu: /r/context-menu.json — The right actions, right where you need them.
 - Workflow Editor: /r/workflow-editor.json — Give every step a clear connection to the next.
 - Card Stack: /r/card-stack.json — Give every card a moment at the front.
 - PDF Viewer: /r/pdf-viewer.json — Read, search and explore a document in place.

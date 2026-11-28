@@ -34,6 +34,13 @@ export const components: ComponentInfo[] = [
     keywords: 'message conversation bubble avatar sender reply chat layout',
   },
   {
+    id: 'context-menu',
+    name: 'Context Menu',
+    category: 'Navigation',
+    description: 'The right actions, right where you need them.',
+    keywords: 'context menu right click long press checkbox radio submenu shortcut',
+  },
+  {
     id: 'workflow-editor',
     name: 'Workflow Editor',
     category: 'Data entry',

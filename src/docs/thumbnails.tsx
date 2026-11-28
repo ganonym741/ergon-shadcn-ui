@@ -120,6 +120,26 @@ export function Thumbnail({ id }: { id: string }) {
         </div>
       )
       break
+    case 'context-menu':
+      content = (
+        <div className="w-40 rounded-xl border bg-popover p-2 text-[9px] shadow-lg">
+          <div className="px-2 py-1 text-[8px] text-muted-foreground">Project actions</div>
+          <div className="flex items-center gap-2 rounded bg-accent p-2">
+            <Folder size={11} />
+            Open<span className="ms-auto text-muted-foreground">↵</span>
+          </div>
+          <div className="flex items-center gap-2 p-2">
+            <File size={11} />
+            Duplicate
+          </div>
+          <div className="my-1 border-t" />
+          <div className="flex items-center gap-2 px-2 py-1">
+            <Check size={11} />
+            Show grid
+          </div>
+        </div>
+      )
+      break
     case 'card-stack':
       content = (
         <div className="relative h-36 w-48">

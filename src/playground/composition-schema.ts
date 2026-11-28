@@ -45,6 +45,16 @@ export const compositionControls: Record<string, Control[]> = {
     flag('grouped', 'Consecutive messages', false),
     flag('composer', 'Show reply composer'),
   ],
+  'context-menu': [
+    text('label', 'Target label', 'Project canvas'),
+    flag('nested', 'Submenu'),
+    flag('checkbox', 'Checkbox item'),
+    flag('radio', 'Radio items'),
+    flag('shortcuts', 'Shortcut hints'),
+    flag('destructive', 'Destructive action'),
+    flag('disabledItem', 'Disable duplicate', false),
+    flag('disabled', 'Disable menu', false),
+  ],
 }
 export const compositionPresets: Record<string, { name: string; values: Config }[]> = {
   'button-group': [
@@ -61,5 +71,14 @@ export const compositionPresets: Record<string, { name: string; values: Config }
     { name: 'Same-side conversation', values: { align: 'start', variant: 'soft' } },
     { name: 'Compact', values: { density: 'compact', header: false } },
     { name: 'Without avatars', values: { avatar: false } },
+  ],
+  'context-menu': [
+    {
+      name: 'Basic actions',
+      values: { nested: false, checkbox: false, radio: false, destructive: false },
+    },
+    { name: 'Selection controls', values: { checkbox: true, radio: true } },
+    { name: 'Disabled menu', values: { disabled: true } },
+    { name: 'Disabled action', values: { disabledItem: true } },
   ],
 }

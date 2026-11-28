@@ -27,6 +27,17 @@ export const coverage: Record<string, Coverage> = {
       'Applications own message state, delivery, uploads, timestamps, announcements and persistence. The playground composer adds local messages only.',
     ],
   },
+  'context-menu': {
+    implemented: [
+      'Right-click, touch long-press and ContextMenu/Shift+F10 activation',
+      'Groups, labels, icons, checkbox/radio selection, disabled/destructive actions and nested menus',
+      'Portal-container theming, collision-aware scrolling, keyboard/typeahead navigation and Escape dismissal',
+    ],
+    notes: [
+      'Uses the installed Radix menu primitive. ContextMenuTrigger is focusable by default; customize tabIndex when composing another focusable element.',
+      'Shortcut is a visual hint. Register keyboard shortcuts in the application. Submenus and main content portal into the configured ErgonUI container.',
+    ],
+  },
   'card-stack': {
     implemented: [
       'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',

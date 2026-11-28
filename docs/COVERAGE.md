@@ -55,6 +55,21 @@ Each component provides editable source, typed APIs, and an interactive playgrou
 | Tour | Step navigation and skip/finish; Target-anchored popovers; Target spotlight with scroll/resize updates; Centered fallback and keyboard dismissal; Animated target transitions; Cross-route walkthroughs | beforeEnter can await navigation or target preparation before each step. |
 | Tree | Controlled checking and expansion; Descendant propagation and mixed parents; Keyboard traversal; Virtual rows and async children; Cycle/disabled drop guards with external mutation callback; Drag placement/reordering UI | Playground and source available. |
 
+## Navigation
+
+| Component | Capabilities | Verification / integration notes |
+| --- | --- | --- |
+| Context Menu | Right-click, touch long-press and ContextMenu/Shift+F10 activation; Groups, labels, icons, checkbox/radio selection, disabled/destructive actions and nested menus; Portal-container theming, collision-aware scrolling, keyboard/typeahead navigation and Escape dismissal | Uses the installed Radix menu primitive. ContextMenuTrigger is focusable by default; customize tabIndex when composing another focusable element.; Shortcut is a visual hint. Register keyboard shortcuts in the application. Submenus and main content portal into the configured ErgonUI container. |
+| Header | Responsive site navigation with grouped mega menus, descriptions, icons, badges and featured content; Named brand, navigation, menu, action, link, Dropdown-based language picker and mobile-sheet parts; Hover or click activation, controlled menus, keyboard navigation, Escape dismissal and mobile focus management; Container-width breakpoints, solid/glass/floating surfaces, sticky positioning, sizing, theme tokens and router link rendering | Applications supply destinations, authentication actions and translated content; locale selection does not translate the application automatically.; Desktop panels remain in the header DOM. Keep ancestor overflow visible when panels need to extend outside it; adjust collapseAt for the width of your navigation. |
+| Command Palette | Grouped searchable commands, nested navigation, shortcuts and disabled actions; Abortable async search/actions, retry and pending/error feedback; Composable trigger/content/item parts, keyboard navigation and focus restoration | Default Ctrl/Command+K shortcut ignores editable fields unless enableInInputs is set. Navigation and persistence are supplied through action callbacks. |
+| Anchor | Nested anchor links; Offset-aware section scrolling; Window and nested scroll containers; Scrollspy active tracking; Horizontal anchor preset | Playground and source available. |
+| Breadcrumb | Composable links, separators and current page; Ellipsis and custom separators; Route-derived item helper | Playground and source available. |
+| Dropdown | Accessible menus, nested submenus, groups; Checkbox and radio items; Shortcuts, placement and keyboard navigation; Context-menu trigger recipe | Playground and source available. |
+| Menu | Nested navigation, icons and disabled items; Controlled selected destination; Horizontal and collapsed menu modes; Keyboard arrow roving | Playground and source available. |
+| Pagination | Composable page links, previous/next, ellipsis; Active state and accessible navigation; Quick-jump/page-size convenience wrapper | Playground and source available. |
+| Steps | Controlled step navigation; Horizontal/vertical; Responsive layout based on available component width; Descriptions and disabled steps; Error/wait/status variants; Custom step icons | Playground and source available. |
+| Tabs | Controlled/uncontrolled tabs; Keyboard navigation; Independent parts and orientations; Overflow tab navigation; Closable/reorderable tabs | Playground and source available. |
+
 ## Data entry
 
 | Component | Capabilities | Verification / integration notes |
@@ -148,20 +163,6 @@ Each component provides editable source, typed APIs, and an interactive playgrou
 | Combo Chart | Mixed bar, line and area series with stable IDs; Named multiple value axes, per-series axis mapping, units and stacking groups; Legend, data zoom, labels, data table and native option overrides | Playground and source available. |
 | Sankey Chart | Weighted node/link flows with stable IDs and labels; Horizontal/vertical orientation, node alignment, spacing, dragging and adjacency emphasis; Cycle and link validation, accessible edge table and native overrides | Sankey flows must form a directed acyclic graph with finite, nonnegative weights. |
 | Candlestick Chart | Typed OHLC observations with linked price/volume panels; Configurable moving averages, bullish/bearish colors and linked data zoom; Pointer brush and keyboard range controls, selection callbacks and readable OHLC table | Examples use simulated market observations. Canvas, zoom and brush modules load on demand. |
-
-## Navigation
-
-| Component | Capabilities | Verification / integration notes |
-| --- | --- | --- |
-| Header | Responsive site navigation with grouped mega menus, descriptions, icons, badges and featured content; Named brand, navigation, menu, action, link, Dropdown-based language picker and mobile-sheet parts; Hover or click activation, controlled menus, keyboard navigation, Escape dismissal and mobile focus management; Container-width breakpoints, solid/glass/floating surfaces, sticky positioning, sizing, theme tokens and router link rendering | Applications supply destinations, authentication actions and translated content; locale selection does not translate the application automatically.; Desktop panels remain in the header DOM. Keep ancestor overflow visible when panels need to extend outside it; adjust collapseAt for the width of your navigation. |
-| Command Palette | Grouped searchable commands, nested navigation, shortcuts and disabled actions; Abortable async search/actions, retry and pending/error feedback; Composable trigger/content/item parts, keyboard navigation and focus restoration | Default Ctrl/Command+K shortcut ignores editable fields unless enableInInputs is set. Navigation and persistence are supplied through action callbacks. |
-| Anchor | Nested anchor links; Offset-aware section scrolling; Window and nested scroll containers; Scrollspy active tracking; Horizontal anchor preset | Playground and source available. |
-| Breadcrumb | Composable links, separators and current page; Ellipsis and custom separators; Route-derived item helper | Playground and source available. |
-| Dropdown | Accessible menus, nested submenus, groups; Checkbox and radio items; Shortcuts, placement and keyboard navigation; Context-menu trigger recipe | Playground and source available. |
-| Menu | Nested navigation, icons and disabled items; Controlled selected destination; Horizontal and collapsed menu modes; Keyboard arrow roving | Playground and source available. |
-| Pagination | Composable page links, previous/next, ellipsis; Active state and accessible navigation; Quick-jump/page-size convenience wrapper | Playground and source available. |
-| Steps | Controlled step navigation; Horizontal/vertical; Responsive layout based on available component width; Descriptions and disabled steps; Error/wait/status variants; Custom step icons | Playground and source available. |
-| Tabs | Controlled/uncontrolled tabs; Keyboard navigation; Independent parts and orientations; Overflow tab navigation; Closable/reorderable tabs | Playground and source available. |
 
 ## Layout
 

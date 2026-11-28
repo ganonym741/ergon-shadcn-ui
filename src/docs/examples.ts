@@ -44,6 +44,37 @@ export function ConversationRows() {
 // MessageContent places its direct header/bubble/footer parts into the message grid.
 // Render text, images, Trace or custom React content in MessageBubble.
 // This entry provides layout; the separate message entry provides toast notifications.`,
+  'context-menu': `import { useState } from "react"
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuShortcut } from "@/components/ui/context-menu"
+
+export function ProjectMenu() {
+  const [grid, setGrid] = useState(true)
+  const [density, setDensity] = useState("comfortable")
+  const [action, setAction] = useState("")
+  return <>
+    <ContextMenu>
+      <ContextMenuTrigger className="block rounded-xl border border-dashed p-12">Right click or press Shift + F10</ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem onSelect={() => setAction("Opened")}>Open<ContextMenuShortcut>\u21B5</ContextMenuShortcut></ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>Export</ContextMenuSubTrigger>
+          <ContextMenuSubContent><ContextMenuItem onSelect={() => setAction("PDF export requested")}>PDF document</ContextMenuItem></ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuCheckboxItem checked={grid} onCheckedChange={value => setGrid(value === true)}>Show grid</ContextMenuCheckboxItem>
+        <ContextMenuRadioGroup value={density} onValueChange={setDensity}>
+          <ContextMenuRadioItem value="comfortable">Comfortable</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="compact">Compact</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="destructive" onSelect={() => setAction("Archive requested")}>Archive</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+    <p role="status">{action}</p>
+  </>
+}
+// Shortcut hints do not register global keyboard shortcuts.
+// Use disabled on the trigger or individual items; labels/groups are separate named parts.`,
   'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
 
 const cards = [

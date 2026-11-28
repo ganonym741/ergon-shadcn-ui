@@ -8,6 +8,7 @@ import {
   Plus,
   Send,
   Sparkles,
+  Folder,
   ExternalLink,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -22,6 +23,7 @@ import {
   MessageBubble,
   MessageFooter,
 } from '@/components/ui/message-layout'
+import * as Menu from '@/components/ui/context-menu'
 import * as Dropdown from '@/components/ui/dropdown-menu'
 import type { PreviewProps } from './preview'
 import type { ButtonGroupProps } from '@/components/ui/button-group'
@@ -235,12 +237,125 @@ function Messages({ config: v, onEvent }: PreviewProps) {
     </div>
   )
 }
+function Context({ config: v, onEvent }: PreviewProps) {
+  const [checked, setChecked] = React.useState(true),
+    [view, setView] = React.useState('comfortable'),
+    [action, setAction] = React.useState('No action selected')
+  const select = (value: string) => {
+    setAction(value)
+    onEvent({ type: 'select', value, time: Date.now() })
+  }
+  return (
+    <div className="mx-auto w-full max-w-lg space-y-4">
+      <Menu.ContextMenu
+        onOpenChange={(open) => onEvent({ type: 'open', value: open, time: Date.now() })}
+      >
+        <Menu.ContextMenuTrigger
+          disabled={!!v.disabled}
+          className="flex min-h-60 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed bg-muted/20 p-8 text-center"
+        >
+          <span className="grid size-12 place-items-center rounded-2xl border bg-background">
+            <Folder className="size-5 text-primary" />
+          </span>
+          <span className="font-semibold">{String(v.label)}</span>
+          <span className="text-xs text-muted-foreground">
+            Right click, long press, or focus and press Shift + F10.
+          </span>
+        </Menu.ContextMenuTrigger>
+        <Menu.ContextMenuContent>
+          <Menu.ContextMenuLabel>Project actions</Menu.ContextMenuLabel>
+          <Menu.ContextMenuGroup>
+            <Menu.ContextMenuItem onSelect={() => select('Opened project')}>
+              <Folder />
+              Open{v.shortcuts && <Menu.ContextMenuShortcut>↵</Menu.ContextMenuShortcut>}
+            </Menu.ContextMenuItem>
+            <Menu.ContextMenuItem
+              disabled={!!v.disabledItem}
+              onSelect={() => select('Duplicated project')}
+            >
+              <Copy />
+              Duplicate{v.shortcuts && <Menu.ContextMenuShortcut>⌘D</Menu.ContextMenuShortcut>}
+            </Menu.ContextMenuItem>
+          </Menu.ContextMenuGroup>
+          {v.nested && (
+            <Menu.ContextMenuSub>
+              <Menu.ContextMenuSubTrigger>
+                <Download />
+                Export
+              </Menu.ContextMenuSubTrigger>
+              <Menu.ContextMenuSubContent>
+                <Menu.ContextMenuItem onSelect={() => select('Exported PDF')}>
+                  PDF document
+                </Menu.ContextMenuItem>
+                <Menu.ContextMenuItem onSelect={() => select('Exported image')}>
+                  Image
+                </Menu.ContextMenuItem>
+              </Menu.ContextMenuSubContent>
+            </Menu.ContextMenuSub>
+          )}
+          {v.checkbox && (
+            <>
+              <Menu.ContextMenuSeparator />
+              <Menu.ContextMenuCheckboxItem
+                checked={checked}
+                onCheckedChange={(value) => {
+                  setChecked(value === true)
+                  select(`Grid ${value ? 'on' : 'off'}`)
+                }}
+              >
+                Show grid
+              </Menu.ContextMenuCheckboxItem>
+            </>
+          )}
+          {v.radio && (
+            <>
+              <Menu.ContextMenuSeparator />
+              <Menu.ContextMenuLabel inset>Density</Menu.ContextMenuLabel>
+              <Menu.ContextMenuRadioGroup
+                value={view}
+                onValueChange={(value) => {
+                  setView(value)
+                  select(`Density: ${value}`)
+                }}
+              >
+                <Menu.ContextMenuRadioItem value="comfortable">
+                  Comfortable
+                </Menu.ContextMenuRadioItem>
+                <Menu.ContextMenuRadioItem value="compact">Compact</Menu.ContextMenuRadioItem>
+              </Menu.ContextMenuRadioGroup>
+            </>
+          )}
+          {v.destructive && (
+            <>
+              <Menu.ContextMenuSeparator />
+              <Menu.ContextMenuItem
+                variant="destructive"
+                onSelect={() => select('Archive requested (example only)')}
+              >
+                <Archive />
+                Archive project
+              </Menu.ContextMenuItem>
+            </>
+          )}
+        </Menu.ContextMenuContent>
+      </Menu.ContextMenu>
+      <p role="status" className="text-xs text-muted-foreground">
+        {action} · Grid {checked ? 'on' : 'off'} · {view}
+      </p>
+      <p className="text-xs text-muted-foreground">
+        Shortcut labels are hints. Register shortcuts in your application.
+      </p>
+    </div>
+  )
+}
 export default function CompositionPreview(props: PreviewProps) {
   switch (props.id) {
     case 'button-group':
       return <Actions {...props} />
     case 'message-layout':
       return <Messages {...props} />
+    case 'context-menu':
+      return <Context {...props} />
     default:
       return null
   }
