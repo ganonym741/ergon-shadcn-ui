@@ -159,6 +159,7 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
     )
   switch (id) {
     case 'button-group':
+    case 'message-layout':
       return <CompositionPreview id={id} config={v} onEvent={onEvent} />
     case 'card-stack':
       return (

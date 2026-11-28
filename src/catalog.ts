@@ -27,6 +27,13 @@ export const components: ComponentInfo[] = [
     keywords: 'buttons group attached split action input quantity vertical',
   },
   {
+    id: 'message-layout',
+    name: 'Message Layout',
+    category: 'Data display',
+    description: 'Give every conversation its own shape.',
+    keywords: 'message conversation bubble avatar sender reply chat layout',
+  },
+  {
     id: 'workflow-editor',
     name: 'Workflow Editor',
     category: 'Data entry',

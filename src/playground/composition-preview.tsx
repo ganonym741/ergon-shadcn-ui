@@ -7,14 +7,25 @@ import {
   Minus,
   Plus,
   Send,
+  Sparkles,
   ExternalLink,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@/components/ui/button-group'
+import {
+  Message,
+  MessageGroup,
+  MessageAvatar,
+  MessageContent,
+  MessageHeader,
+  MessageBubble,
+  MessageFooter,
+} from '@/components/ui/message-layout'
 import * as Dropdown from '@/components/ui/dropdown-menu'
 import type { PreviewProps } from './preview'
 import type { ButtonGroupProps } from '@/components/ui/button-group'
+import type { MessageProps } from '@/components/ui/message-layout'
 
 function Actions({ config: v, onEvent }: PreviewProps) {
   const [quantity, setQuantity] = React.useState(2),
@@ -129,10 +140,107 @@ function Actions({ config: v, onEvent }: PreviewProps) {
     </div>
   )
 }
+function Messages({ config: v, onEvent }: PreviewProps) {
+  const [draft, setDraft] = React.useState(''),
+    [replies, setReplies] = React.useState<string[]>([]),
+    [notice, setNotice] = React.useState('')
+  const row = (text: string, outgoing = false, showAvatar = true) => (
+    <Message
+      align={outgoing ? (v.align as MessageProps['align']) : 'start'}
+      variant={outgoing ? (v.variant as MessageProps['variant']) : 'soft'}
+      density={v.density as MessageProps['density']}
+      aria-label={outgoing ? 'Your message' : 'Message from Nora'}
+    >
+      {v.avatar && (
+        <MessageAvatar
+          aria-label={showAvatar ? (outgoing ? 'You' : 'Nora') : undefined}
+          aria-hidden={!showAvatar || undefined}
+          className={!showAvatar ? 'invisible' : undefined}
+        >
+          {outgoing ? 'ME' : <Sparkles />}
+        </MessageAvatar>
+      )}
+      <MessageContent>
+        {v.header && (
+          <MessageHeader>
+            <span className="font-medium">{outgoing ? 'You' : 'Nora'}</span>
+            <time dateTime="2026-11-27T09:41:00+07:00">09:41</time>
+          </MessageHeader>
+        )}
+        <MessageBubble>{text}</MessageBubble>
+        {v.footer && (
+          <MessageFooter>
+            {outgoing ? (
+              'Delivered'
+            ) : (
+              <>
+                <span>Workspace assistant</span>
+                <button
+                  type="button"
+                  className="rounded px-1 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  onClick={() => {
+                    setNotice('Thanks for your feedback.')
+                    onEvent({ type: 'feedback', value: 'helpful', time: Date.now() })
+                  }}
+                >
+                  Helpful
+                </button>
+              </>
+            )}
+          </MessageFooter>
+        )}
+      </MessageContent>
+    </Message>
+  )
+  return (
+    <div className="mx-auto w-full max-w-2xl space-y-6">
+      <MessageGroup aria-label="Workspace conversation">
+        {row(String(v.incoming))}
+        {v.grouped && row('I also saved a copy for the team.', false, false)}
+        {row(String(v.outgoing), true)}
+        {replies.map((text, i) => (
+          <React.Fragment key={i}>{row(text, true)}</React.Fragment>
+        ))}
+      </MessageGroup>
+      {v.composer && (
+        <form
+          className="flex gap-2 border-t pt-4"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!draft.trim()) return
+            setReplies([...replies, draft.trim()])
+            setDraft('')
+            onEvent({ type: 'send', value: draft.trim(), time: Date.now() })
+          }}
+        >
+          <Input
+            aria-label="Reply message"
+            placeholder="Write a reply…"
+            value={draft}
+            onValueChange={setDraft}
+          />
+          <Button type="submit" aria-label="Send reply" disabled={!draft.trim()}>
+            <Send />
+          </Button>
+        </form>
+      )}
+      {notice && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {notice}
+        </p>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Local conversation example. Your application supplies delivery, timestamps and persistence.
+      </p>
+    </div>
+  )
+}
 export default function CompositionPreview(props: PreviewProps) {
   switch (props.id) {
     case 'button-group':
       return <Actions {...props} />
+    case 'message-layout':
+      return <Messages {...props} />
     default:
       return null
   }

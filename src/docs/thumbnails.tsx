@@ -104,6 +104,22 @@ export function Thumbnail({ id }: { id: string }) {
         </div>
       )
       break
+    case 'message-layout':
+      content = (
+        <div className="w-52 space-y-3">
+          <div className="flex items-end gap-2">
+            <span className="grid size-6 place-items-center rounded-full border text-[8px]">N</span>
+            <div className="rounded-xl rounded-es-sm bg-muted px-3 py-2 text-[9px]">
+              Ready for the next chapter?
+            </div>
+          </div>
+          <div className="ms-auto w-fit rounded-xl rounded-ee-sm bg-primary px-3 py-2 text-[9px] text-primary-foreground">
+            Let's make it happen.
+          </div>
+          <div className="text-end text-[7px] text-muted-foreground">Delivered</div>
+        </div>
+      )
+      break
     case 'card-stack':
       content = (
         <div className="relative h-36 w-48">

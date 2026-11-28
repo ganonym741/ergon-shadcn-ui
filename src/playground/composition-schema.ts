@@ -1,4 +1,10 @@
 import type { Control, Config } from './schema'
+const text = (key: string, label: string, initial: string): Control => ({
+  key,
+  label,
+  initial,
+  type: 'text',
+})
 const flag = (key: string, label: string, initial = true): Control => ({
   key,
   label,
@@ -27,6 +33,18 @@ export const compositionControls: Record<string, Control[]> = {
     flag('icons', 'Show icons'),
     flag('disabled', 'Disable actions', false),
   ],
+  'message-layout': [
+    text('incoming', 'Incoming message', 'The new workspace is ready. Want to take a look?'),
+    text('outgoing', 'Outgoing message', 'Absolutely. The details look beautiful.'),
+    select('align', 'Reply alignment', 'end', ['start', 'end']),
+    select('variant', 'Reply surface', 'solid', ['soft', 'outline', 'solid']),
+    select('density', 'Density', 'comfortable', ['comfortable', 'compact']),
+    flag('avatar', 'Show avatars'),
+    flag('header', 'Show sender and time'),
+    flag('footer', 'Show status and actions'),
+    flag('grouped', 'Consecutive messages', false),
+    flag('composer', 'Show reply composer'),
+  ],
 }
 export const compositionPresets: Record<string, { name: string; values: Config }[]> = {
   'button-group': [
@@ -36,5 +54,12 @@ export const compositionPresets: Record<string, { name: string; values: Config }
     { name: 'Split action', values: { example: 'split' } },
     { name: 'Separated', values: { variant: 'separated' } },
     { name: 'Disabled', values: { disabled: true } },
+  ],
+  'message-layout': [
+    { name: 'Consecutive messages', values: { grouped: true } },
+    { name: 'Outline reply', values: { variant: 'outline' } },
+    { name: 'Same-side conversation', values: { align: 'start', variant: 'soft' } },
+    { name: 'Compact', values: { density: 'compact', header: false } },
+    { name: 'Without avatars', values: { avatar: false } },
   ],
 }

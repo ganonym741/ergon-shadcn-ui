@@ -18,6 +18,32 @@ export function Quantity() {
 // Compose Input, nested groups or a DropdownMenuTrigger asChild around a Button.
 // ButtonGroupSeparator defaults to a vertical divider; use orientation="horizontal" in a vertical group.
 // Each control owns its size, appearance, disabled state and native Tab stop.`,
+  'message-layout': `import { Message, MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageBubble, MessageFooter } from "@/components/ui/message-layout"
+
+export function ConversationRows() {
+  return <MessageGroup aria-label="Project conversation">
+    <Message aria-label="Message from Nora">
+      <MessageAvatar aria-label="Nora">N</MessageAvatar>
+      <MessageContent>
+        <MessageHeader>Nora</MessageHeader>
+        <MessageBubble>The workspace is ready. Want to take a look?</MessageBubble>
+        <MessageFooter>09:41 \u00B7 Workspace assistant</MessageFooter>
+      </MessageContent>
+    </Message>
+    <Message align="end" variant="solid" aria-label="Your reply">
+      <MessageAvatar aria-label="You">ME</MessageAvatar>
+      <MessageContent>
+        <MessageHeader>You</MessageHeader>
+        <MessageBubble>Absolutely. It looks beautiful.</MessageBubble>
+        <MessageFooter>Delivered</MessageFooter>
+      </MessageContent>
+    </Message>
+  </MessageGroup>
+}
+// Surface variants: soft, outline, solid. Set density="compact" for closer avatar spacing.
+// MessageContent places its direct header/bubble/footer parts into the message grid.
+// Render text, images, Trace or custom React content in MessageBubble.
+// This entry provides layout; the separate message entry provides toast notifications.`,
   'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
 
 const cards = [

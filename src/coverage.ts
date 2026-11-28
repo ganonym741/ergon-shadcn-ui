@@ -15,6 +15,18 @@ export const coverage: Record<string, Coverage> = {
       'Pass sizes and variants to individual controls. Wide groups can be placed in an overflow container.',
     ],
   },
+  'message-layout': {
+    implemented: [
+      'Named message/group/avatar/content/header/bubble/footer parts for sender/receiver conversations',
+      'Start/end alignment, three bubble surfaces, compact spacing, theme tokens and RTL',
+      'Avatar aligns with the bubble while header/footer remain on the message side; arbitrary React message content',
+    ],
+    notes: [
+      'This is conversation layout. The existing message entry remains the notification API; Chat Message provides AI-specific editing, retry and feedback.',
+      'MessageContent uses display:contents so its header/bubble/footer participate in the message grid. Keep those parts directly inside MessageContent; group messages with MessageGroup. Use an invisible, aria-hidden MessageAvatar to keep consecutive messages aligned without repeating the visible avatar.',
+      'Applications own message state, delivery, uploads, timestamps, announcements and persistence. The playground composer adds local messages only.',
+    ],
+  },
   'card-stack': {
     implemented: [
       'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',
