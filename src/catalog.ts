@@ -20,11 +20,67 @@ export interface ComponentInfo {
 }
 export const components: ComponentInfo[] = [
   {
+    id: 'markdown-editor',
+    name: 'Markdown Editor',
+    category: 'Data entry',
+    description: 'Write the source. See the story and its diagrams.',
+    keywords: 'markdown editor live split preview mermaid diagrams image upload toolbar gfm',
+  },
+  {
+    id: 'quotes',
+    name: 'Quotes',
+    category: 'Data display',
+    description: 'Give meaningful words the space they deserve.',
+    keywords: 'quote blockquote pull quote inline quotation testimonial author source citation',
+  },
+  {
+    id: 'button-group',
+    name: 'Button Group',
+    category: 'General',
+    description: 'Related actions, thoughtfully connected.',
+    keywords: 'buttons group attached split action input quantity vertical',
+  },
+  {
+    id: 'message-layout',
+    name: 'Message Layout',
+    category: 'Data display',
+    description: 'Give every conversation its own shape.',
+    keywords: 'message conversation bubble avatar sender reply chat layout',
+  },
+  {
+    id: 'context-menu',
+    name: 'Context Menu',
+    category: 'Navigation',
+    description: 'The right actions, right where you need them.',
+    keywords: 'context menu right click long press checkbox radio submenu shortcut',
+  },
+  {
+    id: 'resizable',
+    name: 'Resizable',
+    category: 'Layout',
+    description: 'Compose a workspace that makes room for you.',
+    keywords: 'resizable panels nested collapse keyboard layout splitter',
+  },
+  {
+    id: 'trace',
+    name: 'Trace',
+    category: 'AI',
+    description: 'Make activity clear, one step at a time.',
+    keywords: 'trace activity agent tool sources progress collapsible steps',
+  },
+  {
     id: 'workflow-editor',
     name: 'Workflow Editor',
     category: 'Data entry',
     description: 'Give every step a clear connection to the next.',
     keywords: 'workflow graph nodes ports edges editor connections history',
+  },
+  {
+    id: 'card-stack',
+    name: 'Card Stack',
+    category: 'Data display',
+    description: 'Give every card a moment at the front.',
+    keywords: 'card stack deck layered click cycle animation shuffle',
   },
   {
     id: 'pdf-viewer',
@@ -60,6 +116,14 @@ export const components: ComponentInfo[] = [
     category: 'Data entry',
     description: 'Keep large uploads moving, one reliable piece at a time.',
     keywords: 'upload queue chunks resumable retry concurrency abort transport',
+  },
+  {
+    id: 'floating-chatbot',
+    name: 'Floating Chatbot',
+    category: 'AI',
+    description: 'A helpful conversation, always within reach.',
+    keywords:
+      'chatbot floating assistant ai support widget mascot animation chat launcher streaming',
   },
   {
     id: 'conversation',
@@ -207,6 +271,13 @@ export const components: ComponentInfo[] = [
     category: 'Data entry',
     description: 'Frame the right detail before sharing an image.',
     keywords: 'crop image zoom rotate aspect circle upload blob',
+  },
+  {
+    id: 'header',
+    name: 'Header',
+    category: 'Navigation',
+    description: 'Give every destination a clear place to begin.',
+    keywords: 'header navbar navigation mega menu mobile brand logo language sticky site',
   },
   {
     id: 'command-palette',

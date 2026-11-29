@@ -1,6 +1,10 @@
 import { components } from '@/catalog'
 import { expansionControls } from './expansion-schema'
 import { productControls } from './product-schema'
+import { headerItems } from './header-data'
+import { cardStackData } from './card-stack-data'
+import { compositionControls, compositionPresets } from './composition-schema'
+import { markdownEditorDemo, sequenceMarkdownDemo } from './markdown-editor-data'
 import { chartIds, chartData, chartSeries, customChartOption, radarIndicators } from './chart-data'
 import {
   advancedChartIds,
@@ -66,6 +70,142 @@ const title = text('title', 'Title', 'A thoughtful workspace'),
   loading = bool('loading', 'Loading'),
   searchable = bool('searchable', 'Searchable', true)
 const controls: Record<string, Control[]> = {
+  'markdown-editor': [
+    { ...text('content', 'Initial Markdown', markdownEditorDemo), type: 'textarea' },
+    select('mode', 'Initial view', 'split', ['edit', 'split', 'preview']),
+    num('height', 'Editor height', 440, 240, 1000),
+    num('maxLength', 'Document character limit', 100000, 100, 1000000),
+    num('debounce', 'Preview debounce (ms)', 150, 0, 2000),
+    bool('mermaid', 'Render Mermaid diagrams', true),
+    bool('toolbar', 'Show toolbar', true),
+    bool('status', 'Show status', true),
+    bool('readOnly', 'Read only'),
+    disabled,
+    select('uploadMode', 'Image uploads', 'Local preview', [
+      'Local preview',
+      'Custom endpoint',
+      'Disabled',
+    ]),
+    text('uploadEndpoint', 'Image upload endpoint', '/api/images'),
+    num('uploadDelay', 'Simulated upload duration (ms)', 600, 0, 3000),
+    num('maxImageSize', 'Maximum image size (MB)', 10, 1, 50),
+    bool('uploadFailure', 'Simulate upload failure'),
+  ],
+  quotes: [
+    select('format', 'Quote format', 'block', ['block', 'inline', 'pull']),
+    {
+      ...text(
+        'content',
+        'Quotation',
+        'Good interfaces make room for people, not the other way around.',
+      ),
+      type: 'textarea',
+    },
+    select('variant', 'Block surface', 'card', ['bordered', 'soft', 'card', 'plain']),
+    select('size', 'Text size', 'default', ['sm', 'default', 'lg']),
+    select('align', 'Alignment', 'start', ['start', 'center']),
+    select('mark', 'Quote mark', 'icon', ['icon', 'curly', 'none']),
+    bool('serif', 'Serif typography'),
+    bool('italic', 'Italic typography'),
+    bool('attribution', 'Show block attribution', true),
+    text('author', 'Author', 'ErgonUI studio'),
+    text('role', 'Author description', 'Design team'),
+    text('source', 'Source title', 'Interface notes'),
+    text('href', 'Source URL'),
+    bool('newTab', 'Open source in a new tab'),
+    bool('avatar', 'Show author avatar', true),
+    text('initials', 'Avatar initials', 'EU'),
+    text('avatarUrl', 'Avatar image URL'),
+    select('language', 'Inline quote language', 'en', ['en', 'fr', 'de', 'ja', 'id']),
+  ],
+  'card-stack': [
+    json('data', 'Cards', cardStackData),
+    num('height', 'Card height', 280, 160, 600),
+    num('visibleCount', 'Visible cards', 3, 1, 10),
+    num('offset', 'Stack offset', 14, 0, 40),
+    num('scaleStep', 'Scale per layer', 0.045, 0, 0.15),
+    num('rotation', 'Rotation per layer', -2, -10, 10),
+    select('direction', 'Cycle direction', 'right', ['right', 'left', 'up', 'down']),
+    num('duration', 'Animation duration (ms)', 480, 0, 3000),
+    select('motion', 'Motion preference', 'full', ['full', 'system', 'none']),
+    bool('controlled', 'Controlled order'),
+    bool('innerAction', 'Show an inner button'),
+    disabled,
+  ],
+  'floating-chatbot': [
+    text('title', 'Assistant name', 'Milo'),
+    text('description', 'Description', 'Your friendly workspace assistant'),
+    select('launcherContent', 'Launcher content', 'GIF mascot', [
+      'GIF mascot',
+      'Button',
+      'SVG mascot',
+      'Image URL',
+      'Custom component',
+    ]),
+    num('launcherSize', 'Launcher size', 80, 32, 160),
+    select('launcherState', 'Launcher state', 'auto', [
+      'auto',
+      'idle',
+      'yes',
+      'no',
+      'loading',
+      'waiting',
+      'warning',
+    ]),
+    bool('yesState', 'Provide yes state', true),
+    bool('noState', 'Provide no state', true),
+    bool('loadingState', 'Provide loading state', true),
+    bool('waitingState', 'Provide waiting state', true),
+    bool('warningState', 'Provide warning state', true),
+    select('motion', 'Motion preference', 'full', ['full', 'system', 'none']),
+    text('imageSrc', 'Custom launcher image URL'),
+    text('staticImageSrc', 'Custom launcher still-image URL'),
+    bool('greeting', 'Show launcher greeting', true),
+    text('greetingText', 'Launcher greeting', 'Need a hand?'),
+    select('greetingAnimation', 'Greeting animation', 'typewriter', ['none', 'typewriter']),
+    num('greetingSpeed', 'Greeting characters per second', 20, 1, 200),
+    num('greetingInterval', 'Greeting repeat pause (seconds, 0 = once)', 3, 0, 120),
+    bool('open', 'Initially open'),
+    select('side', 'Corner', 'right', ['right', 'left']),
+    num('width', 'Panel width', 392, 280, 720),
+    num('height', 'Panel height', 500, 300, 900),
+    num('offset', 'Corner offset', 16, 8, 120),
+    bool('connected', 'Simulated AI callback', true),
+    bool('streaming', 'Stream simulated replies', true),
+    bool('failure', 'Fail first reply'),
+    num('delay', 'Reply delay (ms)', 1500, 0, 5000),
+    num('unread', 'Unread badge override', 0, 0, 99),
+    text('placeholder', 'Input placeholder', 'Ask Milo anything…'),
+    num('maxLength', 'Maximum message length', 4000, 1, 32000),
+    json('suggestions', 'Suggested prompts', ['What can you help with?', 'How do I get started?']),
+    bool('footer', 'Show demo footer', true),
+    bool('outside', 'Dismiss on outside interaction'),
+    disabled,
+  ],
+  header: [
+    json('items', 'Navigation items', headerItems),
+    text('brand', 'Brand name', 'Forma'),
+    select('variant', 'Surface', 'solid', ['solid', 'glass', 'floating']),
+    select('size', 'Header size', 'default', ['sm', 'default', 'lg']),
+    num('contentWidth', 'Maximum content width', 1200, 320, 1800),
+    num('collapseAt', 'Mobile breakpoint (available width)', 760, 320, 2400),
+    select('activation', 'Menu activation', 'hover', ['hover', 'click']),
+    num('delay', 'Hover delay (ms)', 160, 0, 1000),
+    select('menu', 'Initially open menu', 'closed', ['closed', 'products', 'resources']),
+    bool('sticky', 'Sticky header', true),
+    bool('mobileOpen', 'Initially open mobile navigation'),
+    bool('icons', 'Menu icons', true),
+    bool('descriptions', 'Link descriptions', true),
+    bool('badges', 'Link badges', true),
+    bool('featured', 'Featured menu panel', true),
+    bool('language', 'Language selector', true),
+    select('locale', 'Initial language', 'en', ['en', 'id', 'ja']),
+    select('actions', 'Action area', 'buttons', ['buttons', 'account', 'none']),
+    bool('login', 'Show sign-in action'),
+    text('loginLabel', 'Sign-in label', 'Log in'),
+    text('actionLabel', 'Primary action label', 'Get started'),
+    text('active', 'Initial active destination ID', 'pricing'),
+  ],
   'rich-text-editor': [
     text('label', 'Accessible label', 'Article editor'),
     text('placeholder', 'Placeholder', 'Tell your story…'),
@@ -118,6 +258,7 @@ const controls: Record<string, Control[]> = {
   'float-button': [
     text('label', 'Label', 'Create'),
     bool('expandable', 'Expandable group', true),
+    num('duration', 'Animation duration (ms)', 220, 0, 2000),
     bool('backTop', 'Back to top'),
     num('threshold', 'Scroll threshold', 80, 0, 500),
     disabled,
@@ -1012,6 +1153,7 @@ export interface PlaygroundSpec {
 }
 Object.assign(controls, expansionControls)
 Object.assign(controls, productControls)
+Object.assign(controls, compositionControls)
 export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
   components.map((component) => {
     const fields = controls[component.id]
@@ -1024,6 +1166,163 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'markdown-editor'
+            ? [
+                {
+                  name: 'Sequence diagram',
+                  values: { ...defaults, content: sequenceMarkdownDemo },
+                },
+                { name: 'Preview only', values: { ...defaults, mode: 'preview' } },
+                { name: 'Write only', values: { ...defaults, mode: 'edit' } },
+                {
+                  name: 'Plain Markdown',
+                  values: {
+                    ...defaults,
+                    content:
+                      '# A fresh page\n\nWrite **something meaningful**.\n\n- One clear idea\n- A little room to think',
+                  },
+                },
+                { name: 'Read only', values: { ...defaults, readOnly: true } },
+                { name: 'Disabled', values: { ...defaults, disabled: true } },
+                {
+                  name: 'Diagram syntax error',
+                  values: {
+                    ...defaults,
+                    content: '# Work in progress\n\n```mermaid\nflowchart LR\nA[Unclosed node\n```',
+                  },
+                },
+                { name: 'Mermaid as source', values: { ...defaults, mermaid: false } },
+                { name: 'Upload failure', values: { ...defaults, uploadFailure: true } },
+              ]
+            : []),
+          ...(component.id === 'quotes'
+            ? [
+                {
+                  name: 'Editorial block',
+                  values: { ...defaults, variant: 'bordered', serif: true, avatar: false },
+                },
+                { name: 'Soft testimonial', values: { ...defaults, variant: 'soft' } },
+                {
+                  name: 'Centered quote',
+                  values: {
+                    ...defaults,
+                    variant: 'plain',
+                    align: 'center',
+                    size: 'lg',
+                    serif: true,
+                    mark: 'curly',
+                  },
+                },
+                { name: 'Inline quote', values: { ...defaults, format: 'inline' } },
+                {
+                  name: 'Pull quote',
+                  values: { ...defaults, format: 'pull', serif: true, size: 'lg', mark: 'none' },
+                },
+                {
+                  name: 'Text only',
+                  values: { ...defaults, attribution: false, mark: 'none', variant: 'bordered' },
+                },
+                {
+                  name: 'Multiple paragraphs',
+                  values: {
+                    ...defaults,
+                    content:
+                      'Good interfaces make room for people, not the other way around.\n\nThe details should make the next step feel natural, even when the work is complex.',
+                  },
+                },
+                {
+                  name: 'Long attribution',
+                  values: {
+                    ...defaults,
+                    author: 'The ErgonUI design and engineering team',
+                    role: 'A collaborative practice for more comfortable digital experiences',
+                    source: 'Notes on designing thoughtful, adaptable interfaces',
+                  },
+                },
+              ]
+            : []),
+          ...(component.id === 'switch'
+            ? [
+                {
+                  name: 'Plain switch',
+                  values: { ...defaults, checkedLabel: '', uncheckedLabel: '' },
+                },
+                { name: 'Small switch', values: { ...defaults, size: 'sm' } },
+                {
+                  name: 'Unequal labels',
+                  values: { ...defaults, checkedLabel: 'Enabled', uncheckedLabel: 'Turned off' },
+                },
+                { name: 'Off', values: { ...defaults, checked: false } },
+                { name: 'Disabled switch', values: { ...defaults, disabled: true } },
+              ]
+            : []),
+          ...(compositionPresets[component.id] ?? []).map((preset) => ({
+            name: preset.name,
+            values: { ...defaults, ...preset.values },
+          })),
+          ...(component.id === 'card-stack'
+            ? [
+                { name: 'Fanned deck', values: { ...defaults, rotation: 5, offset: 20 } },
+                { name: 'Cycle left', values: { ...defaults, direction: 'left' } },
+                { name: 'Controlled order', values: { ...defaults, controlled: true } },
+                { name: 'Inner actions', values: { ...defaults, innerAction: true } },
+                {
+                  name: 'Single card',
+                  values: { ...defaults, data: JSON.stringify(cardStackData.slice(0, 1)) },
+                },
+                { name: 'Empty', values: { ...defaults, data: '[]' } },
+                { name: 'No motion', values: { ...defaults, motion: 'none' } },
+              ]
+            : []),
+          ...(component.id === 'floating-chatbot'
+            ? [
+                { name: 'SVG mascot', values: { ...defaults, launcherContent: 'SVG mascot' } },
+                {
+                  name: 'Typewriter greeting',
+                  values: {
+                    ...defaults,
+                    greetingAnimation: 'typewriter',
+                  },
+                },
+                {
+                  name: 'GIF state animations',
+                  values: { ...defaults, launcherContent: 'GIF mascot' },
+                },
+                { name: 'Open conversation', values: { ...defaults, open: true } },
+                {
+                  name: 'Custom launcher',
+                  values: { ...defaults, launcherContent: 'Custom component' },
+                },
+                {
+                  name: 'Plain button',
+                  values: { ...defaults, launcherContent: 'Button', launcherSize: 56 },
+                },
+                { name: 'Manual yes state', values: { ...defaults, launcherState: 'yes' } },
+                { name: 'Manual no state', values: { ...defaults, launcherState: 'no' } },
+                { name: 'Manual warning state', values: { ...defaults, launcherState: 'warning' } },
+                {
+                  name: 'State fallback',
+                  values: { ...defaults, launcherState: 'warning', warningState: false },
+                },
+                { name: 'Retry an error', values: { ...defaults, open: true, failure: true } },
+                {
+                  name: 'Connect your service',
+                  values: { ...defaults, open: true, connected: false },
+                },
+              ]
+            : []),
+          ...(component.id === 'header'
+            ? [
+                { name: 'Mega menu', values: { ...defaults, menu: 'products', collapseAt: 640 } },
+                {
+                  name: 'Mobile navigation',
+                  values: { ...defaults, collapseAt: 2400, mobileOpen: true },
+                },
+                { name: 'Floating', values: { ...defaults, variant: 'floating', _radius: 16 } },
+                { name: 'Glass', values: { ...defaults, variant: 'glass' } },
+                { name: 'Signed in', values: { ...defaults, actions: 'account' } },
+              ]
+            : []),
           ...(component.category === 'Chart'
             ? [
                 { name: 'Loading', values: { ...defaults, loading: true } },

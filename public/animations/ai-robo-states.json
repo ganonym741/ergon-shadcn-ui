@@ -1,0 +1,69 @@
+{
+  "source": "https://lottiefiles.com/free-animation/ai-robo-ldhczFXzZC",
+  "sourceSha256": "0395c77a35273c1cc86ad6df9fbf4cda123b058824b50792b73c66dd8dd2e531",
+  "sourceFrames": 480,
+  "license": "/LICENSES/lottie-simple.txt",
+  "padding": 6,
+  "states": {
+    "idle": {
+      "marker": "idle",
+      "startFrame": 1,
+      "endFrameExclusive": 29,
+      "frames": 28,
+      "durationMs": 1120,
+      "loop": true,
+      "crop": [177, 177, 286, 286],
+      "file": "ai-robo-idle.gif"
+    },
+    "yes": {
+      "marker": "yes",
+      "startFrame": 31,
+      "endFrameExclusive": 105,
+      "frames": 74,
+      "durationMs": 2960,
+      "loop": false,
+      "crop": [177, 177, 286, 286],
+      "file": "ai-robo-yes.gif"
+    },
+    "no": {
+      "marker": "no",
+      "startFrame": 106,
+      "endFrameExclusive": 180,
+      "frames": 74,
+      "durationMs": 2960,
+      "loop": false,
+      "crop": [177, 177, 286, 286],
+      "file": "ai-robo-no.gif"
+    },
+    "warning": {
+      "marker": "alert",
+      "startFrame": 181,
+      "endFrameExclusive": 270,
+      "frames": 89,
+      "durationMs": 3560,
+      "loop": false,
+      "crop": [177, 177, 286, 286],
+      "file": "ai-robo-warning.gif"
+    },
+    "loading": {
+      "marker": "thinking",
+      "startFrame": 271,
+      "endFrameExclusive": 390,
+      "frames": 119,
+      "durationMs": 4760,
+      "loop": true,
+      "crop": [177, 177, 286, 286],
+      "file": "ai-robo-loading.gif"
+    },
+    "waiting": {
+      "marker": "jump",
+      "startFrame": 391,
+      "endFrameExclusive": 479,
+      "frames": 88,
+      "durationMs": 3520,
+      "loop": true,
+      "crop": [149, 43, 342, 420],
+      "file": "ai-robo-waiting.gif"
+    }
+  }
+}

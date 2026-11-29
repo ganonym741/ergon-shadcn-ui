@@ -4,6 +4,138 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  'markdown-editor': {
+    implemented: [
+      'Controlled/uncontrolled Markdown editing with Write/Split/Preview modes, container-responsive stacked panes and debounced GFM preview',
+      'Composable toolbar/source/preview/status parts and typed editor hook; selection-aware formatting, links, tables, lists, code, diagrams and bounded undo/redo',
+      'Real lazy Mermaid flowcharts, sequence diagrams and other installed-engine formats, theme colors, syntax feedback and readable diagram source',
+      'Image URL insertion and optional onImageUpload callback from file selection, paste or drop; progress, cancellation and insertion anchors mapped through edits',
+      'Native form field, disabled/read-only modes, keyboard shortcuts, character limits, custom preview/diagram renderers and focus management',
+    ],
+    notes: [
+      'Mermaid 12.3.0 loads only when a Mermaid block enters the preview. Ordinary Markdown and Write-only mode do not load the engine. Diagram source is limited to 20,000 characters and 200 edges, rendered serially with stale queued jobs skipped. Dagre is the default layout.',
+      'Mermaid uses strict configuration and displays its SVG as an image rather than executable document markup. Diagram links/callbacks are not interactive. Source details remain available; malformed diagrams show an inline error without breaking the editor.',
+      'Provide onImageUpload(file, { signal, onProgress }) returning a URL or { src, alt }. Storage, authentication and persistence belong to your application. Uploads are one image at a time and abandoned if their insertion position is replaced. The playground labels temporary browser URLs and custom endpoint requests explicitly.',
+      'The source field uses a native textarea and keeps up to 50 undo snapshots with grouped typing. External value replacement resets history. Preview updates are debounced; raw HTML is displayed as text. The editor does not synchronize independent scroll positions or provide a WYSIWYG surface.',
+    ],
+  },
+  quotes: {
+    implemented: [
+      'Composable block quotations with figure/blockquote/figcaption markup and separate author, role, avatar and work-title parts',
+      'Bordered, soft, card and plain surfaces; text sizes, start/center alignment, decorative marks and custom React content',
+      'Native inline quotations with language-aware punctuation and semantic pull-quote asides',
+      'Optional source links/cite URLs, safe URL handling, secure new-tab links, theme tokens, RTL and responsive text wrapping',
+    ],
+    notes: [
+      'Keep QuoteAttribution beside QuoteContent inside Quote; author names belong in QuoteAuthor, while QuoteSource renders the title of a creative work in cite.',
+      'PullQuote highlights an article passage. Put Quote inside it when the passage also quotes an outside source. InlineQuote uses native q punctuation inherited from lang.',
+      'Applications supply quotations, licensed author images and accurate attribution. Playground text and attribution are original ErgonUI examples. No carousel, network request or additional engine is bundled.',
+    ],
+  },
+  'button-group': {
+    implemented: [
+      'Composable horizontal/vertical attached or separated action groups',
+      'Text/addon and separator parts; input, quantity and split-dropdown compositions',
+      'Native button focus, disabled states, theme tokens and logical RTL borders',
+    ],
+    notes: [
+      'Button Group arranges actions; use Toggle Group for selectable state. Tab retains each control in the natural focus order.',
+      'Pass sizes and variants to individual controls. Wide groups can be placed in an overflow container.',
+    ],
+  },
+  'message-layout': {
+    implemented: [
+      'Named message/group/avatar/content/header/bubble/footer parts for sender/receiver conversations',
+      'Start/end alignment, three bubble surfaces, compact spacing, theme tokens and RTL',
+      'Avatar aligns with the bubble while header/footer remain on the message side; arbitrary React message content',
+    ],
+    notes: [
+      'This is conversation layout. The existing message entry remains the notification API; Chat Message provides AI-specific editing, retry and feedback.',
+      'MessageContent uses display:contents so its header/bubble/footer participate in the message grid. Keep those parts directly inside MessageContent; group messages with MessageGroup. Use an invisible, aria-hidden MessageAvatar to keep consecutive messages aligned without repeating the visible avatar.',
+      'Applications own message state, delivery, uploads, timestamps, announcements and persistence. The playground composer adds local messages only.',
+    ],
+  },
+  'context-menu': {
+    implemented: [
+      'Right-click, touch long-press and ContextMenu/Shift+F10 activation',
+      'Groups, labels, icons, checkbox/radio selection, disabled/destructive actions and nested menus',
+      'Portal-container theming, collision-aware scrolling, keyboard/typeahead navigation and Escape dismissal',
+    ],
+    notes: [
+      'Uses the installed Radix menu primitive. ContextMenuTrigger is focusable by default; customize tabIndex when composing another focusable element.',
+      'Shortcut is a visual hint. Register keyboard shortcuts in the application. Submenus and main content portal into the configured ErgonUI container.',
+    ],
+  },
+  resizable: {
+    implemented: [
+      'Composable horizontal/vertical groups, nested panels and visible/custom handles',
+      'Pointer/touch/keyboard resizing, size limits, collapsible panels, deferred separator preview and disabled resizing',
+      'Typed imperative refs, completion callbacks and optional validated localStorage layout persistence',
+    ],
+    notes: [
+      'Uses the installed react-resizable-panels engine. Splitter remains a compatible alias of the same parts.',
+      'Use stable panel IDs. Numeric sizes are pixels; use strings such as "30%" for percentages. Give the group a bounded height.',
+      'storageKey is read when the group mounts. Remount when switching saved layouts; use unique keys for different panel structures. Malformed storage is ignored and unavailable storage does not block resizing.',
+    ],
+  },
+  trace: {
+    implemented: [
+      'Composable activity lines with icon/title/description parts and running/error/pending/success status',
+      'Controlled/uncontrolled expandable rows, nested traces, retained hidden content and disabled expansion',
+      'Live accumulated text via TraceText with chunk-immediate or Unicode-safe typewriter rendering, stream identity and optional cursor',
+      'Automatic expansion while streaming that respects manual collapse and externally controlled state',
+      'Native link/dialog composition, keyboard interaction, theme tokens, connected rows and reduced-motion-aware running titles',
+    ],
+    notes: [
+      'Applications supply public progress summaries, tool results and source links. No provider or AI SDK is bundled.',
+      'Append provider text deltas in application state and pass the accumulated string to TraceText. It renders safe plain text; StreamingMarkdown can be composed for Markdown. Transport and SSE/provider parsing belong to the application.',
+      'streaming opens TraceCollapsible until the reader makes an open/closed choice. Explicit open takes priority. Use a new React key per run to reset that choice. The default playground streams simulated summaries, tool output and replies, with stop/retry and interruption examples.',
+      'TraceLine is a span; use a TraceCollapsibleTrigger, anchor or another semantic trigger for interaction. Avoid nested interactive controls inside a trigger.',
+      'keepMounted preserves nested state while hiding collapsed content. Status text remains available without relying on color or animation.',
+    ],
+  },
+  'card-stack': {
+    implemented: [
+      'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',
+      'Composable item and next-button parts, stable IDs, controlled/uncontrolled order and dynamic card collections',
+      'Configurable direction, timing, layers, offset, scale and rotation; disabled and reduced-motion modes',
+      'Only the front card is interactive; nested controls keep their actions, keyboard focus moves to the next front card',
+    ],
+    notes: [
+      'Place CardStackItem parts directly inside CardStack (mapped items and fragments are supported). Order values must match unique card values.',
+      'Uses the browser Web Animations API; unsupported browsers and disabled motion still reorder cards. Cancelled animations never overwrite newer externally supplied order.',
+      'Keep space around the deck for the exit movement. The playground bounds the animation inside its canvas.',
+    ],
+  },
+  'floating-chatbot': {
+    implemented: [
+      'Fixed or container-positioned chatbot with React-node launchers and optional yes/no/loading/waiting/warning visuals',
+      'Optional Unicode-safe typewriter greetings with typing speed, repeat pause, stable bubble sizing and reduced-motion support',
+      'Automatic loading/composing states, caller-selected launcherState, and fallback to launcher for missing state content',
+      'Explicit system/full/none motion preference and optional FloatingChatbotImage helper with still-image fallback',
+      'Composable panel, header, transcript and composer; controlled open/messages, suggestions, drafts and unread badges',
+      'Injected text or async-iterable responses, abort signals, stop, stale-response protection, retry and clear conversation',
+      'Theme tokens, RTL, responsive bounds, keyboard interaction, Escape dismissal and focus return',
+    ],
+    notes: [
+      'Applications supply onSendMessage and own AI credentials, provider stream parsing, persistence and moderation. Playground replies are simulated.',
+      'Minimizing preserves messages and ongoing replies while mounted; unmounting or clearing aborts the request. Streaming callbacks should honor the AbortSignal and yield text deltas.',
+      'Use position="absolute" inside a positioned container for an embedded widget. Keep ancestor overflow visible if its panel needs to extend outside that container.',
+      'Automatic priority is loading during a response, waiting for a nonempty draft in an open chat, otherwise idle. An explicit launcherState overrides it. Yes/no/warning are application decisions and do not automatically reset.',
+    ],
+  },
+  header: {
+    implemented: [
+      'Responsive site navigation with grouped mega menus, descriptions, icons, badges and featured content',
+      'Named brand, navigation, menu, action, link, Dropdown-based language picker and mobile-sheet parts',
+      'Hover or click activation, controlled menus, keyboard navigation, Escape dismissal and mobile focus management',
+      'Container-width breakpoints, solid/glass/floating surfaces, sticky positioning, sizing, theme tokens and router link rendering',
+    ],
+    notes: [
+      'Applications supply destinations, authentication actions and translated content; locale selection does not translate the application automatically.',
+      'Desktop panels remain in the header DOM. Keep ancestor overflow visible when panels need to extend outside it; adjust collapseAt for the width of your navigation.',
+    ],
+  },
   ...productCoverage,
   kanban: {
     implemented: [
@@ -311,9 +443,12 @@ export const coverage: Record<string, Coverage> = {
       'Back-to-top',
       'Custom placement and grouping by composition',
       'Automatic scroll visibility threshold',
-      'Expandable action groups',
+      'Expandable action groups with an anchored trigger, reversible slide/scale/fade transitions and animated trigger icon',
+      'Configurable transition duration, reduced-motion support, inert collapsed actions and Escape/focus return',
     ],
-    notes: [],
+    notes: [
+      'FloatButtonGroup is fixed to the viewport by default. Use className="absolute right-4 bottom-4" inside a positioned container to anchor it locally; expanding actions extend upward without moving the trigger. Collapsed actions remain mounted but cannot receive interaction.',
+    ],
   },
   icon: {
     implemented: [
@@ -624,8 +759,11 @@ export const coverage: Record<string, Coverage> = {
       'Keyboard and native form support',
       'Disabled state',
       'Inline checked/unchecked label preset',
+      'Consistent default/small track and thumb geometry, stable labelled widths, RTL thumb travel and reduced-motion transitions',
     ],
-    notes: [],
+    notes: [
+      'Supply an external label or aria-label for a stable accessible name. Inline state labels are visual and do not replace the control label. Both label widths are reserved so toggling does not move adjacent content.',
+    ],
   },
   'time-picker': {
     implemented: [

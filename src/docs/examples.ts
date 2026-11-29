@@ -2,6 +2,316 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  'markdown-editor': `import { useState } from "react"
+import { MarkdownEditor, type MarkdownImageUploader } from "@/components/ui/markdown-editor"
+
+const initial = [
+  "# Your next idea", "", "Write **Markdown** and see the preview.", "",
+  "\`\`\`mermaid", "flowchart LR", "  A[Write] --> B[Preview]", "\`\`\`",
+].join('\\n')
+
+export function ArticleEditor() {
+  const [markdown, setMarkdown] = useState(initial)
+  const uploadImage: MarkdownImageUploader = async (file, { signal }) => {
+    const body = new FormData()
+    body.append("file", file)
+    const response = await fetch("/api/images", { method: "POST", body, signal })
+    if (!response.ok) throw new Error("Image upload failed")
+    const image = await response.json()
+    return image.url // Your endpoint returns a URL from your own storage provider.
+  }
+  return <MarkdownEditor value={markdown} onValueChange={setMarkdown}
+    defaultMode="split" height={480} onImageUpload={uploadImage} />
+}
+// Replace /api/images with your upload service; configure storage and authentication there.
+// mode/onModeChange controls the view; defaultValue supports uncontrolled editing.
+// mermaid={false} displays diagram fences as source. renderDiagram replaces the built-in renderer.
+// previewOptions customizes code/image/math rendering, line breaks and image display.
+// Default parts: MarkdownEditorToolbar, MarkdownEditorContent (Input + Preview), and Status.
+// Compose those parts as children for a custom layout; useMarkdownEditor exposes commands/history.
+// maxLength bounds new edits; previewDebounce controls latency; name/required support forms.
+// Images follow their insertion cursor through intervening edits; replaced anchors are abandoned.
+// Use readOnly or disabled to prevent edits. Ctrl/Cmd+B/I/E format; undo/redo restore history.`,
+  quotes: `import { Quote, QuoteMark, QuoteContent, QuoteAttribution, QuoteAvatar, QuoteDetails, QuoteAuthor, QuoteRole, QuoteSource, InlineQuote, PullQuote } from "@/components/ui/quotes"
+
+export function DesignQuote({ sourceUrl }: { sourceUrl?: string }) {
+  return <Quote variant="card" size="default">
+    <QuoteMark />
+    <QuoteContent cite={sourceUrl}>
+      <p>Good interfaces make room for people, not the other way around.</p>
+    </QuoteContent>
+    <QuoteAttribution>
+      <QuoteAvatar aria-label="ErgonUI studio">EU</QuoteAvatar>
+      <QuoteDetails>
+        <QuoteAuthor>ErgonUI studio</QuoteAuthor>
+        <QuoteRole>Design team</QuoteRole>
+        <QuoteSource href={sourceUrl}>Interface notes</QuoteSource>
+      </QuoteDetails>
+    </QuoteAttribution>
+  </Quote>
+}
+
+export function ArticlePassage() {
+  return <article className="space-y-4">
+    <p>Our design notes begin with <InlineQuote>make room for people</InlineQuote>.</p>
+    <PullQuote align="center" className="font-serif">
+      <p>The details should make the next step feel natural.</p>
+    </PullQuote>
+    <p>The article continues here.</p>
+  </article>
+}
+// Quote surfaces: bordered, soft, card, plain. Sizes: sm, default, lg. Alignment: start, center.
+// QuoteContent accepts paragraphs and custom React content. QuoteMark is optional and decorative.
+// Keep attribution outside QuoteContent. Author names use QuoteAuthor; work titles use QuoteSource.
+// QuoteSource supports target="_blank" with secure rel tokens and an accessible new-tab hint.
+// Supply your own quotation, accurate attribution and licensed avatar. The text above is an original demo.`,
+  'button-group': `import { Button } from "@/components/ui/button"
+import { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from "@/components/ui/button-group"
+import { useState } from "react"
+
+export function Quantity() {
+  const [quantity, setQuantity] = useState(1)
+  return <ButtonGroup aria-label="Item quantity">
+    <Button type="button" variant="outline" aria-label="Decrease quantity" disabled={quantity === 0} onClick={() => setQuantity(quantity - 1)}>\u2212</Button>
+    <ButtonGroupText aria-live="polite">{quantity}</ButtonGroupText>
+    <Button type="button" variant="outline" aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)}>+</Button>
+  </ButtonGroup>
+}
+// orientation="vertical" stacks actions; variant="separated" adds a gap.
+// Compose Input, nested groups or a DropdownMenuTrigger asChild around a Button.
+// ButtonGroupSeparator defaults to a vertical divider; use orientation="horizontal" in a vertical group.
+// Each control owns its size, appearance, disabled state and native Tab stop.`,
+  'message-layout': `import { Message, MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageBubble, MessageFooter } from "@/components/ui/message-layout"
+
+export function ConversationRows() {
+  return <MessageGroup aria-label="Project conversation">
+    <Message aria-label="Message from Nora">
+      <MessageAvatar aria-label="Nora">N</MessageAvatar>
+      <MessageContent>
+        <MessageHeader>Nora</MessageHeader>
+        <MessageBubble>The workspace is ready. Want to take a look?</MessageBubble>
+        <MessageFooter>09:41 \u00B7 Workspace assistant</MessageFooter>
+      </MessageContent>
+    </Message>
+    <Message align="end" variant="solid" aria-label="Your reply">
+      <MessageAvatar aria-label="You">ME</MessageAvatar>
+      <MessageContent>
+        <MessageHeader>You</MessageHeader>
+        <MessageBubble>Absolutely. It looks beautiful.</MessageBubble>
+        <MessageFooter>Delivered</MessageFooter>
+      </MessageContent>
+    </Message>
+  </MessageGroup>
+}
+// Surface variants: soft, outline, solid. Set density="compact" for closer avatar spacing.
+// MessageContent places its direct header/bubble/footer parts into the message grid.
+// Render text, images, Trace or custom React content in MessageBubble.
+// This entry provides layout; the separate message entry provides toast notifications.`,
+  'context-menu': `import { useState } from "react"
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuShortcut } from "@/components/ui/context-menu"
+
+export function ProjectMenu() {
+  const [grid, setGrid] = useState(true)
+  const [density, setDensity] = useState("comfortable")
+  const [action, setAction] = useState("")
+  return <>
+    <ContextMenu>
+      <ContextMenuTrigger className="block rounded-xl border border-dashed p-12">Right click or press Shift + F10</ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem onSelect={() => setAction("Opened")}>Open<ContextMenuShortcut>\u21B5</ContextMenuShortcut></ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>Export</ContextMenuSubTrigger>
+          <ContextMenuSubContent><ContextMenuItem onSelect={() => setAction("PDF export requested")}>PDF document</ContextMenuItem></ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuCheckboxItem checked={grid} onCheckedChange={value => setGrid(value === true)}>Show grid</ContextMenuCheckboxItem>
+        <ContextMenuRadioGroup value={density} onValueChange={setDensity}>
+          <ContextMenuRadioItem value="comfortable">Comfortable</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="compact">Compact</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="destructive" onSelect={() => setAction("Archive requested")}>Archive</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+    <p role="status">{action}</p>
+  </>
+}
+// Shortcut hints do not register global keyboard shortcuts.
+// Use disabled on the trigger or individual items; labels/groups are separate named parts.`,
+  resizable: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle, useResizablePanelRef } from "@/components/ui/resizable"
+
+export function Workspace() {
+  const sidebar = useResizablePanelRef()
+  return <div className="space-y-4">
+    <button type="button" onClick={() => sidebar.current?.isCollapsed() ? sidebar.current.expand() : sidebar.current?.collapse()}>Toggle sidebar</button>
+    <div className="h-80">
+    <ResizablePanelGroup orientation="horizontal" className="rounded-xl border" storageKey="my-workspace-v1">
+      <ResizablePanel id="sidebar" panelRef={sidebar} defaultSize="30%" minSize="15%" maxSize="60%" collapsible collapsedSize="0%">
+        <div className="h-full overflow-auto bg-muted/30 p-4">Library</div>
+      </ResizablePanel>
+      <ResizableHandle withHandle aria-label="Resize sidebar" />
+      <ResizablePanel id="content" minSize="20%">
+        <div className="h-full overflow-auto p-4">Your workspace</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+    </div>
+  </div>
+}
+// Use percentage strings; numeric sizes are pixels in react-resizable-panels v4.
+// orientation="vertical" resizes vertically. Nest another group inside a panel for a nested workspace.
+// onLayoutChanged receives final layout; groupRef from useResizableGroupRef exposes getLayout/setLayout.
+// disabled prevents interaction; resizePreviewMode="separator" applies pointer resizing on release.
+// storageKey is optional and read at mount; use stable IDs and remount to switch saved layouts.`,
+  trace: `import { Trace, TraceLine, TraceIcon, TraceTitle, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceText } from "@/components/ui/trace"
+import { Message, MessageContent, MessageBubble } from "@/components/ui/message-layout"
+import { Sparkles, Terminal } from "lucide-react"
+
+type LiveRun = {
+  id: string
+  summary: string
+  output: string
+  reply: string
+  stage: "summary" | "tool" | "reply" | "complete"
+}
+// Pass accumulated text from your provider/SDK; append each incoming delta to its field.
+export function StreamingActivity({ run }: { run: LiveRun }) {
+  return <div className="space-y-4">
+    <Trace aria-label="Response activity">
+      <TraceCollapsible key={run.id + "-summary"} streaming={run.stage === "summary"}>
+        <TraceCollapsibleTrigger>
+          <TraceLine status={run.stage === "summary" ? "running" : undefined}>
+            <TraceIcon><Sparkles /></TraceIcon>
+            <TraceTitle>{run.stage === "summary" ? "Investigating the request" : "Reviewed the request"}</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent keepMounted>
+          <TraceText content={run.summary} streaming={run.stage === "summary"} streamKey={run.id} />
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+      {run.output && <TraceCollapsible key={run.id + "-tool"} streaming={run.stage === "tool"}>
+        <TraceCollapsibleTrigger>
+          <TraceLine status={run.stage === "tool" ? "running" : undefined}>
+            <TraceIcon><Terminal /></TraceIcon>
+            <TraceTitle>{run.stage === "tool" ? "Running workspace build" : "Checked workspace build"}</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent keepMounted>
+          <TraceText className="rounded-lg bg-muted p-3 font-mono text-xs text-foreground" content={run.output} streaming={run.stage === "tool"} streamKey={run.id} />
+        </TraceCollapsibleContent>
+      </TraceCollapsible>}
+    </Trace>
+    {run.reply && <Message aria-label="Assistant reply"><MessageContent><MessageBubble>
+      <TraceText content={run.reply} streaming={run.stage === "reply"} streamKey={run.id} />
+    </MessageBubble></MessageContent></Message>}
+  </div>
+}
+// streaming opens a row until the reader chooses otherwise. open/onOpenChange always take precedence.
+// Use a new key per run to reset a reader's open/closed choice. keepMounted preserves hidden content.
+// TraceText defaults to immediate network chunks; textAnimation="typewriter" optionally smooths them.
+// TraceText renders plain text safely. For Markdown, compose StreamingMarkdown inside the same content slot.
+// Transport and SSE/provider event parsing stay in your application; no AI SDK is bundled.`,
+  'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
+
+const cards = [
+  { id: "idea", title: "Make space for a good idea." },
+  { id: "craft", title: "Details make the difference." },
+  { id: "next", title: "There is more to discover." },
+]
+export function Ideas() {
+  return <div className="px-10 pb-20 pt-8">
+    <CardStack className="mx-auto max-w-sm" height={260} direction="right"
+      onOrderChange={order => console.log("Front to back:", order)}>
+      {cards.map(card => <CardStackItem key={card.id} value={card.id} label={card.title}>
+        <h3 className="text-2xl font-semibold">{card.title}</h3>
+        <p className="mt-4 text-sm text-muted-foreground">Click this front card to move it to the back.</p>
+      </CardStackItem>)}
+      <CardStackNext className="absolute -bottom-14 right-0" />
+    </CardStack>
+  </div>
+}
+// Supply order + onOrderChange for application-owned order; defaultOrder sets the initial order.
+// Adjust visibleCount, offset, scaleStep, rotation, duration, direction and height.
+// motion="system" follows reduced motion, "full" enables animation, "none" reorders immediately.
+// Buttons/links/inputs inside the front card do not cycle it. data-card-stack-no-cycle opts out a region.
+// useCardStack exposes next(), order, frontId, isAnimating and canAdvance.`,
+  'floating-chatbot': `import { FloatingChatbot, FloatingChatbotImage } from "@/components/ui/floating-chatbot"
+
+// Download the licensed clips and posters from the playground and place them
+// in public/assistant. You can replace Mascot with any custom visual component.
+function Mascot({ state }: { state: "idle" | "yes" | "no" | "loading" | "waiting" | "warning" }) {
+  return <FloatingChatbotImage src={\`/assistant/ai-robo-\${state}.gif\`}
+    staticSrc={\`/assistant/ai-robo-\${state}.png\`} />
+}
+
+export function Assistant() {
+  return <FloatingChatbot title="Your assistant" launcherSize={80}
+    launcher={<Mascot state="idle" />}
+    yesState={<Mascot state="yes" />} noState={<Mascot state="no" />}
+    loadingState={<Mascot state="loading" />} waitingState={<Mascot state="waiting" />}
+    warningState={<Mascot state="warning" />}
+    greeting="Need a hand?" greetingAnimation="typewriter"
+    greetingCharactersPerSecond={40} greetingLoopInterval={5000}
+    motion="full"
+    suggestions={["What can you help with?"]}
+    onSendMessage={async (text, { messages, signal }) => {
+      // Your server owns API keys and the AI provider integration.
+      const response = await fetch("/api/chat", {
+        method: "POST", signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, messages }),
+      })
+      if (!response.ok) throw new Error("Unable to send. Please try again.")
+      const data: { reply: string } = await response.json()
+      return data.reply
+    }} />
+}
+// Streaming: return an AsyncIterable<string> of text deltas from your server adapter.
+// Use open/onOpenChange and messages/onMessagesChange for application-owned state.
+// launcher and all state props accept React nodes: images, animations or custom components.
+// Loading is automatic during a response; waiting is automatic for an open chat's
+// nonempty draft. Missing state content always falls back to launcher.
+// Set launcherState="yes", "no", "warning", "idle", "loading" or "waiting"
+// to override automatic selection. Omit it or use "auto" to restore automatic behavior.
+// Manual states do not infer anything from the reply and do not reset themselves.
+// FloatingChatbotImage optionally accepts staticSrc when motion is disabled.
+// Custom animation components can read motionAllowed/launcherState from useFloatingChatbot.
+// The cropped demo clips are separately licensed; installed source contains no artwork.
+// Greeting animation defaults to "none". greetingLoopInterval is the pause AFTER
+// typing, in milliseconds; use 0 to play once. Animation pauses while chat is open
+// or the page is hidden. motion="system" (the default) respects reduced motion;
+// motion="full" explicitly enables playback; motion="none" disables it.
+// Named parts: FloatingChatbotLauncher, FloatingChatbotImage, FloatingChatbotGreeting, FloatingChatbotPanel, FloatingChatbotHeader,
+// FloatingChatbotMessages, FloatingChatbotComposer and useFloatingChatbot.
+// ThemeProvider controls appearance; ConfigProvider can scope accent colors and RTL.`,
+  header: `import { Header, HeaderLocaleSelect, type HeaderNavItem } from "@/components/ui/header"
+import { Button } from "@/components/ui/button"
+
+const items: HeaderNavItem[] = [
+  { id: "products", label: "Products", groups: [
+    { id: "create", label: "Create", links: [
+      { id: "builder", label: "Page builder", href: "/builder", description: "Make a starting point your own." },
+      { id: "portfolio", label: "Portfolio", href: "/portfolio", description: "A home for your best work." },
+    ] },
+  ] },
+  { id: "pricing", label: "Pricing", href: "/pricing" },
+]
+
+export function SiteHeader() {
+  return <Header brand="Your brand" brandHref="/" items={items} sticky
+    variant="solid" collapseAt={960} maxContentWidth="80rem"
+    actions={<>
+      <HeaderLocaleSelect defaultValue="en" options={[{ value: "en", label: "English" }, { value: "id", label: "Indonesia" }]}
+        onValueChange={locale => console.log("Application locale:", locale)} />
+      <Button asChild size="sm"><a href="/get-started">Get started</a></Button>
+    </>} />
+}
+// Named parts: HeaderBrand, HeaderNavigation, HeaderActions, HeaderMenu,
+// HeaderMenuTrigger, HeaderMenuContent, HeaderMenuGroup, HeaderMenuLink, HeaderLink,
+// HeaderMobileTrigger, HeaderMobileContent and HeaderLocaleSelect.
+// Use menuValue/onMenuValueChange and mobileOpen/onMobileOpenChange for controlled state.
+// For your router: renderLink={(item, children) => <Link to={item.href}>{children}</Link>}
+// The router's link must forward its ref, className and click handlers to the anchor.`,
+
   ...productExamples,
   kanban: `import { Kanban, type KanbanColumnData } from "@/components/ui/kanban"
 import { useState } from "react"
@@ -223,7 +533,24 @@ function ArticleEditor() {
 // Paste/drop and file picker share the same callback; report progress with onProgress(percent).
 // Store the returned HTML/JSON yourself. Sanitize HTML server-side before public rendering.`,
   button: installationSnippets.buttonApp,
-  'float-button': `import { FloatButton, BackTop } from "@/components/ui/float-button"\nimport { Plus } from "lucide-react"\n\n<FloatButton aria-label="New project" onClick={createProject}><Plus /></FloatButton>\n<BackTop />`,
+  'float-button': `import { FloatButton, FloatButtonGroup, BackTop } from "@/components/ui/float-button"
+import { Plus, Mail } from "lucide-react"
+
+export function QuickActions({ onCreate, onMessages }: { onCreate: () => void; onMessages: () => void }) {
+  return <div className="relative h-72 rounded-xl border">
+    <FloatButtonGroup label="Quick actions" expandable duration={220} className="absolute right-4 bottom-4">
+      <FloatButton aria-label="Create project" onClick={onCreate}><Plus /></FloatButton>
+      <FloatButton aria-label="Messages" onClick={onMessages}><Mail /></FloatButton>
+    </FloatButtonGroup>
+  </div>
+}
+// Omit the absolute className to anchor the group to the viewport's bottom-right corner.
+// The trigger stays in place; actions expand upward and animate in both directions.
+// duration={0} disables transitions. Reduced motion is respected in consuming applications.
+// Escape collapses the group and returns focus to its trigger. Hidden actions retain state and are inert.
+// expandable={false} shows actions without a trigger.
+// BackTop uses window scrolling by default; pass target={() => scrollElement} for an element.
+// Place a standalone <BackTop className="right-auto left-6" /> separately from a bottom-right group.`,
   icon: `import { Icon } from "@/components/ui/icon"\nimport { Sparkles } from "lucide-react"\n\n<Icon icon={Sparkles} size={24} strokeWidth={1.5} aria-label="Featured" />`,
   typography: `import { Typography } from "@/components/ui/typography"\n\n<Typography as="h1">Make it meaningful.</Typography>\n<Typography muted>A little context.</Typography>\n<Typography copyable>Something worth sharing.</Typography>`,
   divider: `import { Divider } from "@/components/ui/divider"\n\n<Divider />\n<Divider orientation="vertical" />`,
@@ -271,7 +598,23 @@ export default function ProjectForm() {
   rate: `import { Rate } from "@/components/ui/rate"\n\n<Rate value={rating} onValueChange={setRating} count={5} />`,
   select: `import { Combobox } from "@/components/ui/combobox"\n\n<Combobox multiple options={[{ value: "react", label: "React" }, { value: "vite", label: "Vite" }]} value={selected} onValueChange={setSelected} />\n// Optional: loadOptions={async (query, signal) => fetchOptions(query, signal)}`,
   slider: `import { Slider } from "@/components/ui/slider"\n\n<Slider value={range} onValueChange={setRange} min={0} max={100} step={5} aria-label="Price range" />`,
-  switch: `import { Switch } from "@/components/ui/switch"\n\n<label><Switch checked={enabled} onCheckedChange={setEnabled} />Email updates</label>`,
+  switch: `import { useState } from "react"
+import { Switch } from "@/components/ui/switch"
+
+export function EmailPreferences() {
+  const [enabled, setEnabled] = useState(true)
+  return <div className="space-y-4">
+    <label className="flex items-center gap-3">
+      <Switch checked={enabled} onCheckedChange={setEnabled} name="emailUpdates" />
+      <span>Email updates</span>
+    </label>
+    <Switch aria-label="Email updates with state text" checked={enabled} onCheckedChange={setEnabled} checkedLabel="On" uncheckedLabel="Off" />
+  </div>
+}
+// size="sm" uses a compact track; defaultChecked provides uncontrolled state.
+// Inline state labels are visual. Keep an external label or aria-label for the setting's name.
+// Both label widths are reserved, so different-length text does not shift the surrounding layout.
+// Thumb position follows RTL automatically; transitions respect reduced-motion preferences.`,
   'time-picker': `import { TimePicker } from "@/components/ui/time-picker"\n\n<TimePicker value={time} onValueChange={setTime} seconds min="09:00" max="18:00" />`,
   transfer: `import { Transfer } from "@/components/ui/transfer"\n\n<Transfer items={teams.map(team => ({ key: team.id, label: team.name }))} value={selected} onValueChange={setSelected} titles={["Available", "Selected"]} />`,
   'tree-select': `import { TreeSelect } from "@/components/ui/tree-select"\n\n<TreeSelect nodes={nodes} multiple value={checkedKeys} onValueChange={setCheckedKeys} />`,

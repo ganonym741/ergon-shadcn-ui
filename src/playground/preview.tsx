@@ -26,6 +26,12 @@ const ProductPreview = React.lazy(() => import('./product-preview'))
 const ExpansionPreview = React.lazy(() => import('./expansion-preview'))
 const RichTextPreview = React.lazy(() => import('./rich-text-preview'))
 const ChartPreview = React.lazy(() => import('./chart-preview'))
+const HeaderPreview = React.lazy(() => import('./header-preview'))
+const CardStackPreview = React.lazy(() => import('./card-stack-preview'))
+const QuotesPreview = React.lazy(() => import('./quotes-preview'))
+const MarkdownEditorPreview = React.lazy(() => import('./markdown-editor-preview'))
+const CompositionPreview = React.lazy(() => import('./composition-preview'))
+const FloatingChatbotPreview = React.lazy(() => import('./floating-chatbot-preview'))
 export interface PlaygroundEvent {
   type: string
   value: unknown
@@ -154,6 +160,38 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
       </React.Suspense>
     )
   switch (id) {
+    case 'markdown-editor':
+      return <MarkdownEditorPreview id={id} config={v} onEvent={onEvent} />
+    case 'quotes':
+      return <QuotesPreview id={id} config={v} onEvent={onEvent} />
+    case 'button-group':
+    case 'message-layout':
+    case 'context-menu':
+    case 'resizable':
+    case 'trace':
+      return <CompositionPreview id={id} config={v} onEvent={onEvent} />
+    case 'card-stack':
+      return (
+        <React.Suspense
+          fallback={<p className="text-sm text-muted-foreground">Loading card stack…</p>}
+        >
+          <CardStackPreview id={id} config={v} onEvent={onEvent} />
+        </React.Suspense>
+      )
+    case 'floating-chatbot':
+      return (
+        <React.Suspense
+          fallback={<p className="text-sm text-muted-foreground">Loading chatbot…</p>}
+        >
+          <FloatingChatbotPreview id={id} config={v} onEvent={onEvent} />
+        </React.Suspense>
+      )
+    case 'header':
+      return (
+        <React.Suspense fallback={<p className="text-sm text-muted-foreground">Loading header…</p>}>
+          <HeaderPreview id={id} config={v} onEvent={onEvent} />
+        </React.Suspense>
+      )
     case 'chart':
     case 'line-chart':
     case 'area-chart':
@@ -195,35 +233,46 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
       )
     case 'float-button':
       return (
-        <div
-          ref={scroll}
-          className="relative h-72 w-full overflow-auto rounded-xl border bg-muted/20"
-        >
-          <div className="p-5" style={{ height: 700 }}>
-            Scroll this workspace.
-            <UI.FloatButtonGroup
-              expandable={b('expandable')}
-              className="sticky right-auto bottom-4 ml-auto mr-4 mt-8 w-fit"
-            >
-              <UI.FloatButton
-                disabled={disabled}
-                aria-label={s('label')}
-                onClick={() => emit('action', 'create')}
-              >
-                <Plus />
-              </UI.FloatButton>
-              <UI.FloatButton aria-label="Messages" onClick={() => emit('action', 'messages')}>
-                <Mail />
-              </UI.FloatButton>
-            </UI.FloatButtonGroup>
-            {b('backTop') && (
-              <UI.BackTop
-                target={scrollTarget}
-                threshold={n('threshold')}
-                className="sticky bottom-4 left-4"
-              />
-            )}
+        <div className="relative h-72 w-full overflow-hidden rounded-xl border bg-muted/20">
+          <div
+            ref={scroll}
+            role="region"
+            aria-label="Scrollable workspace"
+            tabIndex={0}
+            className="absolute inset-0 overflow-auto rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >
+            <div className="p-5" style={{ height: 700 }}>
+              Scroll this workspace.
+            </div>
           </div>
+          <UI.FloatButtonGroup
+            expandable={b('expandable')}
+            disabled={disabled}
+            duration={n('duration')}
+            className="absolute right-4 bottom-4"
+          >
+            <UI.FloatButton
+              disabled={disabled}
+              aria-label={s('label')}
+              onClick={() => emit('action', 'create')}
+            >
+              <Plus />
+            </UI.FloatButton>
+            <UI.FloatButton
+              disabled={disabled}
+              aria-label="Messages"
+              onClick={() => emit('action', 'messages')}
+            >
+              <Mail />
+            </UI.FloatButton>
+          </UI.FloatButtonGroup>
+          {b('backTop') && (
+            <UI.BackTop
+              target={scrollTarget}
+              threshold={n('threshold')}
+              className="absolute bottom-4 left-4"
+            />
+          )}
         </div>
       )
     case 'icon': {

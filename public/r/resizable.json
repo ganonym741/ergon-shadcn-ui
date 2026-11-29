@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "Compose a workspace that makes room for you.",
+  "dependencies": [
+    "clsx@2.1.1",
+    "lucide-react@1.65.0",
+    "react-resizable-panels@4.15.3",
+    "tailwind-merge@3.7.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/resizable.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from '@/lib/utils'\nimport { GripVerticalIcon } from 'lucide-react'\nimport * as ResizablePrimitive from 'react-resizable-panels'\nimport * as React from 'react'\n\nexport interface ResizablePanelGroupProps extends ResizablePrimitive.GroupProps {\n  storageKey?: string\n}\nfunction validLayout(value: unknown): value is ResizablePrimitive.Layout {\n  if (!value || typeof value !== 'object' || Array.isArray(value)) return false\n  const sizes = Object.values(value)\n  return (\n    sizes.length > 0 &&\n    sizes.every(\n      (size) => typeof size === 'number' && Number.isFinite(size) && size >= 0 && size <= 100,\n    ) &&\n    Math.abs(sizes.reduce<number>((total, size) => total + size, 0) - 100) < 0.5\n  )\n}\n/** Persistence is optional. Use stable panel IDs and a distinct key per layout. */\nfunction ResizablePanelGroup({\n  className,\n  storageKey,\n  defaultLayout,\n  onLayoutChanged,\n  orientation = 'horizontal',\n  ...props\n}: ResizablePanelGroupProps) {\n  const [saved] = React.useState(() => {\n    if (!storageKey) return defaultLayout\n    try {\n      const candidate: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null')\n      return validLayout(candidate) ? candidate : defaultLayout\n    } catch {\n      return defaultLayout\n    }\n  })\n  return (\n    <ResizablePrimitive.Group\n      {...props}\n      orientation={orientation}\n      data-slot=\"resizable-panel-group\"\n      data-orientation={orientation}\n      className={cn(\n        'flex h-full w-full min-w-0 overflow-hidden',\n        orientation === 'vertical' && 'flex-col',\n        className,\n      )}\n      defaultLayout={saved}\n      onLayoutChanged={(layout, meta) => {\n        if (storageKey)\n          try {\n            localStorage.setItem(storageKey, JSON.stringify(layout))\n          } catch {\n            /* Resizing works without browser storage. */\n          }\n        onLayoutChanged?.(layout, meta)\n      }}\n    />\n  )\n}\nfunction ResizablePanel({ className, ...props }: ResizablePrimitive.PanelProps) {\n  return (\n    <ResizablePrimitive.Panel\n      {...props}\n      data-slot=\"resizable-panel\"\n      className={cn('min-w-0', className)}\n    />\n  )\n}\nfunction ResizableHandle({\n  withHandle,\n  className,\n  children,\n  ...props\n}: ResizablePrimitive.SeparatorProps & { withHandle?: boolean }) {\n  return (\n    <ResizablePrimitive.Separator\n      {...props}\n      data-slot=\"resizable-handle\"\n      className={cn(\n        'relative z-10 flex w-px shrink-0 items-center justify-center bg-border outline-none after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 hover:bg-primary/40 focus-visible:ring-2 focus-visible:ring-ring aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:top-1/2 aria-[orientation=horizontal]:after:h-2 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>[data-slot=resizable-grip]]:rotate-90',\n        className,\n      )}\n    >\n      {children ??\n        (withHandle && (\n          <div\n            aria-hidden\n            data-slot=\"resizable-grip\"\n            className=\"z-10 flex h-6 w-3 items-center justify-center rounded-full border bg-background shadow-sm\"\n          >\n            <GripVerticalIcon className=\"size-3\" />\n          </div>\n        ))}\n    </ResizablePrimitive.Separator>\n  )\n}\nexport { ResizableHandle, ResizablePanel, ResizablePanelGroup }\nexport {\n  useGroupRef as useResizableGroupRef,\n  usePanelRef as useResizablePanelRef,\n} from 'react-resizable-panels'\nexport type {\n  GroupImperativeHandle as ResizableGroupHandle,\n  PanelImperativeHandle as ResizablePanelHandle,\n  Layout as ResizableLayout,\n} from 'react-resizable-panels'\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    },
+    {
+      "path": "LICENSES/shadcn-ui.txt",
+      "type": "registry:file",
+      "target": "~/LICENSES/shadcn-ui.txt",
+      "content": "MIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "path": "LICENSES/ergonui.txt",
+      "type": "registry:file",
+      "target": "~/LICENSES/ergonui.txt",
+      "content": "MIT License\n\nCopyright (c) 2026 ErgonUI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ]
+}

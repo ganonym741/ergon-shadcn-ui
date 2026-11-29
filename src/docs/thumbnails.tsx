@@ -10,6 +10,7 @@ import {
   Check,
   Plus,
   Search,
+  Sparkles,
   Star,
   CalendarDays,
   Clock,
@@ -92,6 +93,213 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'markdown-editor':
+      content = (
+        <div className="w-60 overflow-hidden rounded-lg border bg-background shadow-sm">
+          <div className="flex gap-3 border-b px-3 py-2 text-[8px] text-muted-foreground">
+            <b>B</b>
+            <i>I</i>
+            <span>H₂</span>
+            <span>≡</span>
+            <span className="ms-auto text-primary">Split</span>
+          </div>
+          <div className="grid h-28 grid-cols-2">
+            <div className="space-y-2 border-e bg-muted/20 p-3 font-mono text-[7px] text-muted-foreground">
+              <p># Your next idea</p>
+              <p>Write **Markdown**</p>
+              <p>```mermaid</p>
+              <p>A --&gt; B</p>
+            </div>
+            <div className="space-y-3 p-3">
+              <p className="text-[9px] font-semibold">Your next idea</p>
+              <div className="micro-line" />
+              <div className="flex items-center gap-1">
+                <span className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-[7px] text-primary">
+                  Write
+                </span>
+                <ArrowRight size={10} />
+                <span className="rounded border px-1 py-1 text-[7px]">Preview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+      break
+    case 'quotes':
+      content = (
+        <div className="w-52 space-y-3 rounded-xl border bg-card p-4 text-card-foreground shadow-sm">
+          <span aria-hidden className="block h-7 font-serif text-5xl leading-none text-primary">
+            “
+          </span>
+          <p className="font-serif text-sm leading-5">Good interfaces make room for people.</p>
+          <div className="flex items-center gap-2 pt-1">
+            <span className="grid size-6 place-items-center rounded-full border bg-muted text-[7px]">
+              EU
+            </span>
+            <div>
+              <p className="text-[8px] font-semibold">ErgonUI studio</p>
+              <p className="text-[7px] text-muted-foreground">Interface notes</p>
+            </div>
+          </div>
+        </div>
+      )
+      break
+    case 'button-group':
+      content = (
+        <div className="flex items-stretch overflow-hidden rounded-lg border bg-background text-[10px] shadow-sm">
+          <span className="px-4 py-3">Archive</span>
+          <span className="border-s px-4 py-3">Duplicate</span>
+          <span className="border-s bg-primary/10 px-3 py-3 text-primary">
+            <ChevronDown size={12} />
+          </span>
+        </div>
+      )
+      break
+    case 'message-layout':
+      content = (
+        <div className="w-52 space-y-3">
+          <div className="flex items-end gap-2">
+            <span className="grid size-6 place-items-center rounded-full border text-[8px]">N</span>
+            <div className="rounded-xl rounded-es-sm bg-muted px-3 py-2 text-[9px]">
+              Ready for the next chapter?
+            </div>
+          </div>
+          <div className="ms-auto w-fit rounded-xl rounded-ee-sm bg-primary px-3 py-2 text-[9px] text-primary-foreground">
+            Let's make it happen.
+          </div>
+          <div className="text-end text-[7px] text-muted-foreground">Delivered</div>
+        </div>
+      )
+      break
+    case 'context-menu':
+      content = (
+        <div className="w-40 rounded-xl border bg-popover p-2 text-[9px] shadow-lg">
+          <div className="px-2 py-1 text-[8px] text-muted-foreground">Project actions</div>
+          <div className="flex items-center gap-2 rounded bg-accent p-2">
+            <Folder size={11} />
+            Open<span className="ms-auto text-muted-foreground">↵</span>
+          </div>
+          <div className="flex items-center gap-2 p-2">
+            <File size={11} />
+            Duplicate
+          </div>
+          <div className="my-1 border-t" />
+          <div className="flex items-center gap-2 px-2 py-1">
+            <Check size={11} />
+            Show grid
+          </div>
+        </div>
+      )
+      break
+    case 'resizable':
+      content = (
+        <div className="flex h-28 w-52 overflow-hidden rounded-lg border bg-background">
+          <div className="grid w-1/3 place-items-center bg-muted/50">
+            <Folder size={16} className="text-primary" />
+          </div>
+          <div className="relative w-px bg-border">
+            <GripVertical className="absolute -left-1.5 top-12 size-3 rounded border bg-background" />
+          </div>
+          <div className="flex flex-1 flex-col">
+            <div className="grid flex-1 place-items-center text-[9px] text-muted-foreground">
+              Workspace
+            </div>
+            <div className="h-px bg-border" />
+            <div className="h-8 bg-muted/20" />
+          </div>
+        </div>
+      )
+      break
+    case 'trace':
+      content = (
+        <div className="w-52 space-y-3 border-s ps-3 text-[9px]">
+          <div className="flex items-center gap-2">
+            <Check size={12} className="text-primary" />
+            Found workspace settings
+            <span className="ms-auto text-[7px] text-muted-foreground">3 files</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Loader2 size={12} className="text-primary" />
+            Checking configuration
+            <ChevronDown size={10} className="ms-auto" />
+          </div>
+          <div className="ms-4 rounded-md border bg-muted/40 p-2 font-mono text-[8px] text-muted-foreground">
+            Theme tokens ready
+          </div>
+        </div>
+      )
+      break
+    case 'card-stack':
+      content = (
+        <div className="relative h-36 w-48">
+          <div className="absolute inset-x-3 top-5 h-28 rotate-6 rounded-xl border bg-primary/10" />
+          <div className="absolute inset-x-2 top-3 h-28 -rotate-3 rounded-xl border bg-muted" />
+          <div className="absolute inset-x-0 top-0 flex h-28 flex-col justify-between rounded-xl border bg-background p-4 shadow-sm">
+            <Layers size={13} className="text-primary" />
+            <span className="text-[11px] font-semibold">
+              A good idea
+              <br />
+              comes to the front.
+            </span>
+            <span className="text-[7px] text-muted-foreground">Click to explore →</span>
+          </div>
+        </div>
+      )
+      break
+    case 'floating-chatbot':
+      content = (
+        <div className="relative h-40 w-56">
+          <div className="absolute right-2 top-1 w-44 rounded-xl border bg-background shadow-sm">
+            <div className="flex items-center gap-2 border-b p-2">
+              <Sparkles size={12} className="text-primary" />
+              <span className="text-[8px] font-semibold">Your assistant</span>
+              <X size={9} className="ml-auto" />
+            </div>
+            <div className="space-y-2 p-3">
+              <div className="w-4/5 rounded-lg bg-muted p-2 text-[7px]">How can I help you?</div>
+              <div className="ml-auto w-3/5 rounded-lg bg-primary/10 p-2 text-[7px] text-primary">
+                Let's get started.
+              </div>
+              <div className="rounded border px-2 py-1.5 text-[7px] text-muted-foreground">
+                Write a message…
+              </div>
+            </div>
+          </div>
+          <span className="absolute bottom-0 right-2 grid size-7 place-content-center rounded-full bg-primary text-primary-foreground shadow-sm">
+            <Sparkles size={13} />
+          </span>
+        </div>
+      )
+      break
+    case 'header':
+      content = (
+        <div className="w-full px-4">
+          <div className="flex items-center justify-between rounded-t-lg border bg-background px-3 py-2">
+            <span className="flex items-center gap-1.5 text-[9px] font-semibold">
+              <Layers className="size-3 text-primary" />
+              Forma
+            </span>
+            <span className="flex items-center gap-2 text-[7px] text-muted-foreground">
+              Products <ChevronDown size={8} /> Resources
+            </span>
+            <span className="rounded bg-primary px-1.5 py-1 text-[7px] text-primary-foreground">
+              Start
+            </span>
+          </div>
+          <div className="relative rounded-b-lg border border-t-0 bg-primary/5 px-3 pb-3 pt-2">
+            <div className="grid grid-cols-2 gap-2 rounded-lg border bg-background p-2 shadow-sm">
+              {['Create', 'Explore'].map((label) => (
+                <div key={label}>
+                  <p className="mb-2 text-[7px] font-medium text-primary">{label}</p>
+                  <div className="mb-1 h-1 w-4/5 rounded bg-border" />
+                  <div className="h-1 w-3/5 rounded bg-border/60" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+      break
     case 'kanban':
     case 'calendar-plus':
     case 'gantt-chart':
