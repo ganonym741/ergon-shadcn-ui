@@ -292,6 +292,33 @@ export function DocumentPage({ page }: { page: string }) {
           </>
         ) : page === 'changelog' ? (
           <>
+            <h2>0.3.1</h2>
+            <ul>
+              <li>
+                Added Markdown Editor with live split preview, Mermaid diagrams, formatting
+                controls, and a configurable image upload callback.
+              </li>
+              <li>
+                Added a responsive Header with desktop and mobile menus, plus a Floating Chatbot
+                with customizable launcher states and streamed replies.
+              </li>
+              <li>
+                Added Card Stack with animated card cycling, Quotes with inline, block, and pull
+                styles, and Message Layout for composing conversation rows.
+              </li>
+              <li>
+                Added Button Group, a dedicated Context Menu playground with nested and selectable
+                items, and Resizable panels with keyboard controls and saved layouts.
+              </li>
+              <li>
+                Added Trace with expandable activity rows that display streamed progress and tool
+                output.
+              </li>
+              <li>
+                Fixed expandable Float Button groups so the trigger stays anchored during opening
+                and closing. Improved Switch spacing, label alignment, and RTL movement.
+              </li>
+            </ul>
             <h2>0.3.0</h2>
             <ul>
               <li>
