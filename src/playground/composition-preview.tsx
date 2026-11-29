@@ -10,6 +10,7 @@ import {
   Sparkles,
   Folder,
   ExternalLink,
+  RotateCcw,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,6 +26,13 @@ import {
 } from '@/components/ui/message-layout'
 import * as Menu from '@/components/ui/context-menu'
 import * as Dropdown from '@/components/ui/dropdown-menu'
+import {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+  useResizableGroupRef,
+  useResizablePanelRef,
+} from '@/components/ui/resizable'
 import type { PreviewProps } from './preview'
 import type { ButtonGroupProps } from '@/components/ui/button-group'
 import type { MessageProps } from '@/components/ui/message-layout'
@@ -348,6 +356,106 @@ function Context({ config: v, onEvent }: PreviewProps) {
     </div>
   )
 }
+function Resize({ config: v, onEvent }: PreviewProps) {
+  const group = useResizableGroupRef(),
+    sidebar = useResizablePanelRef(),
+    [layout, setLayout] = React.useState(''),
+    [collapsed, setCollapsed] = React.useState(false)
+  const vertical = v.orientation === 'vertical'
+  const pane = (title: string, detail: string) => (
+    <div className="flex h-full min-h-0 min-w-0 flex-col items-center justify-center gap-2 overflow-auto p-4 text-center">
+      <Folder className="size-5 shrink-0 text-primary" />
+      <strong className="text-sm">{title}</strong>
+      <span className="text-xs text-muted-foreground">{detail}</span>
+    </div>
+  )
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-4">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!!v.disabled}
+          onClick={() =>
+            group.current?.setLayout({ sidebar: Number(v.first), main: 100 - Number(v.first) })
+          }
+        >
+          <RotateCcw />
+          Reset layout
+        </Button>
+        {v.collapsible && (
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={!!v.disabled}
+            onClick={() => {
+              if (sidebar.current?.isCollapsed()) sidebar.current.expand()
+              else sidebar.current?.collapse()
+            }}
+          >
+            {collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          </Button>
+        )}
+      </div>
+      <div className="h-80">
+        <ResizablePanelGroup
+          key={JSON.stringify(v)}
+          id="workspace-layout"
+          groupRef={group}
+          orientation={vertical ? 'vertical' : 'horizontal'}
+          resizePreviewMode={v.preview as 'panel' | 'separator'}
+          disabled={!!v.disabled}
+          storageKey={v.persist ? `ergonui-resizable-demo-${v.orientation}-${v.nested}` : undefined}
+          className="rounded-xl border bg-background"
+          onLayoutChanged={(next) => {
+            setLayout(`${Math.round(next.sidebar)}% / ${Math.round(next.main)}%`)
+            onEvent({ type: 'layout', value: next, time: Date.now() })
+          }}
+        >
+          <ResizablePanel
+            id="sidebar"
+            panelRef={sidebar}
+            defaultSize={`${v.first}%`}
+            minSize={`${v.minimum}%`}
+            maxSize={`${v.maximum}%`}
+            collapsible={!!v.collapsible}
+            collapsedSize="0%"
+            onResize={(size) => setCollapsed(size.asPercentage === 0)}
+            className="bg-muted/30"
+          >
+            {pane('Library', 'Navigation and saved views')}
+          </ResizablePanel>
+          <ResizableHandle withHandle={!!v.handle} aria-label="Resize sidebar" />
+          <ResizablePanel id="main" minSize="20%">
+            {v.nested ? (
+              <ResizablePanelGroup
+                orientation={vertical ? 'horizontal' : 'vertical'}
+                disabled={!!v.disabled}
+              >
+                <ResizablePanel id="editor" defaultSize="60%" minSize="20%">
+                  {pane('Editor', 'Your content, with room to breathe')}
+                </ResizablePanel>
+                <ResizableHandle withHandle={!!v.handle} aria-label="Resize editor" />
+                <ResizablePanel id="inspector" minSize="20%">
+                  {pane('Inspector', 'Details stay close')}
+                </ResizablePanel>
+              </ResizablePanelGroup>
+            ) : (
+              pane('Workspace', 'Drag the divider or focus it and use arrow keys.')
+            )}
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+      <p role="status" className="text-xs tabular-nums text-muted-foreground">
+        Layout: {layout || `${v.first}% / ${100 - Number(v.first)}%`}
+      </p>
+      <p className="text-xs text-muted-foreground">
+        Stable panel IDs support saved layouts. Arrow keys resize; Home/End move to a limit; Enter
+        toggles a collapsible panel.
+      </p>
+    </div>
+  )
+}
 export default function CompositionPreview(props: PreviewProps) {
   switch (props.id) {
     case 'button-group':
@@ -356,6 +464,8 @@ export default function CompositionPreview(props: PreviewProps) {
       return <Messages {...props} />
     case 'context-menu':
       return <Context {...props} />
+    case 'resizable':
+      return <Resize {...props} />
     default:
       return null
   }

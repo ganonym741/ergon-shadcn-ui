@@ -70,6 +70,20 @@ Each component provides editable source, typed APIs, and an interactive playgrou
 | Steps | Controlled step navigation; Horizontal/vertical; Responsive layout based on available component width; Descriptions and disabled steps; Error/wait/status variants; Custom step icons | Playground and source available. |
 | Tabs | Controlled/uncontrolled tabs; Keyboard navigation; Independent parts and orientations; Overflow tab navigation; Closable/reorderable tabs | Playground and source available. |
 
+## Layout
+
+| Component | Capabilities | Verification / integration notes |
+| --- | --- | --- |
+| Resizable | Composable horizontal/vertical groups, nested panels and visible/custom handles; Pointer/touch/keyboard resizing, size limits, collapsible panels, deferred separator preview and disabled resizing; Typed imperative refs, completion callbacks and optional validated localStorage layout persistence | Uses the installed react-resizable-panels engine. Splitter remains a compatible alias of the same parts.; Use stable panel IDs. Numeric sizes are pixels; use strings such as "30%" for percentages. Give the group a bounded height.; storageKey is read when the group mounts. Remount when switching saved layouts; use unique keys for different panel structures. Malformed storage is ignored and unavailable storage does not block resizing. |
+| Divider | Horizontal and vertical separators; Decorative and semantic modes; Inline title composition preset | Playground and source available. |
+| Flex | Axis, alignment, distribution, gap and wrapping; Native style and class overrides; Named responsive prop presets | Playground and source available. |
+| Grid | Responsive auto-fit grid; Minimum column width and gap; 24-column span/offset/order API | Playground and source available. |
+| Layout | Header, sider, content and footer; Composable nested layout; Core sider collapse/breakpoint API (use Layout+ for responsive navigation) | Playground and source available. |
+| Layout+ | Responsive application shell with collapse and nested navigation; Route adapter, permission predicate, breadcrumbs, actions and footer; Workspace tabs and scoped appearance settings | Routing and permissions are supplied through explicit adapters and predicates. |
+| Masonry | CSS masonry columns; Configurable column width and spacing; Measured row-order masonry; Virtual masonry | Playground and source available. |
+| Space | Wrapping and directional spacing; Alignment and gap controls; Compact joined-control spacing preset | Playground and source available. |
+| Splitter | Resizable horizontal/vertical panels; Minimum/maximum constraints; Keyboard separators and handles; Persisted panel layout recipe | Playground and source available. |
+
 ## Data entry
 
 | Component | Capabilities | Verification / integration notes |
@@ -163,19 +177,6 @@ Each component provides editable source, typed APIs, and an interactive playgrou
 | Combo Chart | Mixed bar, line and area series with stable IDs; Named multiple value axes, per-series axis mapping, units and stacking groups; Legend, data zoom, labels, data table and native option overrides | Playground and source available. |
 | Sankey Chart | Weighted node/link flows with stable IDs and labels; Horizontal/vertical orientation, node alignment, spacing, dragging and adjacency emphasis; Cycle and link validation, accessible edge table and native overrides | Sankey flows must form a directed acyclic graph with finite, nonnegative weights. |
 | Candlestick Chart | Typed OHLC observations with linked price/volume panels; Configurable moving averages, bullish/bearish colors and linked data zoom; Pointer brush and keyboard range controls, selection callbacks and readable OHLC table | Examples use simulated market observations. Canvas, zoom and brush modules load on demand. |
-
-## Layout
-
-| Component | Capabilities | Verification / integration notes |
-| --- | --- | --- |
-| Divider | Horizontal and vertical separators; Decorative and semantic modes; Inline title composition preset | Playground and source available. |
-| Flex | Axis, alignment, distribution, gap and wrapping; Native style and class overrides; Named responsive prop presets | Playground and source available. |
-| Grid | Responsive auto-fit grid; Minimum column width and gap; 24-column span/offset/order API | Playground and source available. |
-| Layout | Header, sider, content and footer; Composable nested layout; Core sider collapse/breakpoint API (use Layout+ for responsive navigation) | Playground and source available. |
-| Layout+ | Responsive application shell with collapse and nested navigation; Route adapter, permission predicate, breadcrumbs, actions and footer; Workspace tabs and scoped appearance settings | Routing and permissions are supplied through explicit adapters and predicates. |
-| Masonry | CSS masonry columns; Configurable column width and spacing; Measured row-order masonry; Virtual masonry | Playground and source available. |
-| Space | Wrapping and directional spacing; Alignment and gap controls; Compact joined-control spacing preset | Playground and source available. |
-| Splitter | Resizable horizontal/vertical panels; Minimum/maximum constraints; Keyboard separators and handles; Persisted panel layout recipe | Playground and source available. |
 
 ## Other
 

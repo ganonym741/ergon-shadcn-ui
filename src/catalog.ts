@@ -41,6 +41,13 @@ export const components: ComponentInfo[] = [
     keywords: 'context menu right click long press checkbox radio submenu shortcut',
   },
   {
+    id: 'resizable',
+    name: 'Resizable',
+    category: 'Layout',
+    description: 'Compose a workspace that makes room for you.',
+    keywords: 'resizable panels nested collapse keyboard layout splitter',
+  },
+  {
     id: 'workflow-editor',
     name: 'Workflow Editor',
     category: 'Data entry',

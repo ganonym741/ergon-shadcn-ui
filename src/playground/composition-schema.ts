@@ -18,6 +18,13 @@ const select = (key: string, label: string, initial: string, options: string[]):
   options,
   type: 'select',
 })
+const number = (
+  key: string,
+  label: string,
+  initial: number,
+  min: number,
+  max: number,
+): Control => ({ key, label, initial, min, max, type: 'number' })
 export const compositionControls: Record<string, Control[]> = {
   'button-group': [
     select('orientation', 'Orientation', 'horizontal', ['horizontal', 'vertical']),
@@ -55,6 +62,18 @@ export const compositionControls: Record<string, Control[]> = {
     flag('disabledItem', 'Disable duplicate', false),
     flag('disabled', 'Disable menu', false),
   ],
+  resizable: [
+    select('orientation', 'Orientation', 'horizontal', ['horizontal', 'vertical']),
+    number('first', 'Initial sidebar (%)', 32, 15, 60),
+    number('minimum', 'Minimum sidebar (%)', 15, 5, 30),
+    number('maximum', 'Maximum sidebar (%)', 65, 60, 85),
+    flag('handle', 'Visible handle'),
+    flag('nested', 'Nested workspace', false),
+    flag('collapsible', 'Collapsible sidebar'),
+    flag('persist', 'Remember layout', false),
+    select('preview', 'Resize preview', 'panel', ['panel', 'separator']),
+    flag('disabled', 'Disable resizing', false),
+  ],
 }
 export const compositionPresets: Record<string, { name: string; values: Config }[]> = {
   'button-group': [
@@ -80,5 +99,12 @@ export const compositionPresets: Record<string, { name: string; values: Config }
     { name: 'Selection controls', values: { checkbox: true, radio: true } },
     { name: 'Disabled menu', values: { disabled: true } },
     { name: 'Disabled action', values: { disabledItem: true } },
+  ],
+  resizable: [
+    { name: 'Vertical panels', values: { orientation: 'vertical' } },
+    { name: 'Nested panels', values: { nested: true } },
+    { name: 'Saved layout', values: { persist: true } },
+    { name: 'Preview on release', values: { preview: 'separator' } },
+    { name: 'Disabled resizing', values: { disabled: true } },
   ],
 }

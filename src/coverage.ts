@@ -38,6 +38,18 @@ export const coverage: Record<string, Coverage> = {
       'Shortcut is a visual hint. Register keyboard shortcuts in the application. Submenus and main content portal into the configured ErgonUI container.',
     ],
   },
+  resizable: {
+    implemented: [
+      'Composable horizontal/vertical groups, nested panels and visible/custom handles',
+      'Pointer/touch/keyboard resizing, size limits, collapsible panels, deferred separator preview and disabled resizing',
+      'Typed imperative refs, completion callbacks and optional validated localStorage layout persistence',
+    ],
+    notes: [
+      'Uses the installed react-resizable-panels engine. Splitter remains a compatible alias of the same parts.',
+      'Use stable panel IDs. Numeric sizes are pixels; use strings such as "30%" for percentages. Give the group a bounded height.',
+      'storageKey is read when the group mounts. Remount when switching saved layouts; use unique keys for different panel structures. Malformed storage is ignored and unavailable storage does not block resizing.',
+    ],
+  },
   'card-stack': {
     implemented: [
       'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',

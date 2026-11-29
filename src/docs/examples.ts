@@ -75,6 +75,30 @@ export function ProjectMenu() {
 }
 // Shortcut hints do not register global keyboard shortcuts.
 // Use disabled on the trigger or individual items; labels/groups are separate named parts.`,
+  resizable: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle, useResizablePanelRef } from "@/components/ui/resizable"
+
+export function Workspace() {
+  const sidebar = useResizablePanelRef()
+  return <div className="space-y-4">
+    <button type="button" onClick={() => sidebar.current?.isCollapsed() ? sidebar.current.expand() : sidebar.current?.collapse()}>Toggle sidebar</button>
+    <div className="h-80">
+    <ResizablePanelGroup orientation="horizontal" className="rounded-xl border" storageKey="my-workspace-v1">
+      <ResizablePanel id="sidebar" panelRef={sidebar} defaultSize="30%" minSize="15%" maxSize="60%" collapsible collapsedSize="0%">
+        <div className="h-full overflow-auto bg-muted/30 p-4">Library</div>
+      </ResizablePanel>
+      <ResizableHandle withHandle aria-label="Resize sidebar" />
+      <ResizablePanel id="content" minSize="20%">
+        <div className="h-full overflow-auto p-4">Your workspace</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+    </div>
+  </div>
+}
+// Use percentage strings; numeric sizes are pixels in react-resizable-panels v4.
+// orientation="vertical" resizes vertically. Nest another group inside a panel for a nested workspace.
+// onLayoutChanged receives final layout; groupRef from useResizableGroupRef exposes getLayout/setLayout.
+// disabled prevents interaction; resizePreviewMode="separator" applies pointer resizing on release.
+// storageKey is optional and read at mount; use stable IDs and remount to switch saved layouts.`,
   'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
 
 const cards = [

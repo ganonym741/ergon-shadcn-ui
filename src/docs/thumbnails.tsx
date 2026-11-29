@@ -140,6 +140,25 @@ export function Thumbnail({ id }: { id: string }) {
         </div>
       )
       break
+    case 'resizable':
+      content = (
+        <div className="flex h-28 w-52 overflow-hidden rounded-lg border bg-background">
+          <div className="grid w-1/3 place-items-center bg-muted/50">
+            <Folder size={16} className="text-primary" />
+          </div>
+          <div className="relative w-px bg-border">
+            <GripVertical className="absolute -left-1.5 top-12 size-3 rounded border bg-background" />
+          </div>
+          <div className="flex flex-1 flex-col">
+            <div className="grid flex-1 place-items-center text-[9px] text-muted-foreground">
+              Workspace
+            </div>
+            <div className="h-px bg-border" />
+            <div className="h-8 bg-muted/20" />
+          </div>
+        </div>
+      )
+      break
     case 'card-stack':
       content = (
         <div className="relative h-36 w-48">
