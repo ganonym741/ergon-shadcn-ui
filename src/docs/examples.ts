@@ -470,7 +470,24 @@ function ArticleEditor() {
 // Paste/drop and file picker share the same callback; report progress with onProgress(percent).
 // Store the returned HTML/JSON yourself. Sanitize HTML server-side before public rendering.`,
   button: installationSnippets.buttonApp,
-  'float-button': `import { FloatButton, BackTop } from "@/components/ui/float-button"\nimport { Plus } from "lucide-react"\n\n<FloatButton aria-label="New project" onClick={createProject}><Plus /></FloatButton>\n<BackTop />`,
+  'float-button': `import { FloatButton, FloatButtonGroup, BackTop } from "@/components/ui/float-button"
+import { Plus, Mail } from "lucide-react"
+
+export function QuickActions({ onCreate, onMessages }: { onCreate: () => void; onMessages: () => void }) {
+  return <div className="relative h-72 rounded-xl border">
+    <FloatButtonGroup label="Quick actions" expandable duration={220} className="absolute right-4 bottom-4">
+      <FloatButton aria-label="Create project" onClick={onCreate}><Plus /></FloatButton>
+      <FloatButton aria-label="Messages" onClick={onMessages}><Mail /></FloatButton>
+    </FloatButtonGroup>
+  </div>
+}
+// Omit the absolute className to anchor the group to the viewport's bottom-right corner.
+// The trigger stays in place; actions expand upward and animate in both directions.
+// duration={0} disables transitions. Reduced motion is respected in consuming applications.
+// Escape collapses the group and returns focus to its trigger. Hidden actions retain state and are inert.
+// expandable={false} shows actions without a trigger.
+// BackTop uses window scrolling by default; pass target={() => scrollElement} for an element.
+// Place a standalone <BackTop className="right-auto left-6" /> separately from a bottom-right group.`,
   icon: `import { Icon } from "@/components/ui/icon"\nimport { Sparkles } from "lucide-react"\n\n<Icon icon={Sparkles} size={24} strokeWidth={1.5} aria-label="Featured" />`,
   typography: `import { Typography } from "@/components/ui/typography"\n\n<Typography as="h1">Make it meaningful.</Typography>\n<Typography muted>A little context.</Typography>\n<Typography copyable>Something worth sharing.</Typography>`,
   divider: `import { Divider } from "@/components/ui/divider"\n\n<Divider />\n<Divider orientation="vertical" />`,

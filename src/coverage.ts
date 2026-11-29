@@ -415,9 +415,12 @@ export const coverage: Record<string, Coverage> = {
       'Back-to-top',
       'Custom placement and grouping by composition',
       'Automatic scroll visibility threshold',
-      'Expandable action groups',
+      'Expandable action groups with an anchored trigger, reversible slide/scale/fade transitions and animated trigger icon',
+      'Configurable transition duration, reduced-motion support, inert collapsed actions and Escape/focus return',
     ],
-    notes: [],
+    notes: [
+      'FloatButtonGroup is fixed to the viewport by default. Use className="absolute right-4 bottom-4" inside a positioned container to anchor it locally; expanding actions extend upward without moving the trigger. Collapsed actions remain mounted but cannot receive interaction.',
+    ],
   },
   icon: {
     implemented: [

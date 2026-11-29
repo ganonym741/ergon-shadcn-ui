@@ -209,6 +209,7 @@ const controls: Record<string, Control[]> = {
   'float-button': [
     text('label', 'Label', 'Create'),
     bool('expandable', 'Expandable group', true),
+    num('duration', 'Animation duration (ms)', 220, 0, 2000),
     bool('backTop', 'Back to top'),
     num('threshold', 'Scroll threshold', 80, 0, 500),
     disabled,

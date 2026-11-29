@@ -227,35 +227,46 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
       )
     case 'float-button':
       return (
-        <div
-          ref={scroll}
-          className="relative h-72 w-full overflow-auto rounded-xl border bg-muted/20"
-        >
-          <div className="p-5" style={{ height: 700 }}>
-            Scroll this workspace.
-            <UI.FloatButtonGroup
-              expandable={b('expandable')}
-              className="sticky right-auto bottom-4 ml-auto mr-4 mt-8 w-fit"
-            >
-              <UI.FloatButton
-                disabled={disabled}
-                aria-label={s('label')}
-                onClick={() => emit('action', 'create')}
-              >
-                <Plus />
-              </UI.FloatButton>
-              <UI.FloatButton aria-label="Messages" onClick={() => emit('action', 'messages')}>
-                <Mail />
-              </UI.FloatButton>
-            </UI.FloatButtonGroup>
-            {b('backTop') && (
-              <UI.BackTop
-                target={scrollTarget}
-                threshold={n('threshold')}
-                className="sticky bottom-4 left-4"
-              />
-            )}
+        <div className="relative h-72 w-full overflow-hidden rounded-xl border bg-muted/20">
+          <div
+            ref={scroll}
+            role="region"
+            aria-label="Scrollable workspace"
+            tabIndex={0}
+            className="absolute inset-0 overflow-auto rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >
+            <div className="p-5" style={{ height: 700 }}>
+              Scroll this workspace.
+            </div>
           </div>
+          <UI.FloatButtonGroup
+            expandable={b('expandable')}
+            disabled={disabled}
+            duration={n('duration')}
+            className="absolute right-4 bottom-4"
+          >
+            <UI.FloatButton
+              disabled={disabled}
+              aria-label={s('label')}
+              onClick={() => emit('action', 'create')}
+            >
+              <Plus />
+            </UI.FloatButton>
+            <UI.FloatButton
+              disabled={disabled}
+              aria-label="Messages"
+              onClick={() => emit('action', 'messages')}
+            >
+              <Mail />
+            </UI.FloatButton>
+          </UI.FloatButtonGroup>
+          {b('backTop') && (
+            <UI.BackTop
+              target={scrollTarget}
+              threshold={n('threshold')}
+              className="absolute bottom-4 left-4"
+            />
+          )}
         </div>
       )
     case 'icon': {
