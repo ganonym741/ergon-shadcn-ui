@@ -99,6 +99,54 @@ export function Workspace() {
 // onLayoutChanged receives final layout; groupRef from useResizableGroupRef exposes getLayout/setLayout.
 // disabled prevents interaction; resizePreviewMode="separator" applies pointer resizing on release.
 // storageKey is optional and read at mount; use stable IDs and remount to switch saved layouts.`,
+  trace: `import { Trace, TraceLine, TraceIcon, TraceTitle, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceText } from "@/components/ui/trace"
+import { Message, MessageContent, MessageBubble } from "@/components/ui/message-layout"
+import { Sparkles, Terminal } from "lucide-react"
+
+type LiveRun = {
+  id: string
+  summary: string
+  output: string
+  reply: string
+  stage: "summary" | "tool" | "reply" | "complete"
+}
+// Pass accumulated text from your provider/SDK; append each incoming delta to its field.
+export function StreamingActivity({ run }: { run: LiveRun }) {
+  return <div className="space-y-4">
+    <Trace aria-label="Response activity">
+      <TraceCollapsible key={run.id + "-summary"} streaming={run.stage === "summary"}>
+        <TraceCollapsibleTrigger>
+          <TraceLine status={run.stage === "summary" ? "running" : undefined}>
+            <TraceIcon><Sparkles /></TraceIcon>
+            <TraceTitle>{run.stage === "summary" ? "Investigating the request" : "Reviewed the request"}</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent keepMounted>
+          <TraceText content={run.summary} streaming={run.stage === "summary"} streamKey={run.id} />
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+      {run.output && <TraceCollapsible key={run.id + "-tool"} streaming={run.stage === "tool"}>
+        <TraceCollapsibleTrigger>
+          <TraceLine status={run.stage === "tool" ? "running" : undefined}>
+            <TraceIcon><Terminal /></TraceIcon>
+            <TraceTitle>{run.stage === "tool" ? "Running workspace build" : "Checked workspace build"}</TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent keepMounted>
+          <TraceText className="rounded-lg bg-muted p-3 font-mono text-xs text-foreground" content={run.output} streaming={run.stage === "tool"} streamKey={run.id} />
+        </TraceCollapsibleContent>
+      </TraceCollapsible>}
+    </Trace>
+    {run.reply && <Message aria-label="Assistant reply"><MessageContent><MessageBubble>
+      <TraceText content={run.reply} streaming={run.stage === "reply"} streamKey={run.id} />
+    </MessageBubble></MessageContent></Message>}
+  </div>
+}
+// streaming opens a row until the reader chooses otherwise. open/onOpenChange always take precedence.
+// Use a new key per run to reset a reader's open/closed choice. keepMounted preserves hidden content.
+// TraceText defaults to immediate network chunks; textAnimation="typewriter" optionally smooths them.
+// TraceText renders plain text safely. For Markdown, compose StreamingMarkdown inside the same content slot.
+// Transport and SSE/provider event parsing stay in your application; no AI SDK is bundled.`,
   'card-stack': `import { CardStack, CardStackItem, CardStackNext } from "@/components/ui/card-stack"
 
 const cards = [

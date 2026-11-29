@@ -159,6 +159,25 @@ export function Thumbnail({ id }: { id: string }) {
         </div>
       )
       break
+    case 'trace':
+      content = (
+        <div className="w-52 space-y-3 border-s ps-3 text-[9px]">
+          <div className="flex items-center gap-2">
+            <Check size={12} className="text-primary" />
+            Found workspace settings
+            <span className="ms-auto text-[7px] text-muted-foreground">3 files</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Loader2 size={12} className="text-primary" />
+            Checking configuration
+            <ChevronDown size={10} className="ms-auto" />
+          </div>
+          <div className="ms-4 rounded-md border bg-muted/40 p-2 font-mono text-[8px] text-muted-foreground">
+            Theme tokens ready
+          </div>
+        </div>
+      )
+      break
     case 'card-stack':
       content = (
         <div className="relative h-36 w-48">

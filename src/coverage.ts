@@ -50,6 +50,22 @@ export const coverage: Record<string, Coverage> = {
       'storageKey is read when the group mounts. Remount when switching saved layouts; use unique keys for different panel structures. Malformed storage is ignored and unavailable storage does not block resizing.',
     ],
   },
+  trace: {
+    implemented: [
+      'Composable activity lines with icon/title/description parts and running/error/pending/success status',
+      'Controlled/uncontrolled expandable rows, nested traces, retained hidden content and disabled expansion',
+      'Live accumulated text via TraceText with chunk-immediate or Unicode-safe typewriter rendering, stream identity and optional cursor',
+      'Automatic expansion while streaming that respects manual collapse and externally controlled state',
+      'Native link/dialog composition, keyboard interaction, theme tokens, connected rows and reduced-motion-aware running titles',
+    ],
+    notes: [
+      'Applications supply public progress summaries, tool results and source links. No provider or AI SDK is bundled.',
+      'Append provider text deltas in application state and pass the accumulated string to TraceText. It renders safe plain text; StreamingMarkdown can be composed for Markdown. Transport and SSE/provider parsing belong to the application.',
+      'streaming opens TraceCollapsible until the reader makes an open/closed choice. Explicit open takes priority. Use a new React key per run to reset that choice. The default playground streams simulated summaries, tool output and replies, with stop/retry and interruption examples.',
+      'TraceLine is a span; use a TraceCollapsibleTrigger, anchor or another semantic trigger for interaction. Avoid nested interactive controls inside a trigger.',
+      'keepMounted preserves nested state while hiding collapsed content. Status text remains available without relying on color or animation.',
+    ],
+  },
   'card-stack': {
     implemented: [
       'Front-card click/Enter/Space cycles the card to the back with a two-stage Web Animations transition',

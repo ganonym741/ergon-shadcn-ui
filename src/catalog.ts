@@ -48,6 +48,13 @@ export const components: ComponentInfo[] = [
     keywords: 'resizable panels nested collapse keyboard layout splitter',
   },
   {
+    id: 'trace',
+    name: 'Trace',
+    category: 'AI',
+    description: 'Make activity clear, one step at a time.',
+    keywords: 'trace activity agent tool sources progress collapsible steps',
+  },
+  {
     id: 'workflow-editor',
     name: 'Workflow Editor',
     category: 'Data entry',

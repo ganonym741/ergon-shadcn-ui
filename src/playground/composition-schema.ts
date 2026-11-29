@@ -74,6 +74,26 @@ export const compositionControls: Record<string, Control[]> = {
     select('preview', 'Resize preview', 'panel', ['panel', 'separator']),
     flag('disabled', 'Disable resizing', false),
   ],
+  trace: [
+    select('example', 'Example', 'streaming', ['streaming', 'activity']),
+    text('question', 'Question', 'Why did the workspace build fail?'),
+    number('chunkDelay', 'Delay between chunks (ms)', 65, 10, 250),
+    select('textAnimation', 'Text reveal', 'none', ['none', 'typewriter']),
+    number('charactersPerSecond', 'Characters per second', 120, 10, 1000),
+    flag('toolFailure', 'Simulate failed build'),
+    flag('responseFailure', 'Interrupt response stream', false),
+    text('title', 'Summary title', 'Prepared the workspace'),
+    select('status', 'Summary status', 'success', ['success', 'running', 'error', 'pending']),
+    select('density', 'Density', 'comfortable', ['comfortable', 'compact']),
+    flag('connected', 'Connected rows', false),
+    flag('expanded', 'Start expanded', false),
+    flag('controlled', 'Control summary externally', false),
+    flag('nested', 'Nested steps'),
+    flag('sources', 'Source links'),
+    flag('dialog', 'Detail dialog'),
+    flag('keepMounted', 'Preserve collapsed content'),
+    flag('disabled', 'Disable expansion', false),
+  ],
 }
 export const compositionPresets: Record<string, { name: string; values: Config }[]> = {
   'button-group': [
@@ -106,5 +126,29 @@ export const compositionPresets: Record<string, { name: string; values: Config }
     { name: 'Saved layout', values: { persist: true } },
     { name: 'Preview on release', values: { preview: 'separator' } },
     { name: 'Disabled resizing', values: { disabled: true } },
+  ],
+  trace: [
+    { name: 'Streaming conversation', values: { example: 'streaming' } },
+    { name: 'Typewriter stream', values: { example: 'streaming', textAnimation: 'typewriter' } },
+    { name: 'Successful tool', values: { example: 'streaming', toolFailure: false } },
+    { name: 'Interrupted stream', values: { example: 'streaming', responseFailure: true } },
+    { name: 'Composed activity', values: { example: 'activity', expanded: true, connected: true } },
+    { name: 'Running', values: { example: 'activity', status: 'running' } },
+    { name: 'Failed', values: { example: 'activity', status: 'error' } },
+    { name: 'Collapsed', values: { example: 'activity', expanded: false } },
+    {
+      name: 'Controlled summary',
+      values: { example: 'activity', controlled: true, expanded: true },
+    },
+    {
+      name: 'Minimal rows',
+      values: {
+        example: 'activity',
+        nested: false,
+        sources: false,
+        dialog: false,
+        connected: false,
+      },
+    },
   ],
 }

@@ -9,6 +9,10 @@ import {
   Send,
   Sparkles,
   Folder,
+  Search,
+  Check,
+  Terminal,
+  FileText,
   ExternalLink,
   RotateCcw,
 } from 'lucide-react'
@@ -26,6 +30,15 @@ import {
 } from '@/components/ui/message-layout'
 import * as Menu from '@/components/ui/context-menu'
 import * as Dropdown from '@/components/ui/dropdown-menu'
+import * as Trace from '@/components/ui/trace'
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog'
 import {
   ResizablePanelGroup,
   ResizablePanel,
@@ -36,6 +49,8 @@ import {
 import type { PreviewProps } from './preview'
 import type { ButtonGroupProps } from '@/components/ui/button-group'
 import type { MessageProps } from '@/components/ui/message-layout'
+import type { TraceLineProps } from '@/components/ui/trace'
+const TraceStreamPreview = React.lazy(() => import('./trace-stream-preview'))
 
 function Actions({ config: v, onEvent }: PreviewProps) {
   const [quantity, setQuantity] = React.useState(2),
@@ -456,6 +471,156 @@ function Resize({ config: v, onEvent }: PreviewProps) {
     </div>
   )
 }
+function Activity({ config: v, onEvent }: PreviewProps) {
+  const [open, setOpen] = React.useState(!!v.expanded),
+    [phase, setPhase] = React.useState(0)
+  React.useEffect(() => {
+    if (phase < 1 || phase > 2) return
+    const timer = setTimeout(() => setPhase(phase + 1), 900)
+    return () => clearTimeout(timer)
+  }, [phase])
+  const running = phase === 1 || phase === 2,
+    status = running ? 'running' : phase === 3 ? 'success' : (v.status as TraceLineProps['status'])
+  return (
+    <div className="mx-auto w-full max-w-2xl space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">Simulated application activity</p>
+        <div className="flex gap-2">
+          {v.controlled && (
+            <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>
+              {open ? 'Collapse summary' : 'Expand summary'}
+            </Button>
+          )}
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={running}
+            onClick={() => {
+              setPhase(1)
+              setOpen(true)
+              onEvent({ type: 'replay', value: 'started', time: Date.now() })
+            }}
+          >
+            <RotateCcw />
+            Replay
+          </Button>
+        </div>
+      </div>
+      <Trace.Trace density={v.density as 'comfortable' | 'compact'} connected={!!v.connected}>
+        <Trace.TraceCollapsible
+          open={v.controlled ? open : undefined}
+          defaultOpen={!!v.expanded}
+          disabled={!!v.disabled}
+          onOpenChange={(next) => {
+            setOpen(next)
+            onEvent({ type: 'expand', value: next, time: Date.now() })
+          }}
+        >
+          <Trace.TraceCollapsibleTrigger>
+            <Trace.TraceLine status={status}>
+              <Trace.TraceIcon>
+                <Sparkles />
+              </Trace.TraceIcon>
+              <Trace.TraceTitle>
+                {running
+                  ? 'Preparing the workspace'
+                  : status === 'error'
+                    ? 'Failed to prepare the workspace'
+                    : String(v.title)}
+              </Trace.TraceTitle>
+              <Trace.TraceDescription>{running ? 'In progress' : '1.8s'}</Trace.TraceDescription>
+            </Trace.TraceLine>
+          </Trace.TraceCollapsibleTrigger>
+          <Trace.TraceCollapsibleContent keepMounted={!!v.keepMounted}>
+            <p className="mb-3">Published progress summaries from your application appear here.</p>
+            {v.nested && (
+              <Trace.Trace connected>
+                <Trace.TraceLine status={phase === 1 ? 'running' : 'success'}>
+                  <Trace.TraceIcon>
+                    <Search />
+                  </Trace.TraceIcon>
+                  <Trace.TraceTitle>
+                    {phase === 1 ? 'Finding workspace settings' : 'Found workspace settings'}
+                  </Trace.TraceTitle>
+                  <Trace.TraceDescription>3 files</Trace.TraceDescription>
+                </Trace.TraceLine>
+                <Trace.TraceCollapsible defaultOpen>
+                  <Trace.TraceCollapsibleTrigger>
+                    <Trace.TraceLine status={phase === 2 ? 'running' : 'success'}>
+                      <Trace.TraceIcon>
+                        <Terminal />
+                      </Trace.TraceIcon>
+                      <Trace.TraceTitle>
+                        {phase === 2 ? 'Checking configuration' : 'Checked configuration'}
+                      </Trace.TraceTitle>
+                    </Trace.TraceLine>
+                  </Trace.TraceCollapsibleTrigger>
+                  <Trace.TraceCollapsibleContent keepMounted={!!v.keepMounted}>
+                    <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-3 text-xs text-foreground">
+                      {'Configuration valid\nTheme tokens ready\nNo changes required'}
+                    </pre>
+                  </Trace.TraceCollapsibleContent>
+                </Trace.TraceCollapsible>
+              </Trace.Trace>
+            )}
+          </Trace.TraceCollapsibleContent>
+        </Trace.TraceCollapsible>
+        {v.sources && (
+          <Trace.TraceCollapsible>
+            <Trace.TraceCollapsibleTrigger>
+              <Trace.TraceLine>
+                <Trace.TraceIcon>
+                  <FileText />
+                </Trace.TraceIcon>
+                <Trace.TraceTitle>Used workspace documentation</Trace.TraceTitle>
+                <Trace.TraceDescription>1 source</Trace.TraceDescription>
+              </Trace.TraceLine>
+            </Trace.TraceCollapsibleTrigger>
+            <Trace.TraceCollapsibleContent>
+              <Trace.Trace>
+                <a href="#/docs/theming">
+                  <Trace.TraceLine>
+                    <Trace.TraceIcon>
+                      <ExternalLink />
+                    </Trace.TraceIcon>
+                    <Trace.TraceTitle>Read the theming guide</Trace.TraceTitle>
+                  </Trace.TraceLine>
+                </a>
+              </Trace.Trace>
+            </Trace.TraceCollapsibleContent>
+          </Trace.TraceCollapsible>
+        )}
+        {v.dialog && (
+          <Dialog>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                className="w-full rounded-lg outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Trace.TraceLine>
+                  <Trace.TraceIcon>
+                    <Check />
+                  </Trace.TraceIcon>
+                  <Trace.TraceTitle>View the preparation result</Trace.TraceTitle>
+                  <Trace.TraceDescription>Details</Trace.TraceDescription>
+                </Trace.TraceLine>
+              </button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Workspace ready</DialogTitle>
+                <DialogDescription>
+                  This local example checked configuration and prepared the theme. Your application
+                  supplies real activity events.
+                </DialogDescription>
+              </DialogHeader>
+            </DialogContent>
+          </Dialog>
+        )}
+      </Trace.Trace>
+    </div>
+  )
+}
 export default function CompositionPreview(props: PreviewProps) {
   switch (props.id) {
     case 'button-group':
@@ -466,6 +631,12 @@ export default function CompositionPreview(props: PreviewProps) {
       return <Context {...props} />
     case 'resizable':
       return <Resize {...props} />
+    case 'trace':
+      return props.config.example === 'activity' ? (
+        <Activity {...props} />
+      ) : (
+        <TraceStreamPreview {...props} />
+      )
     default:
       return null
   }

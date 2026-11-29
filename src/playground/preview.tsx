@@ -162,6 +162,7 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
     case 'message-layout':
     case 'context-menu':
     case 'resizable':
+    case 'trace':
       return <CompositionPreview id={id} config={v} onEvent={onEvent} />
     case 'card-stack':
       return (
