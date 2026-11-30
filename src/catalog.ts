@@ -20,6 +20,13 @@ export interface ComponentInfo {
 }
 export const components: ComponentInfo[] = [
   {
+    id: 'markdown-editor',
+    name: 'Markdown Editor',
+    category: 'Data entry',
+    description: 'Write the source. See the story and its diagrams.',
+    keywords: 'markdown editor live split preview mermaid diagrams image upload toolbar gfm',
+  },
+  {
     id: 'quotes',
     name: 'Quotes',
     category: 'Data display',

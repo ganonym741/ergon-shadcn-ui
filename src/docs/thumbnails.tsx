@@ -93,6 +93,38 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'markdown-editor':
+      content = (
+        <div className="w-60 overflow-hidden rounded-lg border bg-background shadow-sm">
+          <div className="flex gap-3 border-b px-3 py-2 text-[8px] text-muted-foreground">
+            <b>B</b>
+            <i>I</i>
+            <span>H₂</span>
+            <span>≡</span>
+            <span className="ms-auto text-primary">Split</span>
+          </div>
+          <div className="grid h-28 grid-cols-2">
+            <div className="space-y-2 border-e bg-muted/20 p-3 font-mono text-[7px] text-muted-foreground">
+              <p># Your next idea</p>
+              <p>Write **Markdown**</p>
+              <p>```mermaid</p>
+              <p>A --&gt; B</p>
+            </div>
+            <div className="space-y-3 p-3">
+              <p className="text-[9px] font-semibold">Your next idea</p>
+              <div className="micro-line" />
+              <div className="flex items-center gap-1">
+                <span className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-[7px] text-primary">
+                  Write
+                </span>
+                <ArrowRight size={10} />
+                <span className="rounded border px-1 py-1 text-[7px]">Preview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+      break
     case 'quotes':
       content = (
         <div className="w-52 space-y-3 rounded-xl border bg-card p-4 text-card-foreground shadow-sm">

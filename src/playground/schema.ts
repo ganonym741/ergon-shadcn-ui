@@ -4,6 +4,7 @@ import { productControls } from './product-schema'
 import { headerItems } from './header-data'
 import { cardStackData } from './card-stack-data'
 import { compositionControls, compositionPresets } from './composition-schema'
+import { markdownEditorDemo, sequenceMarkdownDemo } from './markdown-editor-data'
 import { chartIds, chartData, chartSeries, customChartOption, radarIndicators } from './chart-data'
 import {
   advancedChartIds,
@@ -69,6 +70,27 @@ const title = text('title', 'Title', 'A thoughtful workspace'),
   loading = bool('loading', 'Loading'),
   searchable = bool('searchable', 'Searchable', true)
 const controls: Record<string, Control[]> = {
+  'markdown-editor': [
+    { ...text('content', 'Initial Markdown', markdownEditorDemo), type: 'textarea' },
+    select('mode', 'Initial view', 'split', ['edit', 'split', 'preview']),
+    num('height', 'Editor height', 440, 240, 1000),
+    num('maxLength', 'Document character limit', 100000, 100, 1000000),
+    num('debounce', 'Preview debounce (ms)', 150, 0, 2000),
+    bool('mermaid', 'Render Mermaid diagrams', true),
+    bool('toolbar', 'Show toolbar', true),
+    bool('status', 'Show status', true),
+    bool('readOnly', 'Read only'),
+    disabled,
+    select('uploadMode', 'Image uploads', 'Local preview', [
+      'Local preview',
+      'Custom endpoint',
+      'Disabled',
+    ]),
+    text('uploadEndpoint', 'Image upload endpoint', '/api/images'),
+    num('uploadDelay', 'Simulated upload duration (ms)', 600, 0, 3000),
+    num('maxImageSize', 'Maximum image size (MB)', 10, 1, 50),
+    bool('uploadFailure', 'Simulate upload failure'),
+  ],
   quotes: [
     select('format', 'Quote format', 'block', ['block', 'inline', 'pull']),
     {
@@ -1144,6 +1166,35 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'markdown-editor'
+            ? [
+                {
+                  name: 'Sequence diagram',
+                  values: { ...defaults, content: sequenceMarkdownDemo },
+                },
+                { name: 'Preview only', values: { ...defaults, mode: 'preview' } },
+                { name: 'Write only', values: { ...defaults, mode: 'edit' } },
+                {
+                  name: 'Plain Markdown',
+                  values: {
+                    ...defaults,
+                    content:
+                      '# A fresh page\n\nWrite **something meaningful**.\n\n- One clear idea\n- A little room to think',
+                  },
+                },
+                { name: 'Read only', values: { ...defaults, readOnly: true } },
+                { name: 'Disabled', values: { ...defaults, disabled: true } },
+                {
+                  name: 'Diagram syntax error',
+                  values: {
+                    ...defaults,
+                    content: '# Work in progress\n\n```mermaid\nflowchart LR\nA[Unclosed node\n```',
+                  },
+                },
+                { name: 'Mermaid as source', values: { ...defaults, mermaid: false } },
+                { name: 'Upload failure', values: { ...defaults, uploadFailure: true } },
+              ]
+            : []),
           ...(component.id === 'quotes'
             ? [
                 {

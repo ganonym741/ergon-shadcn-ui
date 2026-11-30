@@ -2,6 +2,36 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  'markdown-editor': `import { useState } from "react"
+import { MarkdownEditor, type MarkdownImageUploader } from "@/components/ui/markdown-editor"
+
+const initial = [
+  "# Your next idea", "", "Write **Markdown** and see the preview.", "",
+  "\`\`\`mermaid", "flowchart LR", "  A[Write] --> B[Preview]", "\`\`\`",
+].join('\\n')
+
+export function ArticleEditor() {
+  const [markdown, setMarkdown] = useState(initial)
+  const uploadImage: MarkdownImageUploader = async (file, { signal }) => {
+    const body = new FormData()
+    body.append("file", file)
+    const response = await fetch("/api/images", { method: "POST", body, signal })
+    if (!response.ok) throw new Error("Image upload failed")
+    const image = await response.json()
+    return image.url // Your endpoint returns a URL from your own storage provider.
+  }
+  return <MarkdownEditor value={markdown} onValueChange={setMarkdown}
+    defaultMode="split" height={480} onImageUpload={uploadImage} />
+}
+// Replace /api/images with your upload service; configure storage and authentication there.
+// mode/onModeChange controls the view; defaultValue supports uncontrolled editing.
+// mermaid={false} displays diagram fences as source. renderDiagram replaces the built-in renderer.
+// previewOptions customizes code/image/math rendering, line breaks and image display.
+// Default parts: MarkdownEditorToolbar, MarkdownEditorContent (Input + Preview), and Status.
+// Compose those parts as children for a custom layout; useMarkdownEditor exposes commands/history.
+// maxLength bounds new edits; previewDebounce controls latency; name/required support forms.
+// Images follow their insertion cursor through intervening edits; replaced anchors are abandoned.
+// Use readOnly or disabled to prevent edits. Ctrl/Cmd+B/I/E format; undo/redo restore history.`,
   quotes: `import { Quote, QuoteMark, QuoteContent, QuoteAttribution, QuoteAvatar, QuoteDetails, QuoteAuthor, QuoteRole, QuoteSource, InlineQuote, PullQuote } from "@/components/ui/quotes"
 
 export function DesignQuote({ sourceUrl }: { sourceUrl?: string }) {

@@ -4,6 +4,21 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  'markdown-editor': {
+    implemented: [
+      'Controlled/uncontrolled Markdown editing with Write/Split/Preview modes, container-responsive stacked panes and debounced GFM preview',
+      'Composable toolbar/source/preview/status parts and typed editor hook; selection-aware formatting, links, tables, lists, code, diagrams and bounded undo/redo',
+      'Real lazy Mermaid flowcharts, sequence diagrams and other installed-engine formats, theme colors, syntax feedback and readable diagram source',
+      'Image URL insertion and optional onImageUpload callback from file selection, paste or drop; progress, cancellation and insertion anchors mapped through edits',
+      'Native form field, disabled/read-only modes, keyboard shortcuts, character limits, custom preview/diagram renderers and focus management',
+    ],
+    notes: [
+      'Mermaid 12.3.0 loads only when a Mermaid block enters the preview. Ordinary Markdown and Write-only mode do not load the engine. Diagram source is limited to 20,000 characters and 200 edges, rendered serially with stale queued jobs skipped. Dagre is the default layout.',
+      'Mermaid uses strict configuration and displays its SVG as an image rather than executable document markup. Diagram links/callbacks are not interactive. Source details remain available; malformed diagrams show an inline error without breaking the editor.',
+      'Provide onImageUpload(file, { signal, onProgress }) returning a URL or { src, alt }. Storage, authentication and persistence belong to your application. Uploads are one image at a time and abandoned if their insertion position is replaced. The playground labels temporary browser URLs and custom endpoint requests explicitly.',
+      'The source field uses a native textarea and keeps up to 50 undo snapshots with grouped typing. External value replacement resets history. Preview updates are debounced; raw HTML is displayed as text. The editor does not synchronize independent scroll positions or provide a WYSIWYG surface.',
+    ],
+  },
   quotes: {
     implemented: [
       'Composable block quotations with figure/blockquote/figcaption markup and separate author, role, avatar and work-title parts',

@@ -225,8 +225,8 @@ export function DocumentPage({ page }: { page: string }) {
               React, Radix UI, TanStack Table and Virtual, React Hook Form, Lucide, React Day
               Picker, date-fns, Embla, Sonner, Vaul, React Resizable Panels, cmdk, qrcode.react,
               Tiptap, ProseMirror, dnd-kit, FullCalendar, react-easy-crop, libphonenumber-js, Shiki,
-              jsdiff, PDF.js, Marked, Tailwind, Bun, and Vite. The documentation uses Geist and
-              Geist Mono under the SIL Open Font License.
+              jsdiff, PDF.js, Marked, Mermaid, Tailwind, Bun, and Vite. The documentation uses Geist
+              and Geist Mono under the SIL Open Font License.
             </p>
             <p>
               PDF Viewer text-layer styling is adapted from Mozilla’s Apache-2.0 PDF.js. Its{' '}

@@ -4,6 +4,98 @@
   "homepage": "http://localhost:5173",
   "items": [
     {
+      "name": "markdown-editor",
+      "type": "registry:ui",
+      "title": "Markdown Editor",
+      "description": "Write the source. See the story and its diagrams.",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "clsx@2.1.1",
+        "lucide-react@1.65.0",
+        "marked@18.1.3",
+        "mermaid@12.3.0",
+        "radix-ui@1.8.1",
+        "shiki@4.6.0",
+        "tailwind-merge@3.7.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/markdown-editor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/config-provider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/contrast.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/components/ui/streaming-markdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/code-highlighter.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/util.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/responsive.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/components/ui/product-utils.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/text-stream.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/markdown-editor-utils.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/markdown-editor-diagram.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/markdown-editor-mermaid.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "LICENSES/shadcn-ui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/shadcn-ui.txt"
+        },
+        {
+          "path": "LICENSES/ergonui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/ergonui.txt"
+        }
+      ]
+    },
+    {
       "name": "quotes",
       "type": "registry:ui",
       "title": "Quotes",
