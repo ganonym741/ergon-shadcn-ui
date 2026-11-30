@@ -1117,6 +1117,21 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'switch'
+            ? [
+                {
+                  name: 'Plain switch',
+                  values: { ...defaults, checkedLabel: '', uncheckedLabel: '' },
+                },
+                { name: 'Small switch', values: { ...defaults, size: 'sm' } },
+                {
+                  name: 'Unequal labels',
+                  values: { ...defaults, checkedLabel: 'Enabled', uncheckedLabel: 'Turned off' },
+                },
+                { name: 'Off', values: { ...defaults, checked: false } },
+                { name: 'Disabled switch', values: { ...defaults, disabled: true } },
+              ]
+            : []),
           ...(compositionPresets[component.id] ?? []).map((preset) => ({
             name: preset.name,
             values: { ...defaults, ...preset.values },

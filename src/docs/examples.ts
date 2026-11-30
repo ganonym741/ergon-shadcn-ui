@@ -535,7 +535,23 @@ export default function ProjectForm() {
   rate: `import { Rate } from "@/components/ui/rate"\n\n<Rate value={rating} onValueChange={setRating} count={5} />`,
   select: `import { Combobox } from "@/components/ui/combobox"\n\n<Combobox multiple options={[{ value: "react", label: "React" }, { value: "vite", label: "Vite" }]} value={selected} onValueChange={setSelected} />\n// Optional: loadOptions={async (query, signal) => fetchOptions(query, signal)}`,
   slider: `import { Slider } from "@/components/ui/slider"\n\n<Slider value={range} onValueChange={setRange} min={0} max={100} step={5} aria-label="Price range" />`,
-  switch: `import { Switch } from "@/components/ui/switch"\n\n<label><Switch checked={enabled} onCheckedChange={setEnabled} />Email updates</label>`,
+  switch: `import { useState } from "react"
+import { Switch } from "@/components/ui/switch"
+
+export function EmailPreferences() {
+  const [enabled, setEnabled] = useState(true)
+  return <div className="space-y-4">
+    <label className="flex items-center gap-3">
+      <Switch checked={enabled} onCheckedChange={setEnabled} name="emailUpdates" />
+      <span>Email updates</span>
+    </label>
+    <Switch aria-label="Email updates with state text" checked={enabled} onCheckedChange={setEnabled} checkedLabel="On" uncheckedLabel="Off" />
+  </div>
+}
+// size="sm" uses a compact track; defaultChecked provides uncontrolled state.
+// Inline state labels are visual. Keep an external label or aria-label for the setting's name.
+// Both label widths are reserved, so different-length text does not shift the surrounding layout.
+// Thumb position follows RTL automatically; transitions respect reduced-motion preferences.`,
   'time-picker': `import { TimePicker } from "@/components/ui/time-picker"\n\n<TimePicker value={time} onValueChange={setTime} seconds min="09:00" max="18:00" />`,
   transfer: `import { Transfer } from "@/components/ui/transfer"\n\n<Transfer items={teams.map(team => ({ key: team.id, label: team.name }))} value={selected} onValueChange={setSelected} titles={["Available", "Selected"]} />`,
   'tree-select': `import { TreeSelect } from "@/components/ui/tree-select"\n\n<TreeSelect nodes={nodes} multiple value={checkedKeys} onValueChange={setCheckedKeys} />`,

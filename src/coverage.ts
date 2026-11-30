@@ -731,8 +731,11 @@ export const coverage: Record<string, Coverage> = {
       'Keyboard and native form support',
       'Disabled state',
       'Inline checked/unchecked label preset',
+      'Consistent default/small track and thumb geometry, stable labelled widths, RTL thumb travel and reduced-motion transitions',
     ],
-    notes: [],
+    notes: [
+      'Supply an external label or aria-label for a stable accessible name. Inline state labels are visual and do not replace the control label. Both label widths are reserved so toggling does not move adjacent content.',
+    ],
   },
   'time-picker': {
     implemented: [
