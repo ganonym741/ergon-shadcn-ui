@@ -93,6 +93,25 @@ export function Thumbnail({ id }: { id: string }) {
     )
   let content: React.ReactNode
   switch (id) {
+    case 'quotes':
+      content = (
+        <div className="w-52 space-y-3 rounded-xl border bg-card p-4 text-card-foreground shadow-sm">
+          <span aria-hidden className="block h-7 font-serif text-5xl leading-none text-primary">
+            “
+          </span>
+          <p className="font-serif text-sm leading-5">Good interfaces make room for people.</p>
+          <div className="flex items-center gap-2 pt-1">
+            <span className="grid size-6 place-items-center rounded-full border bg-muted text-[7px]">
+              EU
+            </span>
+            <div>
+              <p className="text-[8px] font-semibold">ErgonUI studio</p>
+              <p className="text-[7px] text-muted-foreground">Interface notes</p>
+            </div>
+          </div>
+        </div>
+      )
+      break
     case 'button-group':
       content = (
         <div className="flex items-stretch overflow-hidden rounded-lg border bg-background text-[10px] shadow-sm">

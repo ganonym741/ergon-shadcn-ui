@@ -69,6 +69,33 @@ const title = text('title', 'Title', 'A thoughtful workspace'),
   loading = bool('loading', 'Loading'),
   searchable = bool('searchable', 'Searchable', true)
 const controls: Record<string, Control[]> = {
+  quotes: [
+    select('format', 'Quote format', 'block', ['block', 'inline', 'pull']),
+    {
+      ...text(
+        'content',
+        'Quotation',
+        'Good interfaces make room for people, not the other way around.',
+      ),
+      type: 'textarea',
+    },
+    select('variant', 'Block surface', 'card', ['bordered', 'soft', 'card', 'plain']),
+    select('size', 'Text size', 'default', ['sm', 'default', 'lg']),
+    select('align', 'Alignment', 'start', ['start', 'center']),
+    select('mark', 'Quote mark', 'icon', ['icon', 'curly', 'none']),
+    bool('serif', 'Serif typography'),
+    bool('italic', 'Italic typography'),
+    bool('attribution', 'Show block attribution', true),
+    text('author', 'Author', 'ErgonUI studio'),
+    text('role', 'Author description', 'Design team'),
+    text('source', 'Source title', 'Interface notes'),
+    text('href', 'Source URL'),
+    bool('newTab', 'Open source in a new tab'),
+    bool('avatar', 'Show author avatar', true),
+    text('initials', 'Avatar initials', 'EU'),
+    text('avatarUrl', 'Avatar image URL'),
+    select('language', 'Inline quote language', 'en', ['en', 'fr', 'de', 'ja', 'id']),
+  ],
   'card-stack': [
     json('data', 'Cards', cardStackData),
     num('height', 'Card height', 280, 160, 600),
@@ -1117,6 +1144,52 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
         controls: fields,
         presets: [
           { name: 'Default', values: defaults },
+          ...(component.id === 'quotes'
+            ? [
+                {
+                  name: 'Editorial block',
+                  values: { ...defaults, variant: 'bordered', serif: true, avatar: false },
+                },
+                { name: 'Soft testimonial', values: { ...defaults, variant: 'soft' } },
+                {
+                  name: 'Centered quote',
+                  values: {
+                    ...defaults,
+                    variant: 'plain',
+                    align: 'center',
+                    size: 'lg',
+                    serif: true,
+                    mark: 'curly',
+                  },
+                },
+                { name: 'Inline quote', values: { ...defaults, format: 'inline' } },
+                {
+                  name: 'Pull quote',
+                  values: { ...defaults, format: 'pull', serif: true, size: 'lg', mark: 'none' },
+                },
+                {
+                  name: 'Text only',
+                  values: { ...defaults, attribution: false, mark: 'none', variant: 'bordered' },
+                },
+                {
+                  name: 'Multiple paragraphs',
+                  values: {
+                    ...defaults,
+                    content:
+                      'Good interfaces make room for people, not the other way around.\n\nThe details should make the next step feel natural, even when the work is complex.',
+                  },
+                },
+                {
+                  name: 'Long attribution',
+                  values: {
+                    ...defaults,
+                    author: 'The ErgonUI design and engineering team',
+                    role: 'A collaborative practice for more comfortable digital experiences',
+                    source: 'Notes on designing thoughtful, adaptable interfaces',
+                  },
+                },
+              ]
+            : []),
           ...(component.id === 'switch'
             ? [
                 {

@@ -4,6 +4,19 @@ export interface Coverage {
   notes: string[]
 }
 export const coverage: Record<string, Coverage> = {
+  quotes: {
+    implemented: [
+      'Composable block quotations with figure/blockquote/figcaption markup and separate author, role, avatar and work-title parts',
+      'Bordered, soft, card and plain surfaces; text sizes, start/center alignment, decorative marks and custom React content',
+      'Native inline quotations with language-aware punctuation and semantic pull-quote asides',
+      'Optional source links/cite URLs, safe URL handling, secure new-tab links, theme tokens, RTL and responsive text wrapping',
+    ],
+    notes: [
+      'Keep QuoteAttribution beside QuoteContent inside Quote; author names belong in QuoteAuthor, while QuoteSource renders the title of a creative work in cite.',
+      'PullQuote highlights an article passage. Put Quote inside it when the passage also quotes an outside source. InlineQuote uses native q punctuation inherited from lang.',
+      'Applications supply quotations, licensed author images and accurate attribution. Playground text and attribution are original ErgonUI examples. No carousel, network request or additional engine is bundled.',
+    ],
+  },
   'button-group': {
     implemented: [
       'Composable horizontal/vertical attached or separated action groups',

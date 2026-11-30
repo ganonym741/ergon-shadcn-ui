@@ -20,6 +20,13 @@ export interface ComponentInfo {
 }
 export const components: ComponentInfo[] = [
   {
+    id: 'quotes',
+    name: 'Quotes',
+    category: 'Data display',
+    description: 'Give meaningful words the space they deserve.',
+    keywords: 'quote blockquote pull quote inline quotation testimonial author source citation',
+  },
+  {
     id: 'button-group',
     name: 'Button Group',
     category: 'General',

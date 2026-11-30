@@ -2,6 +2,39 @@ import { installationSnippets } from './installation'
 import { productExamples } from './product-examples'
 
 export const examples: Record<string, string> = {
+  quotes: `import { Quote, QuoteMark, QuoteContent, QuoteAttribution, QuoteAvatar, QuoteDetails, QuoteAuthor, QuoteRole, QuoteSource, InlineQuote, PullQuote } from "@/components/ui/quotes"
+
+export function DesignQuote({ sourceUrl }: { sourceUrl?: string }) {
+  return <Quote variant="card" size="default">
+    <QuoteMark />
+    <QuoteContent cite={sourceUrl}>
+      <p>Good interfaces make room for people, not the other way around.</p>
+    </QuoteContent>
+    <QuoteAttribution>
+      <QuoteAvatar aria-label="ErgonUI studio">EU</QuoteAvatar>
+      <QuoteDetails>
+        <QuoteAuthor>ErgonUI studio</QuoteAuthor>
+        <QuoteRole>Design team</QuoteRole>
+        <QuoteSource href={sourceUrl}>Interface notes</QuoteSource>
+      </QuoteDetails>
+    </QuoteAttribution>
+  </Quote>
+}
+
+export function ArticlePassage() {
+  return <article className="space-y-4">
+    <p>Our design notes begin with <InlineQuote>make room for people</InlineQuote>.</p>
+    <PullQuote align="center" className="font-serif">
+      <p>The details should make the next step feel natural.</p>
+    </PullQuote>
+    <p>The article continues here.</p>
+  </article>
+}
+// Quote surfaces: bordered, soft, card, plain. Sizes: sm, default, lg. Alignment: start, center.
+// QuoteContent accepts paragraphs and custom React content. QuoteMark is optional and decorative.
+// Keep attribution outside QuoteContent. Author names use QuoteAuthor; work titles use QuoteSource.
+// QuoteSource supports target="_blank" with secure rel tokens and an accessible new-tab hint.
+// Supply your own quotation, accurate attribution and licensed avatar. The text above is an original demo.`,
   'button-group': `import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from "@/components/ui/button-group"
 import { useState } from "react"

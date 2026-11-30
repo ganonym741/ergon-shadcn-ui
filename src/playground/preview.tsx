@@ -28,6 +28,7 @@ const RichTextPreview = React.lazy(() => import('./rich-text-preview'))
 const ChartPreview = React.lazy(() => import('./chart-preview'))
 const HeaderPreview = React.lazy(() => import('./header-preview'))
 const CardStackPreview = React.lazy(() => import('./card-stack-preview'))
+const QuotesPreview = React.lazy(() => import('./quotes-preview'))
 const CompositionPreview = React.lazy(() => import('./composition-preview'))
 const FloatingChatbotPreview = React.lazy(() => import('./floating-chatbot-preview'))
 export interface PlaygroundEvent {
@@ -158,6 +159,8 @@ export function PlaygroundPreview({ id, config: v, onEvent }: PreviewProps) {
       </React.Suspense>
     )
   switch (id) {
+    case 'quotes':
+      return <QuotesPreview id={id} config={v} onEvent={onEvent} />
     case 'button-group':
     case 'message-layout':
     case 'context-menu':
