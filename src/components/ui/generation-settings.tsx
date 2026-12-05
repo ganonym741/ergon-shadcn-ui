@@ -72,7 +72,7 @@ export function GenerationSettings({
     max: number,
     step: number,
   ) => (
-    <label className="block space-y-1.5 text-xs" htmlFor={`${id}-${key}`} key={key}>
+    <label className="block min-w-0 space-y-1.5 text-xs" htmlFor={`${id}-${key}`} key={key}>
       <span className="font-medium">{label}</span>
       <GenerationNumericInput
         id={`${id}-${key}`}
@@ -91,7 +91,10 @@ export function GenerationSettings({
     <section
       data-slot="generation-settings"
       aria-label={`Generation settings for ${model.name}`}
-      className={cn('w-full min-w-0 space-y-4 rounded-xl border bg-background p-4', className)}
+      className={cn(
+        '@container w-full min-w-0 space-y-4 rounded-xl border bg-background p-4',
+        className,
+      )}
     >
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
@@ -128,7 +131,7 @@ export function GenerationSettings({
           ))}
         </select>
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @sm:grid-cols-2">
         {limits.temperature &&
           numeric(
             'Temperature',

@@ -47,9 +47,10 @@ export function Typography({
     <Tag
       className={cn(
         'leading-relaxed',
-        Tag === 'h1' && 'text-4xl font-semibold tracking-tight',
-        Tag === 'h2' && 'text-3xl font-semibold tracking-tight',
-        Tag === 'h3' && 'text-xl font-semibold',
+        Tag === 'h1' && 'text-4xl font-semibold tracking-tight text-foreground',
+        Tag === 'h2' && 'text-3xl font-semibold tracking-tight text-foreground',
+        Tag === 'h3' && 'text-xl font-semibold text-foreground',
+        Tag === 'h4' && 'font-semibold text-foreground',
         Tag === 'blockquote' && 'border-l-2 pl-5 italic',
         Tag === 'code' && 'rounded bg-muted px-1.5 py-0.5 font-mono text-sm',
         muted && 'text-muted-foreground',

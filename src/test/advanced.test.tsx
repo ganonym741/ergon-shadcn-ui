@@ -96,8 +96,11 @@ describe('composite input edge cases', () => {
     const user = userEvent.setup(),
       change = vi.fn()
     render(<YearPicker onValueChange={change} />)
-    await user.type(screen.getByRole('spinbutton'), '2027')
-    expect(screen.getByRole('spinbutton')).toHaveValue(2027)
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+    const trigger = screen.getByRole('button', { name: 'Select year' })
+    await user.click(trigger)
+    await user.type(screen.getByRole('textbox', { name: 'Type date' }), '2027{Enter}')
+    expect(trigger).toHaveAccessibleName('2027')
     expect(change).toHaveBeenLastCalledWith(2027)
   })
   it('supports half-star keyboard steps and end/home', async () => {

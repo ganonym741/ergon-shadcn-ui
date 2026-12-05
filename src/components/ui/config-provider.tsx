@@ -46,7 +46,7 @@ export function ConfigProvider({
             dir={direction}
             lang={locale}
             data-density={density}
-            className={cn('ergon-root', className)}
+            className={cn('ergon-root text-start', className)}
             style={
               {
                 '--ergon-control-height': density === 'compact' ? '30px' : '2.25rem',
