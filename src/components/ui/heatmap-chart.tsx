@@ -51,7 +51,14 @@ export function HeatmapChart({
       {...props}
       option={mergeChartOptions(
         {
-          grid: { top: 16, right: 16, bottom: 72, left: 12, containLabel: true },
+          grid: {
+            top: 16,
+            right: 16,
+            bottom: 72,
+            left: 12,
+            outerBoundsMode: 'same',
+            outerBoundsContain: 'axisLabel',
+          },
           tooltip: { show: showTooltip },
           xAxis: {
             type: 'category',

@@ -321,8 +321,8 @@ export function ChartCanvas({ className, style, ...props }: React.ComponentProps
       )
     if (context.features?.brush)
       pending.push(
-        import('@/components/ui/chart-brush').then(({ BrushComponent }) => {
-          echarts.use(BrushComponent)
+        import('@/components/ui/chart-brush').then(({ BrushComponent, ToolboxComponent }) => {
+          echarts.use([BrushComponent, ToolboxComponent])
         }),
       )
     if (pending.length) {

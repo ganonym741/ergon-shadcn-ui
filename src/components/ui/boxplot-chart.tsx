@@ -97,7 +97,14 @@ export function BoxplotChart({
       invalid
         ? {}
         : {
-            grid: { top: 20, left: 12, right: 24, bottom: zoom ? 72 : 28, containLabel: true },
+            grid: {
+              top: 20,
+              left: 12,
+              right: 24,
+              bottom: zoom ? 72 : 28,
+              outerBoundsMode: 'same',
+              outerBoundsContain: 'axisLabel',
+            },
             tooltip: { show: showTooltip, trigger: 'item' },
             xAxis: horizontal
               ? { type: 'value' }
