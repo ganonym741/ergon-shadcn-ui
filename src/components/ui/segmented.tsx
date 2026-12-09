@@ -72,7 +72,7 @@ export function Segmented({
             }
           }}
           className={cn(
-            'rounded-md px-3 py-1.5 text-sm text-muted-foreground transition disabled:opacity-40',
+            'rounded-md px-3 py-[calc(var(--ergon-control-py,0.5rem)-2px)] text-sm text-muted-foreground transition disabled:opacity-40',
             current === option.value && 'bg-background font-medium text-foreground shadow-sm',
           )}
         >
