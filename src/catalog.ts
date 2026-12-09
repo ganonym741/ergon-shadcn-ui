@@ -273,6 +273,35 @@ export const components: ComponentInfo[] = [
     keywords: 'crop image zoom rotate aspect circle upload blob',
   },
   {
+    id: 'hotspot',
+    name: 'Hotspot',
+    category: 'Data display',
+    description: 'Make the details in an image easy to discover.',
+    keywords: 'image pins markers hotspot product card annotations interactive shoppable',
+  },
+  {
+    id: 'marquee',
+    name: 'Marquee',
+    category: 'Data display',
+    description: 'Keep a collection of content moving smoothly in view.',
+    keywords:
+      'marquee ticker scrolling loop continuous logos text animation pause hover reverse fade',
+  },
+  {
+    id: 'device',
+    name: 'Device',
+    category: 'Data display',
+    description: 'Frame live UI, images, or web previews in realistic hardware.',
+    keywords: 'device mockup phone tablet desktop portrait landscape browser frame preview iframe',
+  },
+  {
+    id: 'deck',
+    name: 'Deck',
+    category: 'Data display',
+    description: 'Swipe, fan, flip, and undo through an interactive stack of cards.',
+    keywords: 'deck swipe cards tinder stack fan flashcard drag undo gesture',
+  },
+  {
     id: 'header',
     name: 'Header',
     category: 'Navigation',

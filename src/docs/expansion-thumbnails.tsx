@@ -133,6 +133,78 @@ export function ExpansionThumbnail({ id }: { id: string }) {
         </div>
       </div>
     )
+  if (id === 'hotspot')
+    return (
+      <div className="relative w-full overflow-hidden rounded-lg border">
+        <img src="/demos/landscape.svg" alt="" className="h-28 w-full object-cover" />
+        {[
+          ['left-[22%]', 'top-[77%]'],
+          ['left-[51%]', 'top-[58%]'],
+          ['left-[75%]', 'top-[26%]'],
+        ].map(([x, y], index) => (
+          <span
+            key={index}
+            className={`absolute ${x} ${y} grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-primary text-[9px] text-primary-foreground shadow`}
+          >
+            +
+          </span>
+        ))}
+      </div>
+    )
+  if (id === 'marquee')
+    return (
+      <div className="relative w-full overflow-hidden rounded-lg border py-3">
+        <div className="flex w-max animate-pulse items-center gap-2">
+          {['Northstar', 'Frame', 'Fieldnotes', 'Monument', 'Goodside'].map((name) => (
+            <span key={name} className="rounded-full bg-background px-3 py-2 text-[8px]">
+              {name}
+            </span>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-background to-transparent" />
+      </div>
+    )
+  if (id === 'device')
+    return (
+      <div className="flex w-full items-end justify-center gap-2">
+        <div className="w-28 overflow-hidden rounded-lg border-2 border-zinc-800 bg-background shadow-xs">
+          <div className="flex items-center gap-1 border-b bg-muted/60 px-2 py-1">
+            <span className="size-1 rounded-full bg-red-400" />
+            <span className="size-1 rounded-full bg-amber-400" />
+            <span className="size-1 rounded-full bg-emerald-400" />
+          </div>
+          <div className="space-y-1.5 p-2">
+            <div className="h-2 w-12 rounded bg-primary/20" />
+            <div className="h-6 rounded bg-muted" />
+          </div>
+        </div>
+        <div className="relative h-16 w-9 rounded-xl border-2 border-zinc-800 bg-background p-1 shadow-xs">
+          <div className="mx-auto mb-1 h-1 w-4 rounded-full bg-zinc-800" />
+          <div className="h-3 rounded bg-primary/15" />
+          <div className="mt-1 h-5 rounded bg-muted" />
+        </div>
+      </div>
+    )
+  if (id === 'deck')
+    return (
+      <div className="relative mx-auto flex h-24 w-32 items-center justify-center">
+        <div className="absolute inset-x-3 top-2 bottom-1 -rotate-6 rounded-xl border bg-muted/60" />
+        <div className="absolute inset-x-3 top-2 bottom-1 rotate-6 rounded-xl border bg-muted/80" />
+        <div className="relative z-10 flex h-20 w-24 flex-col justify-between rounded-xl border bg-background p-2 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="h-1.5 w-8 rounded bg-primary/30" />
+            <span className="rounded bg-emerald-500/15 px-1 text-[6px] font-semibold text-emerald-700">
+              KEEP
+            </span>
+          </div>
+          <div className="space-y-1">
+            <div className="h-1.5 w-4/5 rounded bg-foreground/20" />
+            <div className="h-1.5 w-1/2 rounded bg-foreground/10" />
+          </div>
+        </div>
+      </div>
+    )
   if (id === 'image-cropper' || id === 'image-comparison')
     return (
       <div className="relative w-full overflow-hidden rounded-lg border">

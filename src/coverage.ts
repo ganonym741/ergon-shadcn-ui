@@ -197,6 +197,49 @@ export const coverage: Record<string, Coverage> = {
       'Remote images must permit cross-origin canvas access. Upload callbacks return a browser-displayable URL. The playground upload callback is simulated; output is limited to 16 million pixels.',
     ],
   },
+  hotspot: {
+    implemented: [
+      'Percentage-positioned image pins with click and keyboard activation',
+      'Controlled/uncontrolled active detail, optional image/price/description/link content',
+      'Escape and outside-click dismissal, accessible labels and close controls',
+    ],
+    notes: [
+      'Coordinates are percentages from the image top-left. Supply the image and pin metadata; links and commerce behavior are application-owned.',
+    ],
+  },
+  marquee: {
+    implemented: [
+      'Continuous horizontal loop with automatic repetition to fill the viewport',
+      'Left/right direction, configurable duration and spacing, optional edge fade',
+      'Optional hover/focus pausing and reduced-motion support, plus inert hidden copies',
+    ],
+    notes: [
+      'Pass content as children. Repeated copies are decorative to assistive technology; interactive content remains available in the original sequence.',
+    ],
+  },
+  device: {
+    implemented: [
+      'Phone, tablet, and desktop hardware frames with portrait and landscape orientations',
+      'Black, titanium, and silver finishes; island, notch, punch-hole, and clean cutouts',
+      'Custom pixel width and height viewport sizing with automatic scale-to-fit container support',
+      'Optional browser/minimal window chrome with reload control, status bar, and desktop stand',
+      'Renders live container-responsive React children, images, or safe-URL/srcDoc iframe previews',
+    ],
+    notes: [
+      'Provide children for interactive React UI, or pass src/srcDoc to load an image or webpage preview. Set width and/or height in pixels (with fit enabled by default) to simulate exact screen viewports; unsafe URL schemes are blocked.',
+    ],
+  },
+  deck: {
+    implemented: [
+      'Pointer and touch drag-to-swipe physics with tilt, directional stamps, and spring-back',
+      'Stack and fanned-card layouts, configurable visible depth, and loop or completion reset',
+      'Undo history restoration, flashcard back-face reveal, keyboard arrows/Space/Ctrl+Z, and action bar',
+      'Supports data-driven items with custom renderItem or composable DeckCard children',
+    ],
+    notes: [
+      'Interactive controls inside cards opt out of dragging automatically. Use variant="fan" to reveal cards behind the top layer, or enable flippable for flashcard decks.',
+    ],
+  },
   'command-palette': {
     implemented: [
       'Grouped searchable commands, nested navigation, shortcuts and disabled actions',

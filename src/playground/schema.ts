@@ -1346,6 +1346,99 @@ export const playgrounds: Record<string, PlaygroundSpec> = Object.fromEntries(
           ...(component.id === 'progress'
             ? [{ name: 'Active', values: { ...defaults, type: 'line', status: 'active' } }]
             : []),
+          ...(component.id === 'device'
+            ? [
+                {
+                  name: 'Phone landscape',
+                  values: { ...defaults, device: 'phone', orientation: 'landscape' },
+                },
+                {
+                  name: 'Tablet portrait',
+                  values: {
+                    ...defaults,
+                    device: 'tablet',
+                    orientation: 'portrait',
+                    finish: 'silver',
+                  },
+                },
+                {
+                  name: 'Tablet landscape',
+                  values: {
+                    ...defaults,
+                    device: 'tablet',
+                    orientation: 'landscape',
+                    finish: 'titanium',
+                  },
+                },
+                {
+                  name: 'Desktop browser',
+                  values: {
+                    ...defaults,
+                    device: 'desktop',
+                    orientation: 'landscape',
+                    chrome: 'browser',
+                    finish: 'silver',
+                  },
+                },
+                {
+                  name: 'Desktop portrait',
+                  values: {
+                    ...defaults,
+                    device: 'desktop',
+                    orientation: 'portrait',
+                    chrome: 'browser',
+                  },
+                },
+                {
+                  name: 'Iframe preview',
+                  values: {
+                    ...defaults,
+                    device: 'desktop',
+                    orientation: 'landscape',
+                    chrome: 'browser',
+                    preview: 'iframe',
+                  },
+                },
+                {
+                  name: '390×844 phone',
+                  values: {
+                    ...defaults,
+                    device: 'phone',
+                    orientation: 'portrait',
+                    width: 390,
+                    height: 844,
+                  },
+                },
+                {
+                  name: '1440×900 desktop',
+                  values: {
+                    ...defaults,
+                    device: 'desktop',
+                    orientation: 'landscape',
+                    chrome: 'browser',
+                    width: 1440,
+                    height: 900,
+                  },
+                },
+              ]
+            : []),
+          ...(component.id === 'deck'
+            ? [
+                { name: 'Stacked', values: { ...defaults, variant: 'stack' } },
+                {
+                  name: 'Flashcards',
+                  values: {
+                    ...defaults,
+                    variant: 'stack',
+                    flippable: true,
+                    leftLabel: 'Again',
+                    rightLabel: 'Got it',
+                  },
+                },
+                { name: 'Looping', values: { ...defaults, loop: true } },
+                { name: 'Gesture only', values: { ...defaults, showControls: false } },
+              ]
+            : []),
           ...(component.id === 'rich-text-editor'
             ? [
                 { name: 'Blank document', values: { ...defaults, initialHTML: '<p></p>' } },
