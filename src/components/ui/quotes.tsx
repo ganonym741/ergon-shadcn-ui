@@ -39,8 +39,8 @@ export function Quote({
           align === 'center' && 'text-center',
           variant === 'bordered' && 'border-s-[3px] border-primary py-1 ps-5',
           variant === 'soft' &&
-            'rounded-2xl border border-primary/15 bg-primary/5 p-6 text-foreground',
-          variant === 'card' && 'rounded-2xl border bg-card p-6 text-card-foreground shadow-sm',
+            'rounded-xl border border-primary/15 bg-primary/5 p-6 text-foreground',
+          variant === 'card' && 'rounded-xl border bg-card p-6 text-card-foreground shadow-sm',
           variant === 'plain' && 'py-2',
           className,
         )}

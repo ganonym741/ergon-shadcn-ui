@@ -209,7 +209,7 @@ export function Header({
           className={cn(
             'relative z-40 w-full border-b bg-background text-foreground',
             variant === 'glass' && 'bg-background/85 backdrop-blur-xl',
-            variant === 'floating' && 'mx-auto w-[calc(100%-2rem)] rounded-2xl border shadow-sm',
+            variant === 'floating' && 'mx-auto w-[calc(100%-2rem)] rounded-xl border shadow-sm',
             sticky && 'sticky top-0',
             sticky && variant === 'floating' && 'top-4',
             className,
@@ -540,7 +540,7 @@ export function HeaderNavigation({
           ))}
       </NavigationMenu.List>
       <div className="absolute inset-x-0 top-full z-50 px-4 pt-2">
-        <NavigationMenu.Viewport className="relative mx-auto h-[var(--radix-navigation-menu-viewport-height)] max-h-[min(70dvh,36rem)] w-full max-w-[var(--header-content-width)] overflow-x-hidden overflow-y-auto rounded-2xl border bg-popover text-popover-foreground shadow-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none" />
+        <NavigationMenu.Viewport className="relative mx-auto h-[var(--radix-navigation-menu-viewport-height)] max-h-[min(70dvh,36rem)] w-full max-w-[var(--header-content-width)] overflow-x-hidden overflow-y-auto rounded-xl border bg-popover text-popover-foreground shadow-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none" />
       </div>
     </NavigationMenu.Root>
   )

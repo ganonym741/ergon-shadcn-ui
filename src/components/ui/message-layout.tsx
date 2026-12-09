@@ -88,7 +88,7 @@ export function MessageBubble({ className, ...props }: React.ComponentProps<'div
       {...props}
       data-slot="message-bubble"
       className={cn(
-        'row-start-2 min-w-0 max-w-[min(100%,36rem)] rounded-2xl border px-4 py-3 text-sm leading-relaxed [overflow-wrap:anywhere] [&_img]:max-w-full',
+        'row-start-2 min-w-0 max-w-[min(100%,36rem)] rounded-xl border px-4 py-3 text-sm leading-relaxed [overflow-wrap:anywhere] [&_img]:max-w-full',
         column(align),
         align === 'start' ? 'rounded-es-md' : 'rounded-ee-md',
         variant === 'solid'

@@ -259,7 +259,7 @@ export function PromptComposer({
         data-slot="prompt-composer"
         aria-label="Prompt composer"
         className={cn(
-          'w-full min-w-0 overflow-hidden rounded-2xl border bg-background shadow-sm focus-within:ring-2 focus-within:ring-ring/30',
+          'w-full min-w-0 overflow-hidden rounded-xl border bg-background shadow-sm focus-within:ring-2 focus-within:ring-ring/30',
           className,
         )}
         onDragOver={(event) => {

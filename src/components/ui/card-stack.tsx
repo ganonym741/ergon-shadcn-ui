@@ -338,7 +338,7 @@ export function CardStackItem({
       data-front={front}
       data-moving={c.moving === value}
       className={cn(
-        'absolute inset-x-0 top-0 min-w-0 overflow-hidden rounded-2xl border bg-card p-6 text-card-foreground shadow-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4',
+        'absolute inset-x-0 top-0 min-w-0 overflow-hidden rounded-xl border bg-card p-6 text-card-foreground shadow-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4',
         front && c.canAdvance && 'cursor-pointer',
         className,
       )}
