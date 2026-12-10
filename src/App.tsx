@@ -35,7 +35,7 @@ import {
 import { useTheme } from '@/components/ui/theme-provider'
 import { components, categories, slug, getComponent, type Category } from './catalog'
 import { Thumbnail } from './docs/thumbnails'
-import { BrandMark, CodeBlock, Footer, GitHubMark } from './docs/ui'
+import { BrandMark, CodeBlock, Footer, GitHubMark, NpmMark } from './docs/ui'
 import {
   Playground,
   DocumentPage,
@@ -645,7 +645,17 @@ export default function App() {
             <span>Search anything…</span>
             <kbd>⌘ K</kbd>
           </button>
-          <span className="version-chip">v0.3.0</span>
+          <span className="version-chip">v0.3.3</span>
+          <a
+            className="header-icon inline-flex shrink-0 items-center justify-center rounded-md"
+            href="https://www.npmjs.com/package/@ergonui/cli"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="ErgonUI CLI on npm (opens in a new tab)"
+            title="View @ergonui/cli on npm"
+          >
+            <NpmMark />
+          </a>
           <a
             className="header-icon inline-flex shrink-0 items-center justify-center rounded-md"
             href="https://github.com/ganonym741/ergon-shadcn-ui"
