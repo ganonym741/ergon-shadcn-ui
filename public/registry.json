@@ -1839,6 +1839,10 @@
           "type": "registry:lib"
         },
         {
+          "path": "src/components/ui/theme-provider.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "LICENSES/shadcn-ui.txt",
           "type": "registry:file",
           "target": "~/LICENSES/shadcn-ui.txt"
@@ -1970,7 +1974,6 @@
         "clsx@2.1.1",
         "lucide-react@1.65.0",
         "radix-ui@1.8.1",
-        "react-easy-crop@6.2.4",
         "tailwind-merge@3.7.0"
       ],
       "files": [
@@ -1992,6 +1995,129 @@
         },
         {
           "path": "src/lib/responsive.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "LICENSES/shadcn-ui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/shadcn-ui.txt"
+        },
+        {
+          "path": "LICENSES/ergonui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/ergonui.txt"
+        }
+      ]
+    },
+    {
+      "name": "hotspot",
+      "type": "registry:ui",
+      "title": "Hotspot",
+      "description": "Make the details in an image easy to discover.",
+      "dependencies": [
+        "clsx@2.1.1",
+        "lucide-react@1.65.0",
+        "tailwind-merge@3.7.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hotspot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "LICENSES/shadcn-ui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/shadcn-ui.txt"
+        },
+        {
+          "path": "LICENSES/ergonui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/ergonui.txt"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Keep a collection of content moving smoothly in view.",
+      "dependencies": [
+        "clsx@2.1.1",
+        "tailwind-merge@3.7.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marquee.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "LICENSES/shadcn-ui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/shadcn-ui.txt"
+        },
+        {
+          "path": "LICENSES/ergonui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/ergonui.txt"
+        }
+      ]
+    },
+    {
+      "name": "device",
+      "type": "registry:ui",
+      "title": "Device",
+      "description": "Frame live UI, images, or web previews in realistic hardware.",
+      "dependencies": [
+        "clsx@2.1.1",
+        "lucide-react@1.65.0",
+        "tailwind-merge@3.7.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/device.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "LICENSES/shadcn-ui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/shadcn-ui.txt"
+        },
+        {
+          "path": "LICENSES/ergonui.txt",
+          "type": "registry:file",
+          "target": "~/LICENSES/ergonui.txt"
+        }
+      ]
+    },
+    {
+      "name": "deck",
+      "type": "registry:ui",
+      "title": "Deck",
+      "description": "Swipe, fan, flip, and undo through an interactive stack of cards.",
+      "dependencies": [
+        "clsx@2.1.1",
+        "lucide-react@1.65.0",
+        "tailwind-merge@3.7.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/deck.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/utils.ts",
           "type": "registry:lib"
         },
         {
@@ -3556,10 +3682,6 @@
           "type": "registry:lib"
         },
         {
-          "path": "src/components/ui/popover.tsx",
-          "type": "registry:ui"
-        },
-        {
           "path": "src/components/ui/input.tsx",
           "type": "registry:ui"
         },
@@ -3570,6 +3692,10 @@
         {
           "path": "src/lib/responsive.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
         },
         {
           "path": "LICENSES/shadcn-ui.txt",
@@ -5786,10 +5912,6 @@
           "type": "registry:ui"
         },
         {
-          "path": "src/components/ui/dialog.tsx",
-          "type": "registry:ui"
-        },
-        {
           "path": "src/components/ui/config-provider.tsx",
           "type": "registry:ui"
         },
@@ -5800,6 +5922,10 @@
         {
           "path": "src/lib/utils.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
         },
         {
           "path": "src/components/ui/button.tsx",
@@ -6337,6 +6463,10 @@
         },
         {
           "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/theme-provider.tsx",
           "type": "registry:ui"
         },
         {
