@@ -666,6 +666,10 @@ export function RichTextEditorToolbar() {
     [error, setError] = React.useState(''),
     [imagePosition, setImagePosition] = React.useState<number | null>(null),
     fieldId = React.useId()
+  const defaultTextColor =
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? '#eeeeea'
+      : '#262725'
   const state = useEditorState({
     editor,
     selector: ({ editor }) =>
@@ -689,7 +693,7 @@ export function RichTextEditorToolbar() {
               editor.getAttributes('paragraph').textAlign ??
               editor.getAttributes('heading').textAlign ??
               'left',
-            color: editor.getAttributes('textStyle').color ?? '#262725',
+            color: editor.getAttributes('textStyle').color ?? defaultTextColor,
             fontFamily: editor.getAttributes('textStyle').fontFamily ?? '',
             undo: editor.can().undo(),
             redo: editor.can().redo(),
@@ -992,7 +996,7 @@ export function RichTextEditorToolbar() {
             aria-label="Text color"
             disabled={unavailable}
             className="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0"
-            value={/^#[\da-f]{6}$/i.test(state?.color ?? '') ? state!.color : '#262725'}
+            value={/^#[\da-f]{6}$/i.test(state?.color ?? '') ? state!.color : defaultTextColor}
             onChange={(event) => editor?.chain().focus().setColor(event.target.value).run()}
           />
         </label>

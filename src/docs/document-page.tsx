@@ -129,6 +129,16 @@ export function DocumentPage({ page }: { page: string }) {
                 </a>
               </li>
             </ul>
+            <Button asChild variant="outline">
+              <a
+                href="https://www.npmjs.com/package/@ergonui/cli"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View @ergonui/cli on npm
+                <ArrowRight />
+              </a>
+            </Button>
           </>
         ) : page === 'theming' ? (
           <>
@@ -292,6 +302,47 @@ export function DocumentPage({ page }: { page: string }) {
           </>
         ) : page === 'changelog' ? (
           <>
+            <h2>0.3.3</h2>
+            <ul>
+              <li>
+                Added Hotspot with percentage-positioned image pins, accessible detail cards,
+                Escape/outside-click dismissal, and optional hover activation.
+              </li>
+              <li>
+                Added Marquee with GPU-composited Web Animations API scrolling, configurable
+                direction, gap, and duration, edge fades, hover pausing, background-tab pausing, and
+                forced motion support.
+              </li>
+              <li>
+                Added Device with phone, tablet, and desktop hardware frames in portrait and
+                landscape, custom virtual pixel viewports with scale-to-fit, and live UI, image, or
+                iframe previews.
+              </li>
+              <li>
+                Added Deck with swipeable and flippable card stacks, fan and stack layouts,
+                directional drag stamps, undo history, loop/reset support, and keyboard controls.
+              </li>
+              <li>
+                Upgraded the Date Picker suite interactions across single, multiple, range, week,
+                month, quarter, year, and date-time pickers, first-click range selection, and
+                month/year drill-down navigation.
+              </li>
+              <li>
+                Rebuilt Image Cropper with direct-manipulation crop-grid resizing and moving,
+                rectangle/circle crop shapes, aspect presets, and rotation controls.
+              </li>
+              <li>
+                Improved ConfigProvider and ThemeProvider compatibility across Tour portals, compact
+                density (Select, Segmented, Tabs), --radius corner scaling, accent contrast (Ribbon,
+                VoiceConversation), and dark-mode colors (Slider, MapChart, GanttChart,
+                RichTextEditor).
+              </li>
+              <li>
+                Updated ECharts 6 chart layout options, host-style resilience across Layout+,
+                Typography, and GenerationSettings, and @ergonui/cli stylesheet merging and starter
+                conflict handling.
+              </li>
+            </ul>
             <h2>0.3.1</h2>
             <ul>
               <li>
@@ -386,7 +437,7 @@ export function DocumentPage({ page }: { page: string }) {
               Open a component's playground to change its properties, test states, inspect
               interactions, and export a configuration. Then bring the source into your application.
             </p>
-            <Button asChild>
+            <Button asChild variant="outline">
               <a href="#/components">
                 Explore components
                 <ArrowRight />

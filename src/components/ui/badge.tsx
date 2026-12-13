@@ -14,7 +14,10 @@ export function Ribbon({
   return (
     <div className="relative pt-2">
       <span
-        className="absolute -right-2 top-5 z-10 rounded-l px-4 py-1 text-xs text-white shadow-sm"
+        className={cn(
+          'absolute -right-2 top-5 z-10 rounded-l px-4 py-1 text-xs shadow-sm',
+          color === 'var(--primary)' ? 'text-primary-foreground' : 'text-white',
+        )}
         style={{ background: color }}
       >
         {text}

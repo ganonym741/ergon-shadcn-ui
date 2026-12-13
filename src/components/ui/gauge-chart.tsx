@@ -55,7 +55,7 @@ export function GaugeChart({
               pointer: { show: showPointer, length: '55%', width: 4 },
               axisTick: { show: false },
               splitLine: { show: false },
-              axisLabel: { distance: 24, fontSize: 11 },
+              axisLabel: { distance: 10, fontSize: 11 },
               title: { offsetCenter: [0, '46%'], fontSize: 13 },
               detail: {
                 valueAnimation: true,

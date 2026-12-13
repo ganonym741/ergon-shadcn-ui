@@ -5,6 +5,7 @@ import { apply, destination, json, read, setJSON, type Change } from './files'
 import {
   configure,
   DEFAULT_REGISTRY,
+  detectStarterCssConflicts,
   registryOrigin,
   stylesheet,
   tooling,
@@ -288,6 +289,17 @@ export async function run(commandName: string, positionals: string[], options: O
   if (commandName === 'add' && !components.length)
     throw new Error('Usage: ergonui add <component...>')
   const result = await add(root, { ...options, components }, commandName === 'init')
+  if (commandName === 'init' && !options.dryRun) {
+    const cssPath = json((await read(resolve(root, 'components.json')))!, 'components.json')
+      .tailwind?.css
+    const cssContent = typeof cssPath === 'string' ? await read(resolve(root, cssPath)) : undefined
+    const conflicts = cssContent ? detectStarterCssConflicts(cssContent) : []
+    if (conflicts.length) {
+      console.warn(
+        `ErgonUI warning (${cssPath}): ${conflicts.join('; ')}. Remove conflicting starter styles or run with --components theme --overwrite.`,
+      )
+    }
+  }
   console.log(
     options.dryRun ? 'Dry run: no files or dependencies changed.' : 'ErgonUI source is ready.',
   )

@@ -67,7 +67,14 @@ export function CartesianChart({
     splitLine: { show: showGrid, lineStyle: { type: 'dashed' as const, opacity: 0.35 } },
   }
   const built: EChartsOption = {
-    grid: { top: 24, right: 24, bottom: zoom ? 72 : 28, left: 12, containLabel: true },
+    grid: {
+      top: 24,
+      right: 24,
+      bottom: zoom ? 72 : 28,
+      left: 12,
+      outerBoundsMode: 'same',
+      outerBoundsContain: 'axisLabel',
+    },
     tooltip: {
       show: showTooltip,
       trigger: 'axis',

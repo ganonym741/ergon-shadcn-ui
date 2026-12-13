@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createPortal } from 'react-dom'
+import { usePortalContainer } from '@/components/ui/config-provider'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
@@ -24,6 +25,7 @@ export function Tour({
   const [current, setCurrent] = React.useState(0),
     [target, setTarget] = React.useState<HTMLElement | null>(null),
     [bounds, setBounds] = React.useState<DOMRect | null>(null)
+  const portalContainer = usePortalContainer()
   const returnFocus = React.useRef<HTMLElement | null>(null)
   const titleId = React.useId(),
     descriptionId = React.useId()
@@ -156,7 +158,7 @@ export function Tour({
                 boxShadow: '0 0 0 9999px rgb(0 0 0 / .25)',
               }}
             />,
-            document.body,
+            portalContainer ?? document.body,
           )}
       </>
     )

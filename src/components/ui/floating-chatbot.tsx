@@ -645,7 +645,7 @@ export function FloatingChatbotPanel({
       aria-describedby={c.descriptionId}
       data-slot="floating-chatbot-panel"
       className={cn(
-        'absolute bottom-[calc(100%+12px)] flex min-h-0 flex-col overflow-hidden rounded-2xl border bg-background text-foreground shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2 motion-reduce:animate-none',
+        'absolute bottom-[calc(100%+12px)] flex min-h-0 flex-col overflow-hidden rounded-xl border bg-background text-foreground shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2 motion-reduce:animate-none',
         c.config.side === 'left' ? 'left-0' : 'right-0',
         className,
       )}
@@ -763,7 +763,7 @@ export function FloatingChatbotMessages({ className, ...props }: React.Component
         className="flex min-h-0 flex-1 flex-col rounded-none border-0 [&>div[tabindex]]:h-auto! [&>div[tabindex]]:min-h-0 [&>div[tabindex]]:flex-1 [&>div[tabindex]]:[scrollbar-width:none] [&>div[tabindex]::-webkit-scrollbar]:hidden"
         emptyState={
           <div className="grid min-h-40 content-center gap-3 p-3 text-center">
-            <span className="mx-auto grid size-12 place-content-center rounded-2xl bg-primary/10 text-primary">
+            <span className="mx-auto grid size-12 place-content-center rounded-xl bg-primary/10 text-primary">
               <Bot className="size-6" />
             </span>
             <p className="text-base font-semibold">How can I help you?</p>

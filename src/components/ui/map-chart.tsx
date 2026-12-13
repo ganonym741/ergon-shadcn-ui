@@ -15,6 +15,7 @@ import {
   type EChartsOption,
 } from '@/components/ui/chart'
 import { Button } from '@/components/ui/button'
+import { useTheme } from '@/components/ui/theme-provider'
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react'
 registerChartModules([MapSeries, GeoComponent, TooltipComponent, VisualMapComponent, LabelLayout])
 export type ChartMapSource = Parameters<typeof registerMap>[1]
@@ -266,6 +267,13 @@ export function MapChart({
   ...props
 }: MapChartProps): React.JSX.Element {
   const id = React.useId(),
+    { resolvedTheme } = useTheme(),
+    isDark =
+      props.theme === 'dark' ||
+      (props.theme !== 'light' &&
+        (resolvedTheme === 'dark' ||
+          (typeof document !== 'undefined' &&
+            document.documentElement.classList.contains('dark')))),
     internalMapName = `${mapName}-${id}`,
     geometryKey = React.useMemo(() => mapSourceKey(geoJSON), [geoJSON]),
     regionNames = React.useMemo(() => new Set(data.map((datum) => datum.name)), [data]),
@@ -365,7 +373,11 @@ export function MapChart({
                 right: 12,
                 label: { show: showLabels, fontSize: 10 },
                 labelLayout: { hideOverlap: true },
-                itemStyle: { areaColor: '#e4e8e3', borderColor: '#ffffff', borderWidth: 0.6 },
+                itemStyle: {
+                  areaColor: isDark ? '#2d322c' : '#e4e8e3',
+                  borderColor: isDark ? '#1b1d1c' : '#ffffff',
+                  borderWidth: 0.6,
+                },
                 emphasis: { label: { show: true }, itemStyle: { areaColor: '#e4b56b' } },
                 select: {
                   label: { show: true },
@@ -394,6 +406,7 @@ export function MapChart({
       showVisualMap,
       showTooltip,
       data,
+      isDark,
     ],
   )
   const chartOption = React.useMemo(() => mergeChartOptions(built, option), [built, option])

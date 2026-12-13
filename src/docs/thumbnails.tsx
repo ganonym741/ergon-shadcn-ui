@@ -306,6 +306,10 @@ export function Thumbnail({ id }: { id: string }) {
     case 'filter-builder':
     case 'file-browser':
     case 'image-cropper':
+    case 'hotspot':
+    case 'marquee':
+    case 'device':
+    case 'deck':
     case 'command-palette':
     case 'tags-input':
     case 'phone-input':

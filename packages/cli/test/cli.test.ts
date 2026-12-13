@@ -114,6 +114,15 @@ describe('CLI configuration and source installation', () => {
     expect(output).toContain('--primary: #123456')
     expect(stylesheet(output, vars, false)).toBe(output)
   })
+  test('orders tailwindcss import before tw-animate-css and ignores @media :root for light tokens', () => {
+    const viteStarter =
+      '@media (prefers-color-scheme: dark) { :root { --border: #2e303a; } }\n#root { text-align: center; }\nh1, h2 { color: #f3f4f6; }\n'
+    const output = stylesheet(viteStarter, vars, false)
+    expect(output.indexOf('@import "tailwindcss"')).toBeLessThan(
+      output.indexOf('@import "tw-animate-css"'),
+    )
+    expect(output).toContain('--border: #eee')
+  })
   test('preserves an async Vite function and its existing settings', () => {
     const input =
       "import { defineConfig } from 'vite'\nexport default defineConfig(async ({mode})=>({server:{port:6123},define:{MODE:JSON.stringify(mode)}}))"

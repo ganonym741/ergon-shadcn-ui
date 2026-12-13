@@ -5,7 +5,8 @@ import { report, simulate } from './shared'
 export default function Preview(props: PreviewProps) {
   const v = props.config,
     urls = React.useRef<string[]>([]),
-    aspects: Record<string, number | 'original'> = {
+    aspects: Record<string, number | 'free' | 'original'> = {
+      free: 'free',
       original: 'original',
       square: 1,
       landscape: 4 / 3,
@@ -16,14 +17,16 @@ export default function Preview(props: PreviewProps) {
   return (
     <div className="w-full space-y-3">
       <p className="text-xs text-muted-foreground">
-        Use arrow keys in the crop area, or drag and zoom. Export produces a real Blob. The optional
-        upload callback is simulated locally; no image is sent to a server.
+        Drag the crop grid or its handles to move and resize onto an object. Use the playground
+        controls to change shape, aspect ratio, or 90° rotation.
       </p>
       <ImageCropper
         defaultImage={String(v.image)}
         defaultAspect={aspects[String(v.aspect)]}
+        defaultRotation={Number(v.rotation ?? 0)}
         shape={v.shape as 'rectangle' | 'circle'}
         showGrid={!!v.grid}
+        showControls={false}
         maxZoom={Number(v.maxZoom)}
         outputType={v.outputType as ImageCropExport['type']}
         quality={Number(v.quality) / 100}

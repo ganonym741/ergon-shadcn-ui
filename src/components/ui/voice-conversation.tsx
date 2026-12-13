@@ -308,7 +308,8 @@ export function VoiceConversation({
               ctx = target?.getContext('2d')
             if (target && ctx) {
               ctx.clearRect(0, 0, target.width, target.height)
-              ctx.fillStyle = '#5579bd'
+              const primary = getComputedStyle(target).getPropertyValue('--primary').trim()
+              ctx.fillStyle = primary || '#5579bd'
               for (let i = 0; i < 32; i++) {
                 const h = Math.max(3, (bins[i * 2] / 255) * target.height * 0.85)
                 ctx.fillRect(
@@ -399,7 +400,7 @@ export function VoiceConversation({
         {...props}
         data-slot="voice-conversation"
         aria-label={label}
-        className={cn('w-full min-w-0 space-y-4 rounded-2xl border bg-background p-4', className)}
+        className={cn('w-full min-w-0 space-y-4 rounded-xl border bg-background p-4', className)}
       >
         {children ?? (
           <>

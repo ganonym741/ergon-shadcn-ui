@@ -1,1 +1,1 @@
-export { BrushComponent } from 'echarts/components'
+export { BrushComponent, ToolboxComponent } from 'echarts/components'

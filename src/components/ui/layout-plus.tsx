@@ -88,7 +88,7 @@ export function LayoutPlus({
       density={density}
       direction={direction}
       accent={settings ? accent : undefined}
-      className={`flex min-h-96 w-full overflow-hidden rounded-xl border bg-background ${className ?? ''}`}
+      className={`flex min-h-96 w-full overflow-hidden rounded-xl border bg-background text-start text-foreground ${className ?? ''}`}
     >
       <aside
         className={`hidden shrink-0 flex-col border-e bg-muted/30 transition-[width] md:flex ${compact ? 'w-16' : 'w-48'}`}
@@ -186,7 +186,9 @@ export function LayoutPlus({
           )}
         </header>
         <main className="p-5">
-          {title && <h2 className="mb-5 text-xl font-semibold tracking-tight">{title}</h2>}
+          {title && (
+            <h2 className="mb-5 text-xl font-semibold tracking-tight text-foreground">{title}</h2>
+          )}
           {tabs?.length ? (
             <WorkspaceTabs
               items={tabs}

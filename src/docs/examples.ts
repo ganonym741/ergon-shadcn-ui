@@ -375,6 +375,58 @@ function Files() {
   }} />
 // Implement /api/images in your application, or replace onImageUpload with your own uploader.
 // A simple (image: Blob) => string | Promise<string> callback also works.`,
+  hotspot: `import { Hotspot, type HotspotItem } from "@/components/ui/hotspot"
+
+const features: HotspotItem[] = [
+  { id: "terrace", label: "Terrace", x: 75, y: 26, title: "Open-air terrace", description: "A quiet place to take in the view.", price: "$180 / night", href: "/rooms/terrace" },
+  { id: "lounge", label: "Lounge", x: 51, y: 58, title: "Mountain lounge", description: "A warm living space with a picture window." },
+]
+
+<Hotspot image="/images/lodge.jpg" alt="Mountain lodge" items={features}
+  onItemSelect={item => console.log("Selected feature:", item?.id)} />
+// Set x/y from 0 to 100 as percentages of the image. activeId/onActiveIdChange provide controlled state.
+// Detail cards close with Escape, an outside click, their close button, or the active pin.`,
+  marquee: `import { Marquee } from "@/components/ui/marquee"
+
+<Marquee ariaLabel="Featured partners" duration={28} gap={32}
+  pauseOnHover fade>
+  {["Northstar", "Frame", "Fieldnotes", "Monument"].map(name => (
+    <a key={name} href="/partners"
+      className="rounded-full px-5 py-3 font-medium">
+      {name}
+    </a>
+  ))}
+</Marquee>
+// Pass any React content as children. Use direction="right" to reverse the loop.
+// Repeated copies are hidden from assistive technology and removed from keyboard navigation.
+// Set respectReducedMotion to stop motion when requested by the operating system.
+// Set pauseOnHover to enable pointer/focus pausing.`,
+  device: `import { Device } from "@/components/ui/device"
+
+<Device device="phone" orientation="portrait" finish="black" cutout="island">
+  <div className="p-4">
+    <h3 className="text-sm font-semibold">Mobile preview</h3>
+    <p className="mt-1 text-xs text-muted-foreground">
+      Content adapts inside the screen viewport.
+    </p>
+  </div>
+</Device>
+// Switch device between "phone", "tablet", and "desktop", and orientation between
+// "portrait" and "landscape". Set width/height in pixels (with fit=true by default)
+// to simulate exact viewport resolutions such as 390x844 or 1440x900.
+// Omit children and pass src="/preview.png" or src="https://example.com" (or srcDoc)
+// to load an image or iframe preview inside the hardware frame.`,
+  deck: `import { Deck, type DeckItem } from "@/components/ui/deck"
+
+const cards: DeckItem[] = [
+  { id: "alpine", title: "Alpine Cabin", subtitle: "Switzerland", description: "Timber chalet overlooking the valley.", badge: "Featured", backTitle: "Rate & Availability", backDescription: "$240 / night · Open year-round" },
+  { id: "coastal", title: "Coastal Studio", subtitle: "Portugal", description: "Sunlit loft steps from the cliffs.", badge: "New", backTitle: "Rate & Availability", backDescription: "$185 / night · Available next week" },
+]
+
+<Deck items={cards} variant="fan" flippable
+  onSwipe={(id, direction) => console.log("Swiped", id, direction)} />
+// Drag left/right or press ArrowLeft/ArrowRight to swipe, Space to flip, and Undo to restore.
+// Compose custom card markup with <DeckCard value="..."> children or pass renderItem.`,
   'command-palette': `import { CommandPalette } from "@/components/ui/command-palette"
 
 <CommandPalette actions={[

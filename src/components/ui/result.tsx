@@ -31,7 +31,7 @@ export function Result({
       ) : (
         <div
           aria-label={`HTTP ${status}`}
-          className="relative mb-5 grid h-32 w-64 place-items-center overflow-hidden rounded-3xl border bg-primary/5"
+          className="relative mb-5 grid h-32 w-64 place-items-center overflow-hidden rounded-xl border bg-primary/5"
         >
           <span
             aria-hidden

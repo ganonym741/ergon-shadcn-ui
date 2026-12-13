@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/dialog'
 import { useControllableState } from '@/components/ui/util'
 import { useUIConfig } from '@/components/ui/config-provider'
+import { useTheme } from '@/components/ui/theme-provider'
 
 registerChartModules([CustomSeries, GridComponent, TooltipComponent])
 const DAY = 86400000
@@ -201,6 +202,13 @@ export function GanttChart({
   ...props
 }: GanttChartProps) {
   const { locale } = useUIConfig(),
+    { resolvedTheme } = useTheme(),
+    isDark =
+      props.theme === 'dark' ||
+      (props.theme !== 'light' &&
+        (resolvedTheme === 'dark' ||
+          (typeof document !== 'undefined' &&
+            document.documentElement.classList.contains('dark')))),
     [unit, setScale] = useControllableState({
       value: scale,
       defaultValue: defaultScale,
@@ -311,7 +319,7 @@ export function GanttChart({
           style: {
             fill: color,
             opacity,
-            stroke: selected === task.id ? '#272b25' : undefined,
+            stroke: selected === task.id ? (isDark ? '#eeeeea' : '#272b25') : undefined,
             lineWidth: 2,
           },
         }
@@ -400,7 +408,14 @@ export function GanttChart({
     }
     return {
       useUTC: true,
-      grid: { top: 32, left: 12, right: 24, bottom: zoom ? 65 : 20, containLabel: true },
+      grid: {
+        top: 32,
+        left: 12,
+        right: 24,
+        bottom: zoom ? 65 : 20,
+        outerBoundsMode: 'same',
+        outerBoundsContain: 'axisLabel',
+      },
       tooltip: {
         show: showTooltip,
         renderMode: 'richText',
@@ -512,6 +527,7 @@ export function GanttChart({
     selected,
     locale,
     html,
+    isDark,
   ])
   const chartOption = React.useMemo(() => mergeChartOptions(built, option), [built, option])
   return (

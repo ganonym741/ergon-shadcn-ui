@@ -228,18 +228,65 @@ export async function configure(
   return { changes, source, css, aliases, registry: origin, config }
 }
 
+function isTopLevelOrLayeredRule(node: ReturnType<typeof postcss.rule>, selector: string) {
+  if (node.selector !== selector) return false
+  const parent = node.parent
+  return parent?.type === 'root' || (parent?.type === 'atrule' && parent.name === 'layer')
+}
+
+export function detectStarterCssConflicts(content: string) {
+  if (!content.trim()) return [] as string[]
+  const root = postcss.parse(content)
+  const issues: string[] = []
+  let hasMediaDarkRoot = false
+  let hasUnlayeredReset = false
+  root.walkRules((rule) => {
+    if (
+      rule.selector === ':root' &&
+      rule.parent?.type === 'atrule' &&
+      rule.parent.name === 'media' &&
+      rule.parent.params.includes('prefers-color-scheme')
+    ) {
+      hasMediaDarkRoot = true
+    }
+    if (
+      rule.parent?.type === 'root' &&
+      ['#root', 'h1', 'h2', 'h1, h2', 'h1,\nh2', 'button'].includes(
+        rule.selector.replace(/\s+/g, ' ').trim(),
+      )
+    ) {
+      hasUnlayeredReset = true
+    }
+  })
+  if (hasMediaDarkRoot)
+    issues.push('@media (prefers-color-scheme: dark) :root rules may override light-mode tokens')
+  if (hasUnlayeredReset)
+    issues.push(
+      'unlayered #root/heading/button starter rules may override component layout or colors',
+    )
+  return issues
+}
+
 export function stylesheet(
   content: string,
   vars: Record<string, Record<string, string>>,
   overwrite: boolean,
 ) {
   const root = postcss.parse(content)
-  for (const name of ['tailwindcss', 'tw-animate-css']) {
-    let exists = false
-    root.walkAtRules('import', (node) => {
-      if (node.params.match(/^['"]([^'"]+)['"]/)?.[1] === name) exists = true
-    })
-    if (!exists) root.prepend(postcss.atRule({ name: 'import', params: JSON.stringify(name) }))
+  let tailwindImport: ReturnType<typeof postcss.atRule> | undefined
+  let animateImport: ReturnType<typeof postcss.atRule> | undefined
+  root.walkAtRules('import', (node) => {
+    const target = node.params.match(/^['"]([^'"]+)['"]/)?.[1]
+    if (target === 'tailwindcss') tailwindImport ??= node
+    if (target === 'tw-animate-css') animateImport ??= node
+  })
+  if (!tailwindImport) {
+    tailwindImport = postcss.atRule({ name: 'import', params: JSON.stringify('tailwindcss') })
+    root.prepend(tailwindImport)
+  }
+  if (!animateImport) {
+    animateImport = postcss.atRule({ name: 'import', params: JSON.stringify('tw-animate-css') })
+    tailwindImport.after(animateImport)
   }
   let dark = false
   root.walkAtRules('custom-variant', (node) => {
@@ -287,6 +334,7 @@ export function stylesheet(
     for (const [key, value] of Object.entries(values)) {
       let exists = false
       root.walkRules(selector, (candidate) => {
+        if (!isTopLevelOrLayeredRule(candidate, selector)) return
         candidate.walkDecls(`--${key}`, (declaration) => {
           exists = true
           if (overwrite) declaration.value = value

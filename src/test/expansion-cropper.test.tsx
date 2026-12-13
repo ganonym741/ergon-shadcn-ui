@@ -2,19 +2,13 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { cropImage, ImageCropper } from '@/components/ui/image-cropper'
-vi.mock('react-easy-crop', () => ({
-  default: ({ onCropAreaChange, onMediaLoaded }: any) => (
-    <button
-      type="button"
-      onClick={() => {
-        onMediaLoaded({ naturalWidth: 1000, naturalHeight: 600 })
-        onCropAreaChange({}, { x: 0, y: 0, width: 600, height: 600 })
-      }}
-    >
-      Set crop area
-    </button>
-  ),
-}))
+
+function loadCropImage(width = 1000, height = 600) {
+  const img = screen.getByAltText('Crop source')
+  Object.defineProperty(img, 'naturalWidth', { configurable: true, value: width })
+  Object.defineProperty(img, 'naturalHeight', { configurable: true, value: height })
+  fireEvent.load(img)
+}
 const state = vi.hoisted(() => ({
   width: 1000,
   height: 600,
@@ -143,13 +137,13 @@ describe('image cropper export/upload', () => {
       upload = vi.fn(async () => 'https://storage.example.test/cropped.png'),
       complete = vi.fn()
     render(<ImageCropper defaultImage="/photo.png" onImageUpload={upload} onUploaded={complete} />)
-    await user.click(screen.getByRole('button', { name: 'Set crop area' }))
+    loadCropImage(1000, 600)
     await user.click(screen.getByRole('button', { name: 'Crop and upload' }))
     await waitFor(() =>
       expect(upload).toHaveBeenCalledWith(
         expect.any(Blob),
         expect.objectContaining({
-          area: { x: 0, y: 0, width: 600, height: 600 },
+          area: expect.objectContaining({ width: 800, height: 480 }),
           signal: expect.any(AbortSignal),
         }),
       ),
@@ -162,7 +156,7 @@ describe('image cropper export/upload', () => {
   it('rejects unsafe URLs and permits retry after an upload failure', async () => {
     const user = userEvent.setup()
     render(<ImageCropper defaultImage="/photo.png" onImageUpload={() => 'javascript:alert(1)'} />)
-    await user.click(screen.getByRole('button', { name: 'Set crop area' }))
+    loadCropImage(1000, 600)
     await user.click(screen.getByRole('button', { name: 'Crop and upload' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('browser-displayable')
     expect(screen.getByRole('button', { name: 'Crop and upload' })).toBeEnabled()
@@ -183,10 +177,46 @@ describe('image cropper export/upload', () => {
       target: { files: [new File(['text'], 'notes.txt', { type: 'text/plain' })] },
     })
     expect(screen.getByRole('alert')).toHaveTextContent('image file')
-    await user.click(screen.getByRole('button', { name: 'Set crop area' }))
+    loadCropImage(1000, 600)
     await user.click(screen.getByRole('button', { name: 'Crop and upload' }))
     await waitFor(() => expect(signal).toBeDefined())
     unmount()
     expect(signal?.aborted).toBe(true)
+  })
+  it('moves and resizes the crop grid directly, switches shape/aspect, and rotates per 90 degrees', async () => {
+    const user = userEvent.setup()
+    const areas: Array<{ x: number; y: number; width: number; height: number }> = []
+    render(<ImageCropper defaultImage="/photo.png" onAreaChange={(a) => areas.push(a)} />)
+    loadCropImage(1000, 600)
+    expect(screen.getByText('800 × 480 px')).toBeInTheDocument()
+
+    // Drag selection to move it cleanly within bounds
+    const selection = screen.getByRole('slider', { name: 'Reposition or resize crop selection' })
+    fireEvent.pointerDown(selection, { clientX: 100, clientY: 100, pointerId: 1 })
+    fireEvent.pointerMove(selection, { clientX: 140, clientY: 120, pointerId: 1 })
+    fireEvent.pointerUp(selection, { pointerId: 1 })
+    expect(areas[areas.length - 1].x).toBeGreaterThan(100)
+
+    // Drag SE corner handle to resize freeform crop area
+    const seHandle = selection.querySelector('[data-handle="se"]') as HTMLElement
+    fireEvent.pointerDown(seHandle, { clientX: 300, clientY: 200, pointerId: 2 })
+    fireEvent.pointerMove(seHandle, { clientX: 250, clientY: 170, pointerId: 2 })
+    fireEvent.pointerUp(seHandle, { pointerId: 2 })
+    expect(areas[areas.length - 1].width).toBeLessThan(800)
+
+    // Switch to fixed 16:9 ratio, then toggle circular crop (locks 1:1)
+    await user.click(screen.getByRole('radio', { name: '16:9' }))
+    expect(screen.getByRole('radio', { name: '16:9' })).toBeChecked()
+
+    await user.click(screen.getByRole('radio', { name: 'Circle' }))
+    expect(screen.getByRole('radio', { name: 'Circle' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: '1:1' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: '16:9' })).toBeDisabled()
+
+    // Rotate 90 degrees & apply crop
+    await user.click(screen.getByRole('button', { name: 'Rotate 90 degrees' }))
+    await user.click(screen.getByRole('button', { name: 'Apply crop' }))
+    expect(await screen.findByAltText('Cropped preview')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Download' })).toBeInTheDocument()
   })
 })

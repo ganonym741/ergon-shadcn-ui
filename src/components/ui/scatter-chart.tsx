@@ -56,7 +56,14 @@ export function ScatterChart({
       features={{ ...props.features, dataZoom: zoom || props.features?.dataZoom }}
       option={mergeChartOptions(
         {
-          grid: { top: 24, right: 28, bottom: zoom ? 72 : 28, left: 12, containLabel: true },
+          grid: {
+            top: 24,
+            right: 28,
+            bottom: zoom ? 72 : 28,
+            left: 12,
+            outerBoundsMode: 'same',
+            outerBoundsContain: 'axisLabel',
+          },
           tooltip: { show: showTooltip, trigger: 'item' },
           legend: { show: false, data: series.map((item) => item.name) },
           xAxis: axis,

@@ -247,10 +247,20 @@ export function CandlestickChart({
                 right: 24,
                 top: 20,
                 bottom: showVolume ? '36%' : zoom ? 64 : 28,
-                containLabel: true,
+                outerBoundsMode: 'same',
+                outerBoundsContain: 'axisLabel',
               },
               ...(showVolume
-                ? [{ left: 12, right: 24, top: '68%', bottom: zoom ? 64 : 28, containLabel: true }]
+                ? [
+                    {
+                      left: 12,
+                      right: 24,
+                      top: '68%',
+                      bottom: zoom ? 64 : 28,
+                      outerBoundsMode: 'same' as const,
+                      outerBoundsContain: 'axisLabel' as const,
+                    },
+                  ]
                 : []),
             ],
             tooltip: { show: showTooltip, trigger: 'axis', axisPointer: { type: 'cross' } },
@@ -313,6 +323,7 @@ export function CandlestickChart({
               : {}),
             ...(brush
               ? {
+                  toolbox: { show: false },
                   brush: {
                     xAxisIndex: showVolume ? [0, 1] : [0],
                     brushLink: 'all',
